@@ -322,7 +322,7 @@ function DetailBackLink({ detail }: DetailBackLinkProps) {
 function DetailActions({ detail }: DetailBodyProps) {
   return (
     <div data-part="detail-actions" className="flex shrink-0 flex-wrap gap-3">
-      <ContactButton variant="primary" />
+      <ContactButton variant="dark" />
       <DetailBackLink detail={detail} />
     </div>
   );
@@ -331,15 +331,15 @@ function DetailActions({ detail }: DetailBodyProps) {
 function DetailHeroText({ detail }: DetailBodyProps) {
   return (
     <div className="min-w-0 flex-1">
-      <PageTitle className="text-paper">{detail.title}</PageTitle>
-      <p className="mt-3 max-w-[40rem] text-(length:--text-base) text-paper/80 leading-[1.6]">{detail.description}</p>
+      <PageTitle>{detail.title}</PageTitle>
+      <p className="mt-3 max-w-[40rem] text-(length:--text-base) text-text/80 leading-[1.6]">{detail.description}</p>
     </div>
   );
 }
 
 function DetailIcon({ title, brand }: DetailIconProps) {
   return (
-    <div data-part="detail-icon" aria-hidden="true" style={{ background: brand }} className="flex size-[128px] shrink-0 items-center justify-center rounded-[28px] ring-1 ring-paper/25 text-[length:64px] font-semibold text-paper max-[640px]:size-[88px] max-[640px]:text-[length:44px]">
+    <div data-part="detail-icon" aria-hidden="true" style={{ background: brand }} className="flex size-[128px] shrink-0 items-center justify-center rounded-[28px] text-[length:64px] font-semibold text-paper max-[640px]:size-[88px] max-[640px]:text-[length:44px]">
       {titleInitial(title)}
     </div>
   );
@@ -367,7 +367,7 @@ function HeroShapes({ shapes }: HeroShapesProps) {
 
 function HeroPanel({ detail }: DetailBodyProps) {
   return (
-    <div data-part="detail-hero" className={`relative overflow-hidden rounded-[22px] ${detail.tone ? "" : "bg-night"}`} style={{ background: detail.tone }}>
+    <div data-part="detail-hero" className={`relative overflow-hidden rounded-[22px] border ${detail.tone ? "" : "bg-gray border-[var(--border-ui)]"}`} style={{ background: detail.tone, borderColor: detail.edge }}>
       {detail.shapes.length > 0 ? <HeroShapes shapes={detail.shapes} /> : null}
       <HeroGlass detail={detail} />
     </div>

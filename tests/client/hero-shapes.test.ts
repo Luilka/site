@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { brandDark, brandShades, hexToHsl } from "@/shared/utils/brand-shades.util.ts";
+import { brandEdge, brandLight, brandShades, hexToHsl } from "@/shared/utils/brand-shades.util.ts";
 import { heroShapes } from "@/shared/utils/hero-shapes.util.ts";
 
 const COLORS = ["#7853FF", "#9B7DFF", "#5B3AE0", "#B7A0FF"];
@@ -26,22 +26,31 @@ describe("brand shades", () => {
   });
 });
 
-describe("brand dark", () => {
-  it("gives a dark tone of the brand, neither black nor white", () => {
-    const [, , light] = hexToHsl(brandDark("#7853FF"));
-    expect(light).toBeGreaterThan(0.08);
-    expect(light).toBeLessThanOrEqual(0.2);
+describe("brand tones", () => {
+  it("gives a background very close to white, but not white", () => {
+    const [, , light] = hexToHsl(brandLight("#7853FF"));
+    expect(light).toBeGreaterThan(0.94);
+    expect(light).toBeLessThan(0.99);
+    expect(brandLight("#7853FF").toLowerCase()).not.toBe("#ffffff");
   });
 
-  it("keeps the hue of the brand colour, so the tone stays close to the logo", () => {
+  it("gives an edge close to white too, a little deeper than the background", () => {
+    const [, , light] = hexToHsl(brandEdge("#7853FF"));
+    expect(light).toBeGreaterThan(0.85);
+    expect(light).toBeLessThan(hexToHsl(brandLight("#7853FF"))[2]);
+  });
+
+  it("keeps the hue of the brand colour, so both tones stay close to the logo", () => {
     const [hue] = hexToHsl("#7853FF");
-    const gap = Math.abs((hexToHsl(brandDark("#7853FF"))[0] ?? 0) - (hue ?? 0));
-    expect(Math.min(gap, 360 - gap)).toBeLessThanOrEqual(4);
+    for (const tone of [brandLight("#7853FF"), brandEdge("#7853FF")]) {
+      const gap = Math.abs((hexToHsl(tone)[0] ?? 0) - (hue ?? 0));
+      expect(Math.min(gap, 360 - gap)).toBeLessThanOrEqual(4);
+    }
   });
 
   it("stays a colour even for a very dark brand", () => {
-    expect(brandDark("#273879")).toMatch(/^#[0-9a-f]{6}$/i);
-    expect(brandDark("#273879")).not.toBe("#000000");
+    expect(brandLight("#273879")).toMatch(/^#[0-9a-f]{6}$/i);
+    expect(brandEdge("#273879").toLowerCase()).not.toBe("#ffffff");
   });
 });
 

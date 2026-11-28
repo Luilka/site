@@ -15,14 +15,21 @@ const part = (container: HTMLElement, name: string) => container.querySelector(`
 afterEach(() => at("/fr"));
 
 describe("showcase hero", () => {
-  it("is a low banner with no picture and no dot pattern, on a dark tone of the brand, not white", () => {
+  it("is a low banner with no picture and no dot pattern, on a background close to white but not white", () => {
     const { container } = render(<WorkDetail lang="fr" slug="yano" />);
     expect(hero(container).className).not.toContain("bg-dots");
-    expect(hero(container).className).not.toContain("bg-gray");
+    expect(hero(container).className).not.toContain("bg-night");
     expect(hero(container).className).toContain("overflow-hidden");
-    expect(hero(container).style.background).toMatch(/^rgb\(\d+, \d+, \d+\)$/);
-    expect(hero(container).style.background).not.toBe("rgb(255, 255, 255)");
+    expect(hero(container).style.background).toMatch(/^rgb\(2[34]\d, 2[34]\d, 25\d\)$/);
     expect(hero(container).querySelector("img")).toBeNull();
+  });
+
+  it("has a border in a colour close to white, but not white, and deeper than the background", () => {
+    const { container } = render(<WorkDetail lang="fr" slug="yano" />);
+    expect(hero(container).className).toContain("border");
+    expect(hero(container).style.borderColor).toMatch(/^rgb\(\d+, \d+, \d+\)$/);
+    expect(hero(container).style.borderColor).not.toBe("rgb(255, 255, 255)");
+    expect(hero(container).style.borderColor).not.toBe(hero(container).style.background);
   });
 
   it("draws random shapes in the colours of the brand behind the glass", () => {
@@ -56,7 +63,7 @@ describe("showcase hero", () => {
     expect(icon.style.background).toContain("rgb(120, 83, 255)");
     expect(within(glass).getByRole("heading", { level: 1, name: "Yano" })).toBeTruthy();
     expect(within(glass).queryByText("Réalisations")).toBeNull();
-    expect(within(glass).getByRole("heading", { level: 1 }).className).toContain("text-paper");
+    expect(within(glass).getByRole("heading", { level: 1 }).className).not.toContain("text-paper");
   });
 
   it("offers the contact action first and the way back to the list, on the right", () => {
@@ -67,9 +74,9 @@ describe("showcase hero", () => {
     expect(within(actions).getByRole("link", { name: /produits/i }).getAttribute("href")).toBe("/fr/products");
   });
 
-  it("falls back to the night colour on a page without a brand, so the light text stays readable", () => {
+  it("falls back to the grey of the site on a page without a brand", () => {
     const { container } = render(<ServiceDetail lang="fr" slug="ux-design" />);
-    expect(hero(container).className).toContain("bg-night");
+    expect(hero(container).className).toContain("bg-gray");
   });
 
   it("has no icon and no shape on a page without a brand, but keeps the title", () => {

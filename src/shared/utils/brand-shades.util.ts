@@ -35,8 +35,17 @@ export function brandShades(main: string): string[] {
   return [main, shift(main, -14, 0.12), shift(main, 14, -0.1), shift(main, 0, 0.22)];
 }
 
-/** Gives a dark tone with the hue of the brand colour: dark, but not black. */
-export function brandDark(main: string): string {
+function tone(main: string, light: number): string {
   const [hue, saturation] = hexToHsl(main);
-  return hslToHex(hue, Math.min(saturation, 0.55), 0.15);
+  return hslToHex(hue, Math.min(saturation, 0.7), light);
+}
+
+/** Gives a background very close to white, with the hue of the brand colour. */
+export function brandLight(main: string): string {
+  return tone(main, 0.965);
+}
+
+/** Gives an edge colour close to white, a little deeper than the background. */
+export function brandEdge(main: string): string {
+  return tone(main, 0.9);
 }
