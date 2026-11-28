@@ -1,5 +1,6 @@
+import type { DetailFact, DetailSection } from "./content.type.ts";
 import type { AboutImages, FilmCopy, InfoCard, PageIntro, TeamCopy, TeamMember, ValueItem, ValuesCopy } from "./dictionaries.type.ts";
-import type { CaptionedImage, DetailCover, DetailImage, DetailNext, DetailKind, DetailModel, DetailRouteProps } from "./detail.type.ts";
+import type { DetailCover, DetailImage, DetailNext, DetailKind, DetailModel, DetailRouteProps } from "./detail.type.ts";
 import type { SectionProps } from "./section-props.type.ts";
 import type { SectionAction } from "./dictionaries.type.ts";
 import type { Href } from "@/shared/ui/links.tsx";
@@ -137,8 +138,28 @@ export type DetailRouteViewProps = DetailRouteProps & {
   kind: DetailKind;
 };
 
-export type GalleryRowProps = {
-  row: readonly CaptionedImage[];
+export type ParagraphsProps = {
+  items: readonly string[];
+};
+
+export type PointsProps = {
+  items: readonly string[];
+};
+
+export type InfoBlockProps = {
+  section: DetailSection;
+};
+
+export type DetailAboutProps = {
+  sections: readonly DetailSection[];
+};
+
+export type FactChipProps = {
+  fact: DetailFact;
+};
+
+export type DetailFactsProps = {
+  facts: readonly DetailFact[];
 };
 
 export type NextDetailProps = {

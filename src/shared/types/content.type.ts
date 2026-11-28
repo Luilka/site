@@ -1,5 +1,5 @@
 import type { PageHref } from "./site.type.ts";
-import type { CaptionedImage, DetailImage } from "./detail.type.ts";
+import type { DetailImage } from "./detail.type.ts";
 import type { Dictionary, PageKey } from "./dictionaries.type.ts";
 
 export type RawDetail = {
@@ -31,14 +31,4 @@ export type DetailContent = {
   facts: readonly DetailFact[];
   sections: readonly DetailSection[];
   captions?: Readonly<Record<string, string>>;
-};
-
-export type DetailFeature = {
-  section: DetailSection;
-  image?: CaptionedImage;
-};
-
-export type FeatureSplit = {
-  features: readonly DetailFeature[];
-  rest: readonly CaptionedImage[];
 };

@@ -185,6 +185,7 @@ export type Dictionary = {
   processKeywords: readonly string[];
   consent: ConsentCopy;
   detailNext: Record<DetailKind, string>;
+  viewer: ViewerCopy;
   meta: MetaCopy;
   soundOff: string;
   mobileNavigationLabel: string;
@@ -261,4 +262,10 @@ export type DropdownCopy = {
   labels: readonly string[];
   eyebrows: readonly string[];
   links: readonly DropdownSubLink[];
+};
+
+export type ViewerCopy = {
+  show: string;
+  previous: string;
+  next: string;
 };
