@@ -2,10 +2,11 @@ import { dictionaries } from "@/shared/i18n/dictionaries.i18n.ts";
 import type { DetailImage, DetailKind, DetailModel, DetailSlugs, DetailSpec, Dictionary, Language, RawDetail } from "@/shared/types";
 import { detailTexts } from "./detail-texts.content.ts";
 import { coverName } from "@/shared/utils/cover-name.util.ts";
-import { brandEdge, brandLight, brandShades } from "@/shared/utils/brand-shades.util.ts";
+import { brandEdge, brandGradient, brandLight, brandShades } from "@/shared/utils/brand-shades.util.ts";
 import { heroShapes } from "@/shared/utils/hero-shapes.util.ts";
 import { detailHref } from "@/shared/utils/detail-href.util.ts";
 import brandSource from "./brand-colors.json";
+import iconSource from "./brand-icons.json";
 import imageSource from "./images.json";
 import slugSource from "./details.json";
 
@@ -55,10 +56,16 @@ function brandOf(kind: DetailKind, slug: string): string | undefined {
   return brands[kind]?.[slug];
 }
 
-function brandFields(kind: DetailKind, slug: string, title: string): Pick<DetailModel, "brand" | "tone" | "edge" | "shapes"> {
+function iconOf(kind: DetailKind, slug: string): string | undefined {
+  const icons = iconSource as Partial<Record<DetailKind, Record<string, string>>>;
+  return icons[kind]?.[slug];
+}
+
+function brandFields(kind: DetailKind, slug: string, title: string): Pick<DetailModel, "brand" | "tone" | "edge" | "shapes" | "icon" | "iconBackground"> {
   const brand = brandOf(kind, slug);
   if (!brand) return { shapes: [] };
-  return { brand, tone: brandLight(brand), edge: brandEdge(brand), shapes: heroShapes(title, brandShades(brand)) };
+  const look = { tone: brandLight(brand), edge: brandEdge(brand), iconBackground: brandGradient(brand) };
+  return { brand, ...look, icon: iconOf(kind, slug), shapes: heroShapes(title, brandShades(brand)) };
 }
 
 function toModel(language: Language, content: Dictionary, kind: DetailKind, raw: RawDetail): DetailModel {

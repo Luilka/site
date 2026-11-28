@@ -1,4 +1,5 @@
 import { render, screen, within } from "@testing-library/react";
+import { brandLight } from "@/shared/utils/brand-shades.util.ts";
 import { afterEach, describe, expect, it } from "vitest";
 import ProductDetail from "@/routes/[lang]/products/[slug].tsx";
 import ServiceDetail from "@/routes/[lang]/services/[slug].tsx";
@@ -15,12 +16,13 @@ const part = (container: HTMLElement, name: string) => container.querySelector(`
 afterEach(() => at("/fr"));
 
 describe("showcase hero", () => {
-  it("is a low banner with no picture and no dot pattern, on a background close to white but not white", () => {
+  it("is a low banner with no picture and no dot pattern, on a tinted background that is not too white", () => {
     const { container } = render(<WorkDetail lang="fr" slug="yano" />);
     expect(hero(container).className).not.toContain("bg-dots");
     expect(hero(container).className).not.toContain("bg-night");
     expect(hero(container).className).toContain("overflow-hidden");
-    expect(hero(container).style.background).toMatch(/^rgb\(2[34]\d, 2[34]\d, 25\d\)$/);
+    expect(hero(container).style.background).toMatch(/^rgb\(\d+, \d+, \d+\)$/);
+    expect(hero(container).style.background).not.toMatch(/rgb\(2[45]\d, 2[45]\d, 2[45]\d\)/);
     expect(hero(container).querySelector("img")).toBeNull();
   });
 
@@ -36,7 +38,7 @@ describe("showcase hero", () => {
     const { container } = render(<WorkDetail lang="fr" slug="yano" />);
     const shapes = part(container, "detail-shapes");
     expect(shapes.getAttribute("aria-hidden")).toBe("true");
-    expect(shapes.children).toHaveLength(7);
+    expect(shapes.children).toHaveLength(6);
     expect(part(container, "detail-glass").parentElement).toBe(hero(container));
     expect(shapes.compareDocumentPosition(part(container, "detail-glass")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
@@ -47,24 +49,42 @@ describe("showcase hero", () => {
     expect(second).toBe(first);
   });
 
-  it("lays the same frosted glass as the header over the shapes, as tall as a banner", () => {
-    const { container } = render(<ProductDetail lang="fr" slug="tala" />);
+  it("lays a glass that blurs more than the header, lets the background show and has a grid of the background colour", () => {
+    const { container } = render(<WorkDetail lang="fr" slug="yano" />);
     const glass = part(container, "detail-glass");
-    expect(glass.className).toContain("bg-white/60");
-    expect(glass.className).toContain("backdrop-blur-md");
+    expect(glass.className).toContain("backdrop-blur-2xl");
+    expect(glass.className).not.toContain("backdrop-blur-md");
+    expect(glass.className).toContain("bg-white/15");
+    expect(glass.className).not.toContain("bg-white/60");
     expect(glass.className).toContain("bg-grid");
-    expect(glass.className).toContain("[--grid-line:#fff]");
+    expect(glass.className).not.toContain("[--grid-line");
+    expect(glass.style.getPropertyValue("--grid-line").toLowerCase()).toBe(brandLight("#7853FF").toLowerCase());
     expect(glass.style.background).toBe("");
     expect(glass.className).toContain("min-h-[260px]");
   });
 
-  it("puts the icon in the brand colour on the left, then the title and the description, without the section tag", () => {
+  it("puts an app icon on the left: a gradient card in the brand colour with a real glyph, not a letter", () => {
     const { container } = render(<WorkDetail lang="fr" slug="yano" />);
     const glass = part(container, "detail-glass");
     const icon = glass.firstElementChild as HTMLElement;
     expect(icon.getAttribute("data-part")).toBe("detail-icon");
-    expect(icon.textContent).toBe("Y");
-    expect(icon.style.background).toContain("rgb(120, 83, 255)");
+    expect(icon.getAttribute("aria-hidden")).toBe("true");
+    expect(icon.className).toContain("rounded-[28px]");
+    expect(icon.style.background).toContain("linear-gradient");
+    expect(icon.querySelector("svg.lucide-map-pin")).not.toBeNull();
+    expect(icon.textContent).toBe("");
+  });
+
+  it("gives each product its own glyph", () => {
+    const glyph = (slug: string) => part(render(<ProductDetail lang="fr" slug={slug} />).container, "detail-icon").querySelector("svg")?.getAttribute("class");
+    expect(glyph("tala")).toContain("lucide-play");
+    expect(glyph("vuga")).toContain("lucide-house");
+    expect(glyph("pro")).toContain("lucide-briefcase");
+  });
+
+  it("puts the title and the description after the icon, without the section tag", () => {
+    const { container } = render(<WorkDetail lang="fr" slug="yano" />);
+    const glass = part(container, "detail-glass");
     expect(within(glass).getByRole("heading", { level: 1, name: "Yano" })).toBeTruthy();
     expect(within(glass).queryByText("Réalisations")).toBeNull();
     expect(within(glass).getByRole("heading", { level: 1 }).className).not.toContain("text-paper");

@@ -115,3 +115,8 @@ export type BentoCardProps = {
   image: BentoImage;
   index: number;
 };
+
+export type BrandLogoProps = {
+  icon: string;
+  background: string;
+};

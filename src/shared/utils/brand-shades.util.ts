@@ -40,12 +40,17 @@ function tone(main: string, light: number): string {
   return hslToHex(hue, Math.min(saturation, 0.7), light);
 }
 
-/** Gives a background very close to white, with the hue of the brand colour. */
+/** Gives a light background tinted with the hue of the brand colour, not too white. */
 export function brandLight(main: string): string {
-  return tone(main, 0.965);
+  return tone(main, 0.9);
 }
 
-/** Gives an edge colour close to white, a little deeper than the background. */
+/** Gives an edge colour a little deeper than the background, to stay discreet. */
 export function brandEdge(main: string): string {
-  return tone(main, 0.94);
+  return tone(main, 0.85);
+}
+
+/** Gives the gradient of an app icon: a lighter shade of the brand at the top, a deeper one at the bottom. */
+export function brandGradient(main: string): string {
+  return `linear-gradient(160deg, ${shift(main, -8, 0.14)}, ${shift(main, 8, -0.1)})`;
 }

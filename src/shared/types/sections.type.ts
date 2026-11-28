@@ -154,11 +154,6 @@ export type DetailAboutProps = {
   sections: readonly DetailSection[];
 };
 
-export type DetailIconProps = {
-  title: string;
-  brand: string;
-};
-
 export type HeroShapesProps = {
   shapes: readonly HeroShape[];
 };

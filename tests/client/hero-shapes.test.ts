@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { brandEdge, brandLight, brandShades, hexToHsl } from "@/shared/utils/brand-shades.util.ts";
+import { brandEdge, brandGradient, brandLight, brandShades, hexToHsl } from "@/shared/utils/brand-shades.util.ts";
 import { heroShapes } from "@/shared/utils/hero-shapes.util.ts";
 
 const COLORS = ["#7853FF", "#9B7DFF", "#5B3AE0", "#B7A0FF"];
@@ -27,17 +27,16 @@ describe("brand shades", () => {
 });
 
 describe("brand tones", () => {
-  it("gives a background very close to white, but not white", () => {
+  it("gives a background that is tinted, not too white, but still light", () => {
     const [, , light] = hexToHsl(brandLight("#7853FF"));
-    expect(light).toBeGreaterThan(0.94);
-    expect(light).toBeLessThan(0.99);
-    expect(brandLight("#7853FF").toLowerCase()).not.toBe("#ffffff");
+    expect(light).toBeGreaterThan(0.86);
+    expect(light).toBeLessThan(0.94);
   });
 
-  it("gives an edge so close to white that it stays discreet, a little deeper than the background", () => {
+  it("gives an edge a little deeper than the background, so it stays discreet", () => {
     const [, , light] = hexToHsl(brandEdge("#7853FF"));
-    expect(light).toBeGreaterThan(0.92);
     expect(light).toBeLessThan(hexToHsl(brandLight("#7853FF"))[2]);
+    expect(hexToHsl(brandLight("#7853FF"))[2] - light).toBeLessThan(0.08);
   });
 
   it("keeps the hue of the brand colour, so both tones stay close to the logo", () => {
@@ -54,6 +53,14 @@ describe("brand tones", () => {
   });
 });
 
+describe("brand gradient", () => {
+  it("goes from a lighter to a deeper shade of the brand, like an app icon", () => {
+    const [from, to] = brandGradient("#7853FF").match(/#[0-9a-f]{6}/gi) ?? [];
+    expect(brandGradient("#7853FF")).toMatch(/^linear-gradient\(160deg, #[0-9a-f]{6}, #[0-9a-f]{6}\)$/i);
+    expect(hexToHsl(from ?? "")[2]).toBeGreaterThan(hexToHsl(to ?? "")[2]);
+  });
+});
+
 describe("hero shapes", () => {
   it("draws the same shapes for the same title, so the page does not change between renders", () => {
     expect(heroShapes("Yano", COLORS)).toEqual(heroShapes("Yano", COLORS));
@@ -63,15 +70,28 @@ describe("hero shapes", () => {
     expect(heroShapes("Yano", COLORS)).not.toEqual(heroShapes("Tala", COLORS));
   });
 
-  it("draws seven shapes in the colours it is given, sized and rounded within bounds", () => {
+  it("draws six shapes in the colours it is given, sized and rounded within bounds", () => {
     const shapes = heroShapes("Yano", COLORS);
-    expect(shapes).toHaveLength(7);
+    expect(shapes).toHaveLength(6);
     for (const shape of shapes) {
       expect(COLORS).toContain(shape.color);
-      expect(shape.size).toBeGreaterThanOrEqual(80);
-      expect(shape.size).toBeLessThanOrEqual(260);
+      expect(shape.size).toBeGreaterThanOrEqual(70);
+      expect(shape.size).toBeLessThanOrEqual(190);
       expect(["50%", "28%", "12%"]).toContain(shape.radius);
     }
+  });
+
+  it("anchors one shape on each corner, partly cropped, so the corners are never empty", () => {
+    const corners = heroShapes("Yano", COLORS).slice(0, 4);
+    expect(Array.from(corners, (shape) => [shape.left <= 0, shape.top <= -10])).toEqual([[true, true], [false, true], [true, false], [false, false]]);
+    expect(corners[1]?.left).toBeGreaterThanOrEqual(90);
+    expect(corners[3]?.top).toBeGreaterThanOrEqual(55);
+  });
+
+  it("leaves room: the six shapes cover well under half of the banner, so some of it stays empty", () => {
+    const area = heroShapes("Yano", COLORS).reduce((total, shape) => total + shape.size * shape.size, 0);
+    expect(area).toBeLessThan(0.5 * 1100 * 260 * 2);
+    expect(heroShapes("Yano", COLORS).slice(4)).toHaveLength(2);
   });
 
   it("uses every colour, so the banner is not a single tone", () => {

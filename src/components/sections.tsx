@@ -1,15 +1,15 @@
+import type { CSSProperties } from "react";
 import { Container } from "@/shared/ui/containers.tsx";
 import { ActionLink, Breadcrumb, ContactButton, ContactPanel, PageLead, PageTitle, NotFoundPanel, ProcessBand } from "@/components/patterns.tsx";
 import type { SectionProps } from "@/shared/types/section-props.type.ts";
 import { infoHref } from "@/shared/utils/info-href.util.ts";
-import type { AboutArtProps, InfoBlockProps, DetailAboutProps, DetailFactsProps, DetailIconProps, HeroShapesProps, NextDetailProps, ParagraphsProps, PointsProps, AboutHeroProps, FilmPlayerProps, FilmSectionProps, FilmTranscriptProps, AboutSectionProps, AboutTextProps, BandProps, CardGridProps, CollectionSectionProps, DetailBackLinkProps, DetailBodyProps, DetailPageProps, DetailRouteViewProps, HeadingTextProps, InfoCard, InfoCardBodyProps, InfoCardProps, InfoSectionProps, MissionDetailsProps, MissionSectionProps, ProcessSectionProps, SectionHeadingProps, TeamGridProps, TeamSectionProps, ValueGridProps, ValuesSectionProps } from "@/shared/types";
+import type { AboutArtProps, InfoBlockProps, DetailAboutProps, DetailFactsProps, HeroShapesProps, NextDetailProps, ParagraphsProps, PointsProps, AboutHeroProps, FilmPlayerProps, FilmSectionProps, FilmTranscriptProps, AboutSectionProps, AboutTextProps, BandProps, CardGridProps, CollectionSectionProps, DetailBackLinkProps, DetailBodyProps, DetailPageProps, DetailRouteViewProps, HeadingTextProps, InfoCard, InfoCardBodyProps, InfoCardProps, InfoSectionProps, MissionDetailsProps, MissionSectionProps, ProcessSectionProps, SectionHeadingProps, TeamGridProps, TeamSectionProps, ValueGridProps, ValuesSectionProps } from "@/shared/types";
 import { buttonClasses } from "@/shared/ui/buttons.tsx";
 import { Link } from "@/shared/ui/links.tsx";
 import { Card } from "@/shared/ui/cards.tsx";
 import { Picture } from "@/shared/ui/images.tsx";
 import { bentoImages } from "@/shared/utils/bento-images.util.ts";
-import { titleInitial } from "@/shared/utils/title-initial.util.ts";
-import { BentoCard, FactCard, StepCard, ProductCard, ServiceCard, TeamCard, ValueCard, WorkCard } from "@/components/cards.tsx";
+import { BentoCard, BrandLogo, FactCard, StepCard, ProductCard, ServiceCard, TeamCard, ValueCard, WorkCard } from "@/components/cards.tsx";
 import { useContent } from "@/shared/i18n";
 import { Badge } from "@/shared/ui/badges.tsx";
 import { Fragment } from "react";
@@ -337,20 +337,12 @@ function DetailHeroText({ detail }: DetailBodyProps) {
   );
 }
 
-function DetailIcon({ title, brand }: DetailIconProps) {
-  return (
-    <div data-part="detail-icon" aria-hidden="true" style={{ background: brand }} className="flex size-[128px] shrink-0 items-center justify-center rounded-[28px] text-[length:64px] font-semibold text-paper max-[640px]:size-[88px] max-[640px]:text-[length:44px]">
-      {titleInitial(title)}
-    </div>
-  );
-}
-
-const HERO_GLASS = "relative flex min-h-[260px] items-center gap-6 bg-white/60 bg-grid [--grid-line:#fff] p-[clamp(1.5rem,4vw,3rem)] backdrop-blur-md max-[900px]:flex-col max-[900px]:items-start";
+const HERO_GLASS = "relative flex min-h-[260px] items-center gap-6 bg-white/15 bg-grid p-[clamp(1.5rem,4vw,3rem)] backdrop-blur-2xl max-[900px]:flex-col max-[900px]:items-start";
 
 function HeroGlass({ detail }: DetailBodyProps) {
   return (
-    <div data-part="detail-glass" className={HERO_GLASS}>
-      {detail.brand ? <DetailIcon title={detail.title} brand={detail.brand} /> : null}
+    <div data-part="detail-glass" className={HERO_GLASS} style={{ "--grid-line": detail.tone } as CSSProperties}>
+      {detail.icon && detail.iconBackground ? <BrandLogo icon={detail.icon} background={detail.iconBackground} /> : null}
       <DetailHeroText detail={detail} />
       <DetailActions detail={detail} />
     </div>

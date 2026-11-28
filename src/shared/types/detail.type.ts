@@ -33,6 +33,8 @@ export type DetailModel = {
   brand?: string;
   tone?: string;
   edge?: string;
+  icon?: string;
+  iconBackground?: string;
   shapes: readonly HeroShape[];
   facts: readonly DetailFact[];
   sections: readonly DetailSection[];
