@@ -47,5 +47,5 @@ export function brandLight(main: string): string {
 
 /** Gives an edge colour close to white, a little deeper than the background. */
 export function brandEdge(main: string): string {
-  return tone(main, 0.9);
+  return tone(main, 0.94);
 }

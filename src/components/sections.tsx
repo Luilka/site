@@ -345,11 +345,11 @@ function DetailIcon({ title, brand }: DetailIconProps) {
   );
 }
 
-const HERO_GLASS = "relative flex min-h-[260px] items-center gap-6 p-[clamp(1.5rem,4vw,3rem)] backdrop-blur-md max-[900px]:flex-col max-[900px]:items-start";
+const HERO_GLASS = "relative flex min-h-[260px] items-center gap-6 bg-white/60 bg-grid [--grid-line:#fff] p-[clamp(1.5rem,4vw,3rem)] backdrop-blur-md max-[900px]:flex-col max-[900px]:items-start";
 
 function HeroGlass({ detail }: DetailBodyProps) {
   return (
-    <div data-part="detail-glass" className={HERO_GLASS} style={{ background: detail.tone ? `${detail.tone}73` : undefined }}>
+    <div data-part="detail-glass" className={HERO_GLASS}>
       {detail.brand ? <DetailIcon title={detail.title} brand={detail.brand} /> : null}
       <DetailHeroText detail={detail} />
       <DetailActions detail={detail} />

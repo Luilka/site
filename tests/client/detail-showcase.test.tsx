@@ -47,10 +47,14 @@ describe("showcase hero", () => {
     expect(second).toBe(first);
   });
 
-  it("lays a blurred glass over the shapes, as tall as a banner", () => {
+  it("lays the same frosted glass as the header over the shapes, as tall as a banner", () => {
     const { container } = render(<ProductDetail lang="fr" slug="tala" />);
     const glass = part(container, "detail-glass");
-    expect(glass.className).toContain("backdrop-blur");
+    expect(glass.className).toContain("bg-white/60");
+    expect(glass.className).toContain("backdrop-blur-md");
+    expect(glass.className).toContain("bg-grid");
+    expect(glass.className).toContain("[--grid-line:#fff]");
+    expect(glass.style.background).toBe("");
     expect(glass.className).toContain("min-h-[260px]");
   });
 

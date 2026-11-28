@@ -34,9 +34,9 @@ describe("brand tones", () => {
     expect(brandLight("#7853FF").toLowerCase()).not.toBe("#ffffff");
   });
 
-  it("gives an edge close to white too, a little deeper than the background", () => {
+  it("gives an edge so close to white that it stays discreet, a little deeper than the background", () => {
     const [, , light] = hexToHsl(brandEdge("#7853FF"));
-    expect(light).toBeGreaterThan(0.85);
+    expect(light).toBeGreaterThan(0.92);
     expect(light).toBeLessThan(hexToHsl(brandLight("#7853FF"))[2]);
   });
 
