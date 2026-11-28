@@ -60,6 +60,7 @@ describe("showcase hero", () => {
     expect(glass.className).not.toContain("[--grid-line");
     expect(glass.style.getPropertyValue("--grid-line").toLowerCase()).toBe(brandLight("#7853FF").toLowerCase());
     expect(glass.style.background).toBe("");
+    expect(glass.style.color).not.toBe("");
     expect(glass.className).toContain("min-h-[260px]");
   });
 

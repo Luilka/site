@@ -332,7 +332,7 @@ function DetailHeroText({ detail }: DetailBodyProps) {
   return (
     <div className="min-w-0 flex-1">
       <PageTitle>{detail.title}</PageTitle>
-      <p className="mt-3 max-w-[40rem] text-(length:--text-base) text-text/80 leading-[1.6]">{detail.description}</p>
+      <p className="mt-3 max-w-[40rem] text-(length:--text-base) leading-[1.6]">{detail.description}</p>
     </div>
   );
 }
@@ -341,7 +341,7 @@ const HERO_GLASS = "relative flex min-h-[260px] items-center gap-6 bg-white/15 b
 
 function HeroGlass({ detail }: DetailBodyProps) {
   return (
-    <div data-part="detail-glass" className={HERO_GLASS} style={{ "--grid-line": detail.tone } as CSSProperties}>
+    <div data-part="detail-glass" className={HERO_GLASS} style={{ "--grid-line": detail.tone, color: detail.ink } as CSSProperties}>
       {detail.icon && detail.iconBackground ? <BrandLogo icon={detail.icon} background={detail.iconBackground} /> : null}
       <DetailHeroText detail={detail} />
       <DetailActions detail={detail} />

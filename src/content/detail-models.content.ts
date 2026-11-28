@@ -2,7 +2,8 @@ import { dictionaries } from "@/shared/i18n/dictionaries.i18n.ts";
 import type { DetailImage, DetailKind, DetailModel, DetailSlugs, DetailSpec, Dictionary, Language, RawDetail } from "@/shared/types";
 import { detailTexts } from "./detail-texts.content.ts";
 import { coverName } from "@/shared/utils/cover-name.util.ts";
-import { brandEdge, brandGradient, brandLight, brandShades } from "@/shared/utils/brand-shades.util.ts";
+import { brandEdge, brandGradient, brandInk, brandLight, brandShades } from "@/shared/utils/brand-shades.util.ts";
+import { mixWhite, readableInk } from "@/shared/utils/contrast.util.ts";
 import { heroShapes } from "@/shared/utils/hero-shapes.util.ts";
 import { detailHref } from "@/shared/utils/detail-href.util.ts";
 import brandSource from "./brand-colors.json";
@@ -61,11 +62,19 @@ function iconOf(kind: DetailKind, slug: string): string | undefined {
   return icons[kind]?.[slug];
 }
 
-function brandFields(kind: DetailKind, slug: string, title: string): Pick<DetailModel, "brand" | "tone" | "edge" | "shapes" | "icon" | "iconBackground"> {
+function inkOn(brand: string, tone: string, colors: readonly string[]): string {
+  const surfaces = [tone, ...colors].map((color) => mixWhite(color, 0.15));
+  return readableInk(surfaces, [brandInk(brand), "#ffffff"]);
+}
+
+type BrandFields = Pick<DetailModel, "brand" | "tone" | "edge" | "shapes" | "icon" | "iconBackground" | "ink">;
+
+function brandFields(kind: DetailKind, slug: string, title: string): BrandFields {
   const brand = brandOf(kind, slug);
   if (!brand) return { shapes: [] };
-  const look = { tone: brandLight(brand), edge: brandEdge(brand), iconBackground: brandGradient(brand) };
-  return { brand, ...look, icon: iconOf(kind, slug), shapes: heroShapes(title, brandShades(brand)) };
+  const [tone, colors] = [brandLight(brand), brandShades(brand)];
+  const look = { tone, edge: brandEdge(brand), iconBackground: brandGradient(brand), ink: inkOn(brand, tone, colors) };
+  return { brand, ...look, icon: iconOf(kind, slug), shapes: heroShapes(title, colors) };
 }
 
 function toModel(language: Language, content: Dictionary, kind: DetailKind, raw: RawDetail): DetailModel {

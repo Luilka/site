@@ -34,6 +34,7 @@ export type DetailModel = {
   tone?: string;
   edge?: string;
   icon?: string;
+  ink?: string;
   iconBackground?: string;
   shapes: readonly HeroShape[];
   facts: readonly DetailFact[];

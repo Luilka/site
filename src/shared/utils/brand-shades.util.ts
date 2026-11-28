@@ -1,3 +1,5 @@
+import { luminance } from "@/shared/utils/contrast.util.ts";
+
 function channels(hex: string): number[] {
   return [1, 3, 5].map((start) => parseInt(hex.slice(start, start + 2), 16) / 255);
 }
@@ -30,14 +32,29 @@ function shift(hex: string, hueShift: number, lightShift: number): string {
   return hslToHex((hue + hueShift + 360) % 360, saturation, Math.min(0.92, Math.max(0.4, light + lightShift)));
 }
 
-/** Gives the brand colour and three close shades: a neighbour on each side of its hue and a lighter one. */
+/** Lifts a brand colour to one vivid level for every brand, keeping its hue and light enough for dark text. */
+export function brandVivid(main: string): string {
+  const [hue, saturation] = hexToHsl(main);
+  const vivid = Math.min(0.9, Math.max(0.75, saturation));
+  let light = 0.65;
+  while (luminance(hslToHex(hue, vivid, light)) < 0.34 && light < 0.85) light += 0.02;
+  return hslToHex(hue, vivid, light);
+}
+
+/** Gives the vivid brand colour and three close shades: a neighbour on each side of its hue and a lighter one. */
 export function brandShades(main: string): string[] {
-  return [main, shift(main, -14, 0.12), shift(main, 14, -0.1), shift(main, 0, 0.22)];
+  const base = brandVivid(main);
+  return [base, shift(base, -14, 0.08), shift(base, 14, -0.08), shift(base, 0, 0.14)];
 }
 
 function tone(main: string, light: number): string {
   const [hue, saturation] = hexToHsl(main);
-  return hslToHex(hue, Math.min(saturation, 0.7), light);
+  return hslToHex(hue, Math.min(0.7, Math.max(0.6, saturation)), light);
+}
+
+/** Gives a very dark ink with the hue of the brand colour, to write text on its light background. */
+export function brandInk(main: string): string {
+  return hslToHex(hexToHsl(main)[0], 0.5, 0.08);
 }
 
 /** Gives a light background tinted with the hue of the brand colour, not too white. */

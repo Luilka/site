@@ -1,13 +1,26 @@
 import { describe, expect, it } from "vitest";
-import { brandEdge, brandGradient, brandLight, brandShades, hexToHsl } from "@/shared/utils/brand-shades.util.ts";
+import { brandEdge, brandGradient, brandInk, brandLight, brandShades, brandVivid, hexToHsl } from "@/shared/utils/brand-shades.util.ts";
 import { heroShapes } from "@/shared/utils/hero-shapes.util.ts";
 
 const COLORS = ["#7853FF", "#9B7DFF", "#5B3AE0", "#B7A0FF"];
 
+describe("brand vivid", () => {
+  it("lifts any brand colour to the same vivid level, keeping its hue", () => {
+    for (const main of ["#273879", "#6E5FC1", "#EE7E60", "#4F7CFF", "#7853FF"]) {
+      const [hue, saturation, light] = hexToHsl(brandVivid(main));
+      expect(saturation).toBeGreaterThanOrEqual(0.74);
+      expect(light).toBeGreaterThan(0.6);
+      expect(light).toBeLessThan(0.9);
+      const gap = Math.abs(hue - (hexToHsl(main)[0] ?? 0));
+      expect(Math.min(gap, 360 - gap)).toBeLessThanOrEqual(4);
+    }
+  });
+});
+
 describe("brand shades", () => {
-  it("starts with the brand colour and gives four distinct colours", () => {
+  it("starts with the vivid colour and gives four distinct colours", () => {
     const shades = brandShades("#7853FF");
-    expect(shades[0]).toBe("#7853FF");
+    expect(shades[0]).toBe(brandVivid("#7853FF"));
     expect(shades).toHaveLength(4);
     expect(new Set(shades.map((item) => item.toLowerCase())).size).toBe(4);
     expect(shades.every((item) => /^#[0-9a-f]{6}$/i.test(item))).toBe(true);
@@ -23,6 +36,14 @@ describe("brand shades", () => {
 
   it("reads grey as having no saturation", () => {
     expect(hexToHsl("#808080")[1]).toBe(0);
+  });
+});
+
+describe("brand ink", () => {
+  it("is a very dark shade with the hue of the brand", () => {
+    const [hue, , light] = hexToHsl(brandInk("#EE7E60"));
+    expect(light).toBeLessThan(0.15);
+    expect(Math.min(Math.abs(hue - (hexToHsl("#EE7E60")[0] ?? 0)), 360)).toBeLessThanOrEqual(4);
   });
 });
 
