@@ -3,11 +3,12 @@ import { Container } from "@/shared/ui/containers.tsx";
 import { ActionLink, Breadcrumb, ContactButton, ContactPanel, PageLead, PageTitle, NotFoundPanel } from "@/components/patterns.tsx";
 import type { SectionProps } from "@/shared/types/section-props.type.ts";
 import { infoHref } from "@/shared/utils/info-href.util.ts";
-import type { AboutArtProps, DetailTabsProps, TabBadgeProps, TabButtonProps, TabListProps, TabPanelsProps, InfoBlockProps, DetailAboutProps, DetailFactsProps, HeroShapesProps, NextDetailProps, ParagraphsProps, PointsProps, AboutHeroProps, FilmPlayerProps, FilmSectionProps, FilmTranscriptProps, AboutSectionProps, AboutTextProps, BandProps, CardGridProps, CollectionSectionProps, DetailBackLinkProps, DetailBodyProps, DetailPageProps, DetailRouteViewProps, HeadingTextProps, InfoCard, InfoCardBodyProps, InfoCardProps, InfoSectionProps, MissionDetailsProps, MissionSectionProps, ProcessSectionProps, SectionHeadingProps, TeamGridProps, TeamSectionProps, ValueGridProps, ValuesSectionProps } from "@/shared/types";
+import type { AboutArtProps, DetailTabsProps, StagePanelProps, TabBadgeProps, TabButtonProps, TabListProps, TabPanelsProps, InfoBlockProps, DetailAboutProps, DetailFactsProps, HeroShapesProps, NextDetailProps, ParagraphsProps, PointsProps, AboutHeroProps, FilmPlayerProps, FilmSectionProps, FilmTranscriptProps, AboutSectionProps, AboutTextProps, BandProps, CardGridProps, CollectionSectionProps, DetailBackLinkProps, DetailBodyProps, DetailPageProps, DetailRouteViewProps, HeadingTextProps, InfoCard, InfoCardBodyProps, InfoCardProps, InfoSectionProps, MissionDetailsProps, MissionSectionProps, ProcessSectionProps, SectionHeadingProps, TeamGridProps, TeamSectionProps, ValueGridProps, ValuesSectionProps } from "@/shared/types";
 import { buttonClasses } from "@/shared/ui/buttons.tsx";
 import { Link } from "@/shared/ui/links.tsx";
 import { Card } from "@/shared/ui/cards.tsx";
 import { Picture } from "@/shared/ui/images.tsx";
+import { groupByStage } from "@/shared/utils/group-by-stage.util.ts";
 import { useTabs } from "@/shared/hooks/use-tabs.hook.ts";
 import { bentoImages } from "@/shared/utils/bento-images.util.ts";
 import { BentoCard, BrandLogo, FactCard, StepCard, ProductCard, ServiceCard, TeamCard, ValueCard, WorkCard } from "@/components/cards.tsx";
@@ -416,7 +417,7 @@ function TabList({ items, tabs }: TabListProps) {
   const { detailTabs } = useContent();
   return (
     <Container className="pt-[24px]">
-      <div role="tablist" aria-label={detailTabs.label} className="flex gap-6 border-b border-b-[var(--border-ui)]" onKeyDown={tabs.onKeyDown}>
+      <div role="tablist" aria-label={detailTabs.label} className="flex gap-6 overflow-x-auto border-b border-b-[var(--border-ui)]" onKeyDown={tabs.onKeyDown}>
         {items.map((tab, position) => <TabButton key={tab.label} tab={tab} position={position} tabs={tabs} />)}
       </div>
     </Container>
@@ -441,21 +442,22 @@ function DetailTabs({ items, panels }: DetailTabsProps) {
   );
 }
 
-function DetailOverview({ detail }: DetailBodyProps) {
+function StagePanel({ group, facts }: StagePanelProps) {
   return (
     <>
-      <DetailFacts facts={detail.facts} />
-      <DetailBlocks sections={detail.sections} />
+      <DetailFacts facts={group.stage === "mission" ? facts : []} />
+      <DetailBlocks sections={group.sections} />
     </>
   );
 }
 
 function DetailContent({ detail }: DetailBodyProps) {
   const { detailTabs } = useContent();
+  const groups = groupByStage(detail.sections);
   const images = bentoImages(detail.cover, detail.gallery).length;
-  const items = [{ label: detailTabs.overview, count: detail.sections.length }, { label: detailTabs.gallery, count: images }];
-  const overview = <DetailOverview detail={detail} />;
-  return images === 0 ? overview : <DetailTabs items={items} panels={[overview, <DetailBento detail={detail} />]} />;
+  const items = [...Array.from(groups, (group) => ({ label: detailTabs[group.stage], count: group.sections.length })), { label: detailTabs.gallery, count: images }];
+  const panels = [...groups.map((group) => <StagePanel key={group.stage} group={group} facts={detail.facts} />), <DetailBento key="gallery" detail={detail} />];
+  return images === 0 ? <>{panels.slice(0, groups.length)}</> : <DetailTabs items={items} panels={panels} />;
 }
 
 export function DetailPage({ detail }: DetailPageProps) {

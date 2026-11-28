@@ -21,7 +21,15 @@ export type DetailFact = {
   value: string;
 };
 
+export type StageKey = "problem" | "mission" | "design" | "deliverables";
+
+export type DetailStage = {
+  stage: StageKey;
+  sections: readonly DetailSection[];
+};
+
 export type DetailSection = {
+  stage: StageKey;
   title: string;
   paragraphs: readonly string[];
   points?: readonly string[];

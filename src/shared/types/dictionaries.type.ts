@@ -266,6 +266,9 @@ export type DropdownCopy = {
 
 export type DetailTabsCopy = {
   label: string;
-  overview: string;
+  problem: string;
+  mission: string;
+  design: string;
+  deliverables: string;
   gallery: string;
 };

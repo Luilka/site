@@ -178,15 +178,15 @@ describe("text blocks", () => {
   it("writes one wide block per section, with a large title and the text beside it", () => {
     const { container } = render(<ProductDetail lang="fr" slug="tala" />);
     const blocks = Array.from(container.querySelectorAll("[data-part='detail-block']"));
-    expect(Array.from(blocks, (block) => block.querySelector("h2")?.textContent)).toEqual(["Le produit", "Ce que montre l'interface", "Nos choix de conception"]);
+    expect(Array.from(blocks, (block) => block.querySelector("h2")?.textContent)).toEqual(["Le défi", "La mission", "Nos choix de conception", "Les écrans"]);
     expect(blocks[0]?.querySelector("h2")?.className).toContain("text-(length:--text-2xl)");
-    expect(within(blocks[1] as HTMLElement).getAllByRole("listitem").length).toBeGreaterThanOrEqual(3);
+    expect(within(blocks[3] as HTMLElement).getAllByRole("listitem", { hidden: true }).length).toBeGreaterThanOrEqual(3);
   });
 
   it("reads in English on an English page", () => {
     at("/en/products/tala");
     render(<ProductDetail lang="en" slug="tala" />);
-    expect(screen.getByRole("heading", { level: 2, name: "The product" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 2, name: "The mission", hidden: true })).toBeTruthy();
     expect(screen.getByRole("link", { name: /Next product/ }).getAttribute("href")).toBe("/en/products/vuga");
   });
 

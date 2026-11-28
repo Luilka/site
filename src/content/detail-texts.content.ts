@@ -10,9 +10,10 @@ const FR: Record<string, DetailContent> = {
       { label: "Conception", value: "Luilka : UX Design et UI design" },
     ],
     sections: [
-      { title: "Le produit", paragraphs: ["Tala est une plateforme de streaming vidéo. On y parcourt un catalogue, on reprend une lecture là où elle s'est arrêtée et on lance une vidéo en un geste."] },
-      { title: "Ce que montre l'interface", paragraphs: [], points: ["Une affiche à la une, avec un bouton de lecture bien visible.", "Une rangée « Continuer à regarder », qui montre où en est chaque vidéo.", "Une navigation en bas de l'écran, à portée de pouce."] },
-      { title: "Nos choix de conception", paragraphs: ["Un fond sombre, pour que l'image reste au centre de l'écran. Peu de texte et une seule action principale par écran, pour que le choix d'une vidéo prenne quelques secondes."] },
+      { stage: "problem", title: "Le défi", paragraphs: ["Choisir une vidéo et la lancer doit prendre quelques secondes, depuis un téléphone."] },
+      { stage: "mission", title: "La mission", paragraphs: ["Tala est une plateforme de streaming vidéo. On y parcourt un catalogue, on reprend une lecture là où elle s'est arrêtée et on lance une vidéo en un geste.", "Luilka en a conçu l'UX Design et l'UI design."] },
+      { stage: "design", title: "Nos choix de conception", paragraphs: ["Un fond sombre, pour que l'image reste au centre de l'écran. Peu de texte et une seule action principale par écran, pour que le choix d'une vidéo prenne quelques secondes."] },
+      { stage: "deliverables", title: "Les écrans", paragraphs: [], points: ["Une affiche à la une, avec un bouton de lecture bien visible.", "Une rangée « Continuer à regarder », qui montre où en est chaque vidéo.", "Une navigation en bas de l'écran, à portée de pouce."] },
     ],
     captions: {
       "/images/gallery/tala-1.webp": "L'accueil : l'affiche à la une et le bouton de lecture.",
@@ -28,9 +29,10 @@ const FR: Record<string, DetailContent> = {
       { label: "Conception", value: "Luilka : UX Design et UI design" },
     ],
     sections: [
-      { title: "Le produit", paragraphs: ["Vuga aide à trouver un logement à louer : une maison, un appartement ou un studio. On filtre par type, on regarde l'annonce en grand et on réserve une visite sans quitter l'écran."] },
-      { title: "Ce que montre l'interface", paragraphs: [], points: ["Des filtres par type de logement, en haut de l'écran.", "Une annonce par carte, avec le quartier et les atouts essentiels.", "Un cœur pour garder une annonce de côté.", "Un bouton « Réserver une visite », toujours visible."] },
-      { title: "Nos choix de conception", paragraphs: ["Un fond clair, pour que les photos du logement restent lisibles. Une carte par annonce, pour comparer sans ouvrir chaque page."] },
+      { stage: "problem", title: "Le défi", paragraphs: ["Comparer des logements à louer doit se faire sans ouvrir chaque annonce."] },
+      { stage: "mission", title: "La mission", paragraphs: ["Vuga aide à trouver un logement à louer : une maison, un appartement ou un studio. On filtre par type, on regarde l'annonce en grand et on réserve une visite sans quitter l'écran.", "Luilka en a conçu l'UX Design et l'UI design."] },
+      { stage: "design", title: "Nos choix de conception", paragraphs: ["Un fond clair, pour que les photos du logement restent lisibles. Une carte par annonce, pour comparer sans ouvrir chaque page."] },
+      { stage: "deliverables", title: "Les écrans", paragraphs: [], points: ["Des filtres par type de logement, en haut de l'écran.", "Une annonce par carte, avec le quartier et les atouts essentiels.", "Un cœur pour garder une annonce de côté.", "Un bouton « Réserver une visite », toujours visible."] },
     ],
     captions: {
       "/images/gallery/vuga-1.webp": "La recherche : les filtres par type de logement et la première annonce.",
@@ -46,9 +48,10 @@ const FR: Record<string, DetailContent> = {
       { label: "Support", value: MOBILE.fr },
     ],
     sections: [
-      { title: "Le produit", paragraphs: ["Pro est un réseau social professionnel dont le flux est fait de vidéos verticales. On y découvre des parcours et des projets en quelques secondes, puis on suit la personne, on aime, on commente et on partage."] },
-      { title: "Ce que montre l'interface", paragraphs: [], points: ["Un flux plein écran, qui passe à la vidéo suivante d'un geste.", "Les actions (suivre, aimer, commenter, partager) sur le bord droit de l'écran.", "Le nom, le rôle et la légende de la personne, en bas de la vidéo.", "Deux onglets en haut : Réseau et Pour vous."] },
-      { title: "Nos choix de conception", paragraphs: ["Le plein écran laisse toute la place à la personne qui parle. Les actions restent sous le pouce, sans cacher la vidéo."] },
+      { stage: "problem", title: "Le défi", paragraphs: ["Présenter un parcours professionnel doit prendre quelques secondes, pas plusieurs pages de texte."] },
+      { stage: "mission", title: "La mission", paragraphs: ["Pro est un réseau social professionnel dont le flux est fait de vidéos verticales. On y découvre des parcours et des projets en quelques secondes, puis on suit la personne, on aime, on commente et on partage."] },
+      { stage: "design", title: "Nos choix de conception", paragraphs: ["Le plein écran laisse toute la place à la personne qui parle. Les actions restent sous le pouce, sans cacher la vidéo."] },
+      { stage: "deliverables", title: "Les écrans", paragraphs: [], points: ["Un flux plein écran, qui passe à la vidéo suivante d'un geste.", "Les actions (suivre, aimer, commenter, partager) sur le bord droit de l'écran.", "Le nom, le rôle et la légende de la personne, en bas de la vidéo.", "Deux onglets en haut : Réseau et Pour vous."] },
     ],
     captions: {
       "/images/gallery/pro-1.webp": "Le flux : une vidéo verticale en plein écran.",
@@ -63,8 +66,9 @@ const FR: Record<string, DetailContent> = {
       { label: "Support", value: MOBILE.fr },
     ],
     sections: [
-      { title: "La mission", paragraphs: ["Yano est une application mobile. Luilka a pris en charge son UX Design."] },
-      { title: "Ce que couvre l'UX Design", paragraphs: ["Nous observons les utilisateurs, cadrons le problème et concevons des parcours testés avant l'interface. Livrable : parcours et prototype."] },
+      { stage: "mission", title: "La mission", paragraphs: ["Yano est une application mobile. Luilka a pris en charge son UX Design."] },
+      { stage: "design", title: "Notre approche", paragraphs: ["Nous observons les utilisateurs, cadrons le problème et testons les parcours avant l'interface."] },
+      { stage: "deliverables", title: "Les livrables", paragraphs: ["Des parcours et un prototype."] },
     ],
   },
   "work/vox-congo": {
@@ -73,8 +77,9 @@ const FR: Record<string, DetailContent> = {
       { label: "Support", value: MOBILE.fr },
     ],
     sections: [
-      { title: "La mission", paragraphs: ["Vox Congo est une application mobile. Luilka a pris en charge son UX Design et son UI design."] },
-      { title: "Ce que couvrent l'UX Design et l'UI design", paragraphs: ["Nous observons les utilisateurs, cadrons le problème et concevons des parcours testés avant l'interface.", "Nous concevons des écrans clairs, avec leurs états et des composants accessibles. Les mots sont intégrés dès la première maquette."] },
+      { stage: "mission", title: "La mission", paragraphs: ["Vox Congo est une application mobile. Luilka a pris en charge son UX Design et son UI design."] },
+      { stage: "design", title: "Notre approche", paragraphs: ["Nous observons les utilisateurs, cadrons le problème et concevons des parcours testés avant l'interface.", "Nous concevons des écrans clairs, avec leurs états et des composants accessibles. Les mots sont intégrés dès la première maquette."] },
+      { stage: "deliverables", title: "Les livrables", paragraphs: [], points: ["Des parcours et un prototype (UX Design).", "Des écrans clairs, avec leurs états et des composants accessibles (UI design)."] },
     ],
   },
   "work/mitemo": {
@@ -83,8 +88,8 @@ const FR: Record<string, DetailContent> = {
       { label: "Services", value: "UX Design, UI design, Software, COM" },
     ],
     sections: [
-      { title: "La mission", paragraphs: ["Mitemo est un projet complet : Luilka a pris en charge tous ses services, de l'UX Design à la COM."] },
-      { title: "Ce que couvrent les quatre services", paragraphs: [], points: ["UX Design : observer les utilisateurs, cadrer le problème et concevoir des parcours testés.", "UI design : des écrans clairs, avec leurs états et des composants accessibles.", "Software : l'application, de l'interface à la mise en ligne.", "COM : la page produit, le ton et les messages utiles au quotidien."] },
+      { stage: "mission", title: "La mission", paragraphs: ["Mitemo est un projet complet : Luilka a pris en charge tous ses services, de l'UX Design à la COM."] },
+      { stage: "deliverables", title: "Ce que couvrent les quatre services", paragraphs: [], points: ["UX Design : observer les utilisateurs, cadrer le problème et concevoir des parcours testés.", "UI design : des écrans clairs, avec leurs états et des composants accessibles.", "Software : l'application, de l'interface à la mise en ligne.", "COM : la page produit, le ton et les messages utiles au quotidien."] },
     ],
   },
   "work/privatis-capital-invest": {
@@ -92,8 +97,8 @@ const FR: Record<string, DetailContent> = {
       { label: "Mission", value: "Rebranding, système de design et charte graphique" },
     ],
     sections: [
-      { title: "La mission", paragraphs: ["Pour Privatis Capital Invest, Luilka a mené un rebranding, un système de design et une charte graphique."] },
-      { title: "Ce que couvre chaque livrable", paragraphs: [], points: ["Le rebranding : une identité visuelle repensée.", "Le système de design : des composants et des règles réutilisables par les équipes.", "La charte graphique : les règles d'usage de la marque."] },
+      { stage: "mission", title: "La mission", paragraphs: ["Pour Privatis Capital Invest, Luilka a mené un rebranding, un système de design et une charte graphique."] },
+      { stage: "deliverables", title: "Ce que couvre chaque livrable", paragraphs: [], points: ["Le rebranding : une identité visuelle repensée.", "Le système de design : des composants et des règles réutilisables par les équipes.", "La charte graphique : les règles d'usage de la marque."] },
     ],
   },
 };
@@ -106,9 +111,10 @@ const EN: Record<string, DetailContent> = {
       { label: "Design", value: "Luilka: UX Design and UI design" },
     ],
     sections: [
-      { title: "The product", paragraphs: ["Tala is a video streaming platform. You browse a catalogue, resume a video where it stopped and start a new one in a single tap."] },
-      { title: "What the interface shows", paragraphs: [], points: ["A featured poster with a clear play button.", "A \"Continue watching\" row that shows how far each video has gone.", "A navigation bar at the bottom of the screen, within thumb reach."] },
-      { title: "Our design choices", paragraphs: ["A dark background, so the picture stays at the centre of the screen. Little text and one main action per screen, so choosing a video takes a few seconds."] },
+      { stage: "problem", title: "The challenge", paragraphs: ["Choosing a video and starting it must take a few seconds, from a phone."] },
+      { stage: "mission", title: "The mission", paragraphs: ["Tala is a video streaming platform. You browse a catalogue, resume a video where it stopped and start a new one in a single tap.", "Luilka designed its UX Design and UI design."] },
+      { stage: "design", title: "Our design choices", paragraphs: ["A dark background, so the picture stays at the centre of the screen. Little text and one main action per screen, so choosing a video takes a few seconds."] },
+      { stage: "deliverables", title: "The screens", paragraphs: [], points: ["A featured poster with a clear play button.", "A \"Continue watching\" row that shows how far each video has gone.", "A navigation bar at the bottom of the screen, within thumb reach."] },
     ],
     captions: {
       "/images/gallery/tala-1.webp": "The home screen: the featured poster and the play button.",
@@ -124,9 +130,10 @@ const EN: Record<string, DetailContent> = {
       { label: "Design", value: "Luilka: UX Design and UI design" },
     ],
     sections: [
-      { title: "The product", paragraphs: ["Vuga helps people find a home to rent: a house, an apartment or a studio. You filter by type, look at the listing in full and book a visit without leaving the screen."] },
-      { title: "What the interface shows", paragraphs: [], points: ["Filters by type of home at the top of the screen.", "One card per listing, with the area and the key features.", "A heart to keep a listing aside.", "A \"Book a visit\" button that is always in view."] },
-      { title: "Our design choices", paragraphs: ["A light background, so the photos of the home stay readable. One card per listing, to compare without opening every page."] },
+      { stage: "problem", title: "The challenge", paragraphs: ["Comparing homes to rent must be possible without opening every listing."] },
+      { stage: "mission", title: "The mission", paragraphs: ["Vuga helps people find a home to rent: a house, an apartment or a studio. You filter by type, look at the listing in full and book a visit without leaving the screen.", "Luilka designed its UX Design and UI design."] },
+      { stage: "design", title: "Our design choices", paragraphs: ["A light background, so the photos of the home stay readable. One card per listing, to compare without opening every page."] },
+      { stage: "deliverables", title: "The screens", paragraphs: [], points: ["Filters by type of home at the top of the screen.", "One card per listing, with the area and the key features.", "A heart to keep a listing aside.", "A \"Book a visit\" button that is always in view."] },
     ],
     captions: {
       "/images/gallery/vuga-1.webp": "The search: filters by type of home and the first listing.",
@@ -142,9 +149,10 @@ const EN: Record<string, DetailContent> = {
       { label: "Medium", value: MOBILE.en },
     ],
     sections: [
-      { title: "The product", paragraphs: ["Pro is a professional social network whose feed is made of vertical videos. You discover careers and projects in a few seconds, then follow the person, like, comment and share."] },
-      { title: "What the interface shows", paragraphs: [], points: ["A full screen feed that moves to the next video with a swipe.", "The actions (follow, like, comment, share) on the right edge of the screen.", "The name, the role and the caption of the person at the bottom of the video.", "Two tabs at the top: Network and For you."] },
-      { title: "Our design choices", paragraphs: ["Full screen leaves all the room to the person speaking. The actions stay under the thumb without hiding the video."] },
+      { stage: "problem", title: "The challenge", paragraphs: ["Presenting a career must take a few seconds, not several pages of text."] },
+      { stage: "mission", title: "The mission", paragraphs: ["Pro is a professional social network whose feed is made of vertical videos. You discover careers and projects in a few seconds, then follow the person, like, comment and share."] },
+      { stage: "design", title: "Our design choices", paragraphs: ["Full screen leaves all the room to the person speaking. The actions stay under the thumb without hiding the video."] },
+      { stage: "deliverables", title: "The screens", paragraphs: [], points: ["A full screen feed that moves to the next video with a swipe.", "The actions (follow, like, comment, share) on the right edge of the screen.", "The name, the role and the caption of the person at the bottom of the video.", "Two tabs at the top: Network and For you."] },
     ],
     captions: {
       "/images/gallery/pro-1.webp": "The feed: a full screen vertical video.",
@@ -159,8 +167,9 @@ const EN: Record<string, DetailContent> = {
       { label: "Medium", value: MOBILE.en },
     ],
     sections: [
-      { title: "The mission", paragraphs: ["Yano is a mobile app. Luilka took charge of its UX Design."] },
-      { title: "What UX Design covers", paragraphs: ["We observe your users, frame the problem and test flows before the interface. Deliverable: journeys and prototype."] },
+      { stage: "mission", title: "The mission", paragraphs: ["Yano is a mobile app. Luilka took charge of its UX Design."] },
+      { stage: "design", title: "Our approach", paragraphs: ["We observe the users, frame the problem and test the flows before the interface."] },
+      { stage: "deliverables", title: "The deliverables", paragraphs: ["Journeys and a prototype."] },
     ],
   },
   "work/vox-congo": {
@@ -169,8 +178,9 @@ const EN: Record<string, DetailContent> = {
       { label: "Medium", value: MOBILE.en },
     ],
     sections: [
-      { title: "The mission", paragraphs: ["Vox Congo is a mobile app. Luilka took charge of its UX Design and UI design."] },
-      { title: "What UX Design and UI design cover", paragraphs: ["We observe your users, frame the problem and test flows before the interface.", "We design clear screens, states and accessible components. Words are part of the first draft."] },
+      { stage: "mission", title: "The mission", paragraphs: ["Vox Congo is a mobile app. Luilka took charge of its UX Design and UI design."] },
+      { stage: "design", title: "Our approach", paragraphs: ["We observe users, frame the problem and test flows before the interface.", "We design clear screens, states and accessible components. Words are part of the first draft."] },
+      { stage: "deliverables", title: "The deliverables", paragraphs: [], points: ["Journeys and a prototype (UX Design).", "Clear screens, with their states and accessible components (UI design)."] },
     ],
   },
   "work/mitemo": {
@@ -179,8 +189,8 @@ const EN: Record<string, DetailContent> = {
       { label: "Services", value: "UX Design, UI design, Software, COM" },
     ],
     sections: [
-      { title: "The mission", paragraphs: ["Mitemo is a full project: Luilka took charge of all its services, from UX Design to COM."] },
-      { title: "What the four services cover", paragraphs: [], points: ["UX Design: observe users, frame the problem and test flows.", "UI design: clear screens with their states and accessible components.", "Software: the app, from the interface through to release.", "COM: the product page, the tone and the everyday messages."] },
+      { stage: "mission", title: "The mission", paragraphs: ["Mitemo is a full project: Luilka took charge of all its services, from UX Design to COM."] },
+      { stage: "deliverables", title: "What the four services cover", paragraphs: [], points: ["UX Design: observe users, frame the problem and test flows.", "UI design: clear screens with their states and accessible components.", "Software: the app, from the interface through to release.", "COM: the product page, the tone and the everyday messages."] },
     ],
   },
   "work/privatis-capital-invest": {
@@ -188,8 +198,8 @@ const EN: Record<string, DetailContent> = {
       { label: "Mission", value: "Rebranding, design system and brand guidelines" },
     ],
     sections: [
-      { title: "The mission", paragraphs: ["For Privatis Capital Invest, Luilka carried out a rebranding, a design system and brand guidelines."] },
-      { title: "What each deliverable covers", paragraphs: [], points: ["Rebranding: a rethought visual identity.", "Design system: components and rules that teams can reuse.", "Brand guidelines: the rules for using the brand."] },
+      { stage: "mission", title: "The mission", paragraphs: ["For Privatis Capital Invest, Luilka carried out a rebranding, a design system and brand guidelines."] },
+      { stage: "deliverables", title: "What each deliverable covers", paragraphs: [], points: ["Rebranding: a rethought visual identity.", "Design system: components and rules that teams can reuse.", "Brand guidelines: the rules for using the brand."] },
     ],
   },
 };
