@@ -1,5 +1,5 @@
 import type { CaptionedImage, DetailCover, DetailImage } from "./detail.type.ts";
-import type { DetailFact, DetailSection } from "./content.type.ts";
+import type { DetailFact, DetailFeature, DetailSection } from "./content.type.ts";
 import type { TeamMember, ValueItem } from "./dictionaries.type.ts";
 
 export type CardIconProps = {
@@ -114,12 +114,13 @@ export type PointsProps = {
   items: readonly string[];
 };
 
-export type StoryTextProps = {
+export type FeatureTextProps = {
   section: DetailSection;
+  index: number;
 };
 
-export type StoryCardProps = {
-  section: DetailSection;
+export type FeatureRowProps = {
+  feature: DetailFeature;
   index: number;
 };
 

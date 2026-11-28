@@ -1,4 +1,5 @@
 import { render, screen, within } from "@testing-library/react";
+import { splitFeatures } from "@/shared/utils/split-features.util.ts";
 import { afterEach, describe, expect, it } from "vitest";
 import ProductDetail from "@/routes/[lang]/products/[slug].tsx";
 import ServiceDetail from "@/routes/[lang]/services/[slug].tsx";
@@ -9,6 +10,23 @@ function at(pathname: string): void {
 }
 
 afterEach(() => at("/fr"));
+
+const pic = (src: string) => ({ src, width: 1, height: 1 });
+
+describe("split features", () => {
+  it("pairs each section with the picture of the same position and keeps the pictures left over", () => {
+    const sections = [{ title: "A", paragraphs: [] }, { title: "B", paragraphs: [] }];
+    const split = splitFeatures(sections, [pic("1"), pic("2"), pic("3")]);
+    expect(Array.from(split.features, (item) => [item.section.title, item.image?.src])).toEqual([["A", "1"], ["B", "2"]]);
+    expect(Array.from(split.rest, (item) => item.src)).toEqual(["3"]);
+  });
+
+  it("keeps a section that has no picture", () => {
+    const split = splitFeatures([{ title: "A", paragraphs: [] }, { title: "B", paragraphs: [] }], [pic("1")]);
+    expect(split.features[1]?.image).toBeUndefined();
+    expect(split.rest).toEqual([]);
+  });
+});
 
 describe("product page content", () => {
   it("explains the product, what the interface shows and the design choices", () => {
@@ -35,7 +53,7 @@ describe("product page content", () => {
 
   it("captions every picture of the gallery with what it shows", () => {
     const { container } = render(<ProductDetail lang="fr" slug="tala" />);
-    const captions = Array.from(container.querySelectorAll("[data-part='gallery-row'] figcaption"), (item) => item.textContent);
+    const captions = Array.from(container.querySelectorAll("figcaption"), (item) => item.textContent);
     expect(captions).toHaveLength(4);
     expect(captions[0]).toContain("affiche à la une");
   });
@@ -47,28 +65,34 @@ describe("product page content", () => {
     expect(screen.getByText(/Tala is a video streaming platform/)).toBeTruthy();
   });
 
-  it("shows the text cards before the gallery", () => {
+  it("lays each section beside its picture, alternating the side like a product page", () => {
     const { container } = render(<ProductDetail lang="fr" slug="tala" />);
-    const heading = screen.getByRole("heading", { level: 2, name: "Le produit" });
-    const firstRow = container.querySelector("[data-part='gallery-row']") as Element;
-    expect(heading.compareDocumentPosition(firstRow) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    const rows = Array.from(container.querySelectorAll("[data-part='feature']"));
+    expect(rows).toHaveLength(3);
+    expect(rows[0]?.className).not.toContain("flex-row-reverse");
+    expect(rows[1]?.className).toContain("flex-row-reverse");
+    expect(rows[0]?.querySelector("h2")?.textContent).toBe("Le produit");
+    expect(rows[0]?.querySelector("img")?.getAttribute("src")).toContain("/images/gallery/tala-1");
+    expect(Array.from(rows, (row) => row.querySelector("[data-part='feature-number']")?.textContent)).toEqual(["01", "02", "03"]);
   });
 
-  it("writes the sections as numbered cards in the colours of the home page steps", () => {
+  it("shows the pictures left over after the sections as a showcase", () => {
     const { container } = render(<ProductDetail lang="fr" slug="tala" />);
-    const cards = Array.from(container.querySelectorAll("[data-part='story-section']"));
-    expect(cards).toHaveLength(3);
-    expect(cards[0]?.className).toContain("bg-night");
-    expect(cards[1]?.className).toContain("bg-gold");
-    expect(cards[2]?.className).toContain("bg-gray");
-    expect(Array.from(cards, (card) => card.querySelector("[data-part='story-number']")?.textContent)).toEqual(["01", "02", "03"]);
-    expect(cards[0]?.querySelector("[data-part='story-number']")?.className).toContain("bg-grid");
+    const showcase = container.querySelectorAll("[data-part='gallery-row']");
+    expect(showcase).toHaveLength(1);
+    expect(showcase[0]?.querySelector("img")?.getAttribute("src")).toContain("/images/gallery/tala-4");
   });
 
-  it("separates the parts of the page with the process band, as the home page does", () => {
+  it("opens the page with a contact action and a way back to the list", () => {
+    const { container } = render(<ProductDetail lang="fr" slug="tala" />);
+    const actions = container.querySelector("[data-part='detail-actions']") as HTMLElement;
+    expect(within(actions).getByRole("link", { name: /Nous contacter/ }).getAttribute("href")).toBe("/fr/contact");
+    expect(within(actions).getByRole("link", { name: /produits/i }).getAttribute("href")).toBe("/fr/products");
+  });
+
+  it("keeps a process band before the end of the page", () => {
     const { container } = render(<ProductDetail lang="fr" slug="tala" />);
     expect(container.querySelectorAll("[aria-hidden='true'] .lucide-motorbike").length).toBeGreaterThan(0);
-    expect(container.querySelectorAll(".animate-marquee-right, .animate-marquee").length).toBeGreaterThanOrEqual(2);
   });
 
   it("puts the next item on a dark card like the contact card", () => {
@@ -78,7 +102,7 @@ describe("product page content", () => {
 
   it("lays each caption on a glass panel over its picture", () => {
     const { container } = render(<ProductDetail lang="fr" slug="tala" />);
-    const caption = container.querySelector("[data-part='gallery-row'] figcaption");
+    const caption = container.querySelector("[data-part='feature'] figcaption");
     expect(caption?.className).toContain("backdrop-blur");
     expect(caption?.className).toContain("absolute");
   });
@@ -109,6 +133,6 @@ describe("pages without a text of their own", () => {
     at("/fr/services/ux-design");
     const { container } = render(<ServiceDetail lang="fr" slug="ux-design" />);
     expect(container.querySelectorAll("[data-part='fact']")).toHaveLength(0);
-    expect(container.querySelectorAll("[data-part='story-section']")).toHaveLength(0);
+    expect(container.querySelectorAll("[data-part='feature']")).toHaveLength(0);
   });
 });

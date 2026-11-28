@@ -13,7 +13,7 @@ import { initialsOf } from "@/shared/utils/initials.util.ts";
 import { profileLabel } from "@/shared/utils/profile-label.util.ts";
 import { twoDigits } from "@/shared/utils/two-digits.util.ts";
 import { coverName } from "@/shared/utils/cover-name.util.ts";
-import type { DetailPosterProps, FactPillProps, FactPillsProps, GalleryCardProps, ParagraphsProps, PointsProps, StoryCardProps, StoryTextProps, CardCoverProps, CardIconProps, ProductCardProps, ProductInfoProps, ProductHeaderProps, ProductTitleProps, ServiceCardProps, StepCardProps, StepTextProps, TeamCardProps, TeamLabelProps, TeamNameProps, TeamPortraitProps, TeamProfileLinkProps, ValueCardProps, ValueIconProps, ValueTextProps, WorkCardProps, WorkInfoProps, WorkWhoProps } from "@/shared/types";
+import type { DetailPosterProps, FactPillProps, FactPillsProps, GalleryCardProps, ParagraphsProps, PointsProps, FeatureRowProps, FeatureTextProps, CardCoverProps, CardIconProps, ProductCardProps, ProductInfoProps, ProductHeaderProps, ProductTitleProps, ServiceCardProps, StepCardProps, StepTextProps, TeamCardProps, TeamLabelProps, TeamNameProps, TeamPortraitProps, TeamProfileLinkProps, ValueCardProps, ValueIconProps, ValueTextProps, WorkCardProps, WorkInfoProps, WorkWhoProps } from "@/shared/types";
 
 const ICONS: Record<string, LucideIcon> = {
   "UX Design": PenTool,
@@ -247,29 +247,31 @@ export function TeamCard({ name, role, github }: TeamCardProps) {
 }
 
 function Paragraphs({ items }: ParagraphsProps) {
-  return <>{items.map((text) => <p key={text} className="mt-3 text-(length:--text-sm) opacity-85 leading-[1.6]">{text}</p>)}</>;
+  return <>{items.map((text) => <p key={text} className="mt-3 max-w-[480px] text-(length:--text-base) text-muted leading-[1.6]">{text}</p>)}</>;
 }
 
 function Points({ items }: PointsProps) {
-  return <ul className="mt-3 flex list-disc flex-col gap-2 pl-5 text-(length:--text-sm) opacity-85 leading-[1.6]">{items.map((text) => <li key={text}>{text}</li>)}</ul>;
+  return <ul className="mt-3 flex max-w-[480px] list-disc flex-col gap-2 pl-5 text-(length:--text-base) text-muted leading-[1.6]">{items.map((text) => <li key={text}>{text}</li>)}</ul>;
 }
 
-function StoryText({ section }: StoryTextProps) {
+function FeatureText({ section, index }: FeatureTextProps) {
   return (
-    <div className="p-8">
-      <h2 className="text-(length:--text-lg) font-semibold">{section.title}</h2>
+    <div className="flex flex-1 flex-col justify-center gap-1 p-4">
+      <span data-part="feature-number" className="text-(length:--text-sm) font-light text-gold">{twoDigits(index)}</span>
+      <h2 className="text-2xl font-semibold">{section.title}</h2>
       <Paragraphs items={section.paragraphs} />
       {section.points ? <Points items={section.points} /> : null}
     </div>
   );
 }
 
-export function StoryCard({ section, index }: StoryCardProps) {
+export function FeatureRow({ feature, index }: FeatureRowProps) {
+  const side = index % 2 === 1 ? "flex-row-reverse" : "flex-row";
   return (
-    <Card data-part="story-section" className={`flex flex-col rounded-[18px] p-[4px] ${STEP_TONES[index % STEP_TONES.length]}`}>
-      <StoryText section={section} />
-      <div data-part="story-number" className={`${NUMBER_PANEL} h-[140px]`}><span className="text-[length:72px]">{twoDigits(index)}</span></div>
-    </Card>
+    <div data-part="feature" className={`flex ${side} items-center gap-10 max-[800px]:flex-col`}>
+      <FeatureText section={feature.section} index={index} />
+      {feature.image ? <div className="flex-1"><GalleryCard image={feature.image} pair /></div> : null}
+    </div>
   );
 }
 

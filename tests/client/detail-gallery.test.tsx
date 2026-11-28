@@ -3,43 +3,26 @@ import { describe, expect, it } from "vitest";
 import ProductDetail from "@/routes/[lang]/products/[slug].tsx";
 import ServiceDetail from "@/routes/[lang]/services/[slug].tsx";
 import WorkDetail from "@/routes/[lang]/work/[slug].tsx";
-import { galleryRows } from "@/shared/utils/gallery-rows.util.ts";
-
-const image = (name: string) => ({ src: `/${name}.webp`, width: 1200, height: 800 });
-
-describe("gallery rows", () => {
-  it("alternates one wide picture and a pair, like the project pages of design studios", () => {
-    const rows = galleryRows([image("a"), image("b"), image("c"), image("d")]);
-    expect(Array.from(rows, (row) => row.length)).toEqual([1, 2, 1]);
-  });
-
-  it("keeps the order of the pictures and handles a short or empty list", () => {
-    const names = ["a", "b", "c", "d", "e", "f"];
-    const rows = galleryRows(Array.from(names, image));
-    expect(Array.from(rows.flat(), (item) => item.src)).toEqual(Array.from(names, (name) => `/${name}.webp`));
-    expect(galleryRows([image("a")])).toHaveLength(1);
-    expect(galleryRows([])).toEqual([]);
-  });
-});
 
 describe("project page", () => {
   it("shows the cover, four more pictures of the project and the cover of the next one", () => {
     const { container } = render(<WorkDetail lang="fr" slug="yano" />);
     expect(container.querySelectorAll("img")).toHaveLength(6);
     expect(container.querySelector("img")?.getAttribute("loading")).toBe("eager");
-    expect(container.querySelectorAll("[data-part='gallery-row'] img[loading='lazy']")).toHaveLength(4);
+    expect(container.querySelectorAll("figure img[loading='lazy']")).toHaveLength(4);
   });
 
-  it("lays the gallery out as a wide picture, a pair, then a wide picture", () => {
+  it("pairs the left over pictures of a project in one row after its two sections", () => {
     const { container } = render(<WorkDetail lang="fr" slug="yano" />);
+    expect(container.querySelectorAll("[data-part='feature']")).toHaveLength(2);
     const rows = container.querySelectorAll("[data-part='gallery-row']");
-    expect(Array.from(rows, (row) => row.children.length)).toEqual([1, 2, 1]);
-    expect(rows[1]?.className).toContain("grid-cols-2");
+    expect(Array.from(rows, (row) => row.children.length)).toEqual([2]);
+    expect(rows[0]?.className).toContain("grid-cols-2");
   });
 
   it("gives every product a gallery of its own pictures", () => {
     const { container } = render(<ProductDetail lang="fr" slug="tala" />);
-    const sources = Array.from(container.querySelectorAll("[data-part='gallery-row'] img"), (item) => item.getAttribute("src"));
+    const sources = Array.from(container.querySelectorAll("figure img"), (item) => item.getAttribute("src"));
     expect(sources).toHaveLength(4);
     expect(sources.every((source) => source?.includes("/images/gallery/tala-"))).toBe(true);
   });
