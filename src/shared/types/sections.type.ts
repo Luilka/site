@@ -173,20 +173,30 @@ export type TabsState = {
   register: (position: number) => (node: HTMLButtonElement | null) => void;
 };
 
+export type TabItem = {
+  label: string;
+  count: number;
+};
+
 export type DetailTabsProps = {
-  labels: readonly string[];
+  items: readonly TabItem[];
   panels: readonly ReactNode[];
 };
 
 export type TabListProps = {
-  labels: readonly string[];
+  items: readonly TabItem[];
   tabs: TabsState;
 };
 
 export type TabButtonProps = {
-  label: string;
+  tab: TabItem;
   position: number;
   tabs: TabsState;
+};
+
+export type TabBadgeProps = {
+  count: number;
+  selected: boolean;
 };
 
 export type TabPanelsProps = {

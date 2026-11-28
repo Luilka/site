@@ -42,7 +42,7 @@ describe("tabs after the hero", () => {
   it("offers an overview and a gallery, the overview being shown first", () => {
     render(<ProductDetail lang="fr" slug="tala" />);
     const tabs = screen.getAllByRole("tab");
-    expect(Array.from(tabs, (tab) => tab.textContent)).toEqual(["Aperçu", "Galerie"]);
+    expect(Array.from(tabs, (tab) => tab.querySelector("[data-part='tab-label']")?.textContent)).toEqual(["Aperçu", "Galerie"]);
     expect(tabs[0]?.getAttribute("aria-selected")).toBe("true");
     expect(tabs[1]?.getAttribute("aria-selected")).toBe("false");
   });
@@ -60,9 +60,9 @@ describe("tabs after the hero", () => {
 
   it("swaps the panels when a tab is chosen", () => {
     render(<ProductDetail lang="fr" slug="tala" />);
-    fireEvent.click(screen.getByRole("tab", { name: "Galerie" }));
+    fireEvent.click(screen.getByRole("tab", { name: /^Galerie/ }));
     const [overview, gallery] = screen.getAllByRole("tabpanel", { hidden: true });
-    expect(screen.getByRole("tab", { name: "Galerie" }).getAttribute("aria-selected")).toBe("true");
+    expect(screen.getByRole("tab", { name: /^Galerie/ }).getAttribute("aria-selected")).toBe("true");
     expect(gallery?.hasAttribute("hidden")).toBe(false);
     expect(overview?.hasAttribute("hidden")).toBe(true);
   });
@@ -90,19 +90,46 @@ describe("tabs after the hero", () => {
     expect(tabs[1]?.getAttribute("aria-selected")).toBe("true");
   });
 
-  it("styles the chosen tab dark and the others as outlines, with a target of at least 24 pixels", () => {
+  it("draws real tabs: a thin line under the whole bar and a thicker line under the chosen tab", () => {
     render(<ProductDetail lang="fr" slug="tala" />);
     const [first, second] = screen.getAllByRole("tab");
+    expect(screen.getByRole("tablist").className).toContain("border-b");
+    expect(first?.className).toContain("border-b-2");
+    expect(first?.className).toContain("border-night");
+    expect(second?.className).toContain("border-transparent");
+    expect(first?.className).not.toContain("bg-night");
+    expect(first?.className).not.toContain("pill-shape");
+  });
+
+  it("keeps a target of at least 24 pixels", () => {
+    render(<ProductDetail lang="fr" slug="tala" />);
+    expect(screen.getAllByRole("tab")[0]?.className).toContain("py-3");
+  });
+
+  it("puts a count badge beside each label: the text sections and the pictures", () => {
+    render(<ProductDetail lang="fr" slug="tala" />);
+    expect(Array.from(screen.getAllByRole("tab"), (tab) => tab.querySelector("[data-part='tab-badge']")?.textContent)).toEqual(["3", "5"]);
+  });
+
+  it("darkens the badge of the chosen tab only", () => {
+    render(<ProductDetail lang="fr" slug="tala" />);
+    const [first, second] = Array.from(screen.getAllByRole("tab"), (tab) => tab.querySelector("[data-part='tab-badge']"));
     expect(first?.className).toContain("bg-night");
     expect(second?.className).not.toContain("bg-night");
-    expect(second?.className).toContain("py-[8px]");
+    fireEvent.click(screen.getByRole("tab", { name: /^Galerie/ }));
+    expect(screen.getAllByRole("tab")[1]?.querySelector("[data-part='tab-badge']")?.className).toContain("bg-night");
+  });
+
+  it("counts a project the same way", () => {
+    render(<WorkDetail lang="fr" slug="yano" />);
+    expect(Array.from(screen.getAllByRole("tab"), (tab) => tab.querySelector("[data-part='tab-badge']")?.textContent)).toEqual(["2", "5"]);
   });
 
   it("works for a project and in English", () => {
     at("/en/work/yano");
     render(<WorkDetail lang="en" slug="yano" />);
     expect(screen.getByRole("tablist", { name: "Page sections" })).toBeTruthy();
-    expect(Array.from(screen.getAllByRole("tab"), (tab) => tab.textContent)).toEqual(["Overview", "Gallery"]);
+    expect(Array.from(screen.getAllByRole("tab"), (tab) => tab.querySelector("[data-part='tab-label']")?.textContent)).toEqual(["Overview", "Gallery"]);
   });
 
   it("shows no tabs on a page without pictures, and keeps its content", () => {
