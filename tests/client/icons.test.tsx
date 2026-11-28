@@ -11,6 +11,7 @@ const detail: DetailModel = {
   description: "Texte",
   backHref: "/products",
   backLabel: "Produits",
+  shapes: [],
   facts: [],
   sections: [],
   gallery: [],
