@@ -1,4 +1,4 @@
-import { ArrowUpRight, ChevronLeft, ChevronRight, Motorbike, Pause, Play, Volume2, VolumeX, CalendarDays } from "lucide-react";
+import { ArrowUpRight, ChevronRight, Motorbike, Pause, Play, Volume2, VolumeX, CalendarDays } from "lucide-react";
 import { buttonClasses } from "@/shared/ui/buttons.tsx";
 import site from "@/content/site.json";
 import { useConsent } from "@/shared/hooks/use-consent.hook.ts";
@@ -15,10 +15,8 @@ import { SpeedInsights } from "@vercel/speed-insights/react";
 import { motion } from "motion/react";
 import { useVideoPlayback } from "@/shared/hooks/use-video-playback.hook.ts";
 import { Badge } from "@/shared/ui/badges.tsx";
-import { Picture } from "@/shared/ui/images.tsx";
-import { useViewer } from "@/shared/hooks/use-viewer.hook.ts";
 import { cn } from "@/shared/utils/cn.util.ts";
-import type { ViewerOverlayProps, ViewerCaptionProps, ViewerPictureProps, DetailViewerProps, ViewerArrowsProps, ViewerStageProps, ViewerThumbProps, ViewerThumbsProps, ActionLinkProps, ConsentBannerProps, GoogleTagProps, ThirdPartyTagsProps, TrackersProps, BreadcrumbProps, ContactPanelProps, FeedbackBoundaryProps, PageFrameProps, PageHeroProps, PageHeroTextProps, PageLeadProps, PageTitleProps, ProcessBandProps, ReelSoundProps, ReelToggleProps, ReelVideoProps, ProcessStageListProps, ProcessStageProps, StageLabelProps, ContactButtonProps, RevealProps, StateCopyProps } from "@/shared/types";
+import type { ActionLinkProps, ConsentBannerProps, GoogleTagProps, ThirdPartyTagsProps, TrackersProps, BreadcrumbProps, ContactPanelProps, FeedbackBoundaryProps, PageFrameProps, PageHeroProps, PageHeroTextProps, PageLeadProps, PageTitleProps, ProcessBandProps, ReelSoundProps, ReelToggleProps, ReelVideoProps, ProcessStageListProps, ProcessStageProps, StageLabelProps, ContactButtonProps, RevealProps, StateCopyProps } from "@/shared/types";
 
 export function ActionLink({ action, className }: ActionLinkProps) {
   return (
@@ -336,75 +334,5 @@ export function Trackers({ settings = site.analytics }: TrackersProps) {
       <ThirdPartyTags plan={plan} />
       {plan.askConsent ? <ConsentBanner onAccept={accept} onRefuse={refuse} /> : null}
     </>
-  );
-}
-
-const ARROW = "flex size-10 cursor-pointer items-center justify-center rounded-full border border-paper/60 bg-paper/80 backdrop-blur-md";
-
-function ViewerArrows({ viewer }: ViewerArrowsProps) {
-  const { viewer: copy } = useContent();
-  return (
-    <div className="absolute bottom-3 right-3 flex gap-2">
-      <button type="button" className={ARROW} aria-label={copy.previous} onClick={viewer.previous}><ChevronLeft size={18} strokeWidth={1.8} aria-hidden="true" /></button>
-      <button type="button" className={ARROW} aria-label={copy.next} onClick={viewer.next}><ChevronRight size={18} strokeWidth={1.8} aria-hidden="true" /></button>
-    </div>
-  );
-}
-
-function ViewerThumb({ image, position, selected, onSelect }: ViewerThumbProps) {
-  const { viewer: copy } = useContent();
-  const ring = selected ? "border-night" : "border-transparent opacity-70 hover:opacity-100";
-  return (
-    <button type="button" className={`size-[84px] shrink-0 cursor-pointer overflow-hidden rounded-[12px] border-2 ${ring}`} aria-label={`${copy.show} ${position + 1}`} aria-current={selected ? "true" : undefined} onClick={() => onSelect(position)}>
-      <Picture className="size-full" image={image} />
-    </button>
-  );
-}
-
-function ViewerThumbs({ slides, viewer }: ViewerThumbsProps) {
-  return (
-    <div data-part="viewer-thumbs" className="flex flex-col gap-3 max-[900px]:flex-row max-[900px]:overflow-x-auto">
-      {slides.map((image, position) => <ViewerThumb key={image.src} image={image} position={position} selected={position === viewer.index} onSelect={viewer.select} />)}
-    </div>
-  );
-}
-
-function ViewerPicture({ image, first, name }: ViewerPictureProps) {
-  const priority = first ? { loading: "eager", fetchPriority: "high" } as const : { loading: "lazy" } as const;
-  return <Picture className="aspect-[4/5] max-[900px]:aspect-[4/3]" image={image} style={{ viewTransitionName: first ? name : undefined }} {...priority} />;
-}
-
-function ViewerCaption({ text }: ViewerCaptionProps) {
-  return <figcaption className="absolute bottom-3 left-3 max-w-[60%] rounded-[14px] border border-paper/60 bg-paper/80 p-3 text-(length:--text-sm) leading-[1.5] backdrop-blur-md">{text}</figcaption>;
-}
-
-function ViewerOverlay({ image, slides, viewer }: ViewerOverlayProps) {
-  return (
-    <>
-      {image.caption ? <ViewerCaption text={image.caption} /> : null}
-      {slides.length > 1 ? <ViewerArrows viewer={viewer} /> : null}
-    </>
-  );
-}
-
-function ViewerStage({ slides, viewer, coverName }: ViewerStageProps) {
-  const image = slides[viewer.index];
-  if (!image) return null;
-  return (
-    <figure data-part="viewer-stage" className="relative m-0 flex-1 overflow-hidden rounded-[18px] bg-gray">
-      <ViewerPicture image={image} first={viewer.index === 0} name={coverName} />
-      <ViewerOverlay image={image} slides={slides} viewer={viewer} />
-    </figure>
-  );
-}
-
-export function DetailViewer({ slides, coverName }: DetailViewerProps) {
-  const viewer = useViewer(slides.length);
-  if (slides.length === 0) return null;
-  return (
-    <div className="flex gap-4 max-[900px]:flex-col-reverse">
-      {slides.length > 1 ? <ViewerThumbs slides={slides} viewer={viewer} /> : null}
-      <ViewerStage slides={slides} viewer={viewer} coverName={coverName} />
-    </div>
   );
 }
