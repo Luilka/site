@@ -311,7 +311,7 @@ const fr: Dictionary = {
   reelPlay: "Reprendre la vidéo",
   soundOn: "Activer le son",
   processKeywords: ["Observer", "Cadrer", "Concevoir", "Construire", "Tester", "Lancer"],
-  viewer: { show: "Voir l'image", previous: "Image précédente", next: "Image suivante" },
+  detailTabs: { label: "Sections de la page", problem: "Problème", mission: "Mission", design: "Conception", deliverables: "Livrables", gallery: "Galerie" },
   detailNext: { work: "Projet suivant", products: "Produit suivant", services: "Service suivant", blog: "Article suivant" },
   consent: {
     label: "Mesure d'audience",
@@ -567,7 +567,7 @@ const en: Dictionary = {
   reelPlay: "Resume the video",
   soundOn: "Turn the sound on",
   processKeywords: ["Observe", "Scope", "Design", "Build", "Test", "Launch"],
-  viewer: { show: "Show image", previous: "Previous image", next: "Next image" },
+  detailTabs: { label: "Page sections", problem: "Problem", mission: "Mission", design: "Design", deliverables: "Deliverables", gallery: "Gallery" },
   detailNext: { work: "Next project", products: "Next product", services: "Next service", blog: "Next article" },
   consent: {
     label: "Audience measurement",
