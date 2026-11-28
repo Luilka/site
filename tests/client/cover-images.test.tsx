@@ -45,7 +45,7 @@ describe("cover images", () => {
 
   it("shows the cover of a case at the top of its page, loaded at once", () => {
     const { container } = render(<WorkDetail lang="fr" slug="yano" />);
-    const cover = container.querySelector("[data-part='viewer-stage'] img");
+    const cover = container.querySelector("[data-part='detail-hero'] img");
     expect(cover?.getAttribute("src")).toBe("/images/work/yano.webp");
     expect(cover?.getAttribute("loading")).toBe("eager");
     expect(cover?.getAttribute("fetchpriority")).toBe("high");
@@ -53,14 +53,14 @@ describe("cover images", () => {
 
   it("keeps a tall cover from filling the whole page", () => {
     const { container } = render(<WorkDetail lang="fr" slug="yano" />);
-    const stage = container.querySelector("[data-part='viewer-stage']");
-    expect(stage?.className).toContain("overflow-hidden");
-    expect(stage?.querySelector("img")?.className).toContain("aspect-[4/5]");
+    const frame = container.querySelector("[data-part='detail-hero'] img")?.parentElement;
+    expect(frame?.className).toContain("overflow-hidden");
+    expect(frame?.className).toContain("max-h-[560px]");
   });
 
   it("shows the cover of a product at the top of its page", () => {
     const { container } = render(<ProductDetail lang="fr" slug="vuga" />);
-    expect(container.querySelector("[data-part='viewer-stage'] img")?.getAttribute("src")).toBe("/images/products/vuga.webp");
+    expect(container.querySelector("[data-part='detail-hero'] img")?.getAttribute("src")).toBe("/images/products/vuga.webp");
   });
 
   it("does not repeat the description of a case or a service in a second card", () => {

@@ -1,4 +1,5 @@
-import type { DetailImage } from "./detail.type.ts";
+import type { CaptionedImage, DetailImage } from "./detail.type.ts";
+import type { DetailFact } from "./content.type.ts";
 import type { TeamMember, ValueItem } from "./dictionaries.type.ts";
 
 export type CardIconProps = {
@@ -103,4 +104,14 @@ export type WorkCardProps = {
   kind?: string;
   caseLabel?: string;
   image: DetailImage;
+};
+
+export type FactCardProps = {
+  fact: DetailFact;
+  index: number;
+};
+
+export type BentoCardProps = {
+  image: CaptionedImage;
+  index: number;
 };

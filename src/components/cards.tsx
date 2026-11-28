@@ -12,7 +12,7 @@ import { githubAvatar, githubProfile } from "@/shared/utils/github.util.ts";
 import { initialsOf } from "@/shared/utils/initials.util.ts";
 import { profileLabel } from "@/shared/utils/profile-label.util.ts";
 import { coverName } from "@/shared/utils/cover-name.util.ts";
-import type { CardCoverProps, CardIconProps, ProductCardProps, ProductInfoProps, ProductHeaderProps, ProductTitleProps, ServiceCardProps, StepCardProps, StepTextProps, TeamCardProps, TeamLabelProps, TeamNameProps, TeamPortraitProps, TeamProfileLinkProps, ValueCardProps, ValueIconProps, ValueTextProps, WorkCardProps, WorkInfoProps, WorkWhoProps } from "@/shared/types";
+import type { BentoCardProps, FactCardProps, CardCoverProps, CardIconProps, ProductCardProps, ProductInfoProps, ProductHeaderProps, ProductTitleProps, ServiceCardProps, StepCardProps, StepTextProps, TeamCardProps, TeamLabelProps, TeamNameProps, TeamPortraitProps, TeamProfileLinkProps, ValueCardProps, ValueIconProps, ValueTextProps, WorkCardProps, WorkInfoProps, WorkWhoProps } from "@/shared/types";
 
 const ICONS: Record<string, LucideIcon> = {
   "UX Design": PenTool,
@@ -116,7 +116,11 @@ function StepText({ title, description }: StepTextProps) {
 
 const STEP_TONES: readonly string[] = ["bg-night text-paper", "bg-gold text-night", "bg-gray text-text", "bg-accent text-paper"];
 
-const STEP_NUMBER = "bg-paper bg-grid text-text border-2 border-paper outline-1 outline-[var(--border-ui)] rounded-[16px] flex items-center justify-center font-medium tracking-[-0.02em] mt-auto shadow-[0_2px_8px_rgb(0_0_0/5%)] h-[180px]";
+const PANEL = "bg-paper bg-grid text-text border-2 border-paper outline-1 outline-[var(--border-ui)] rounded-[16px] flex items-center justify-center font-medium tracking-[-0.02em] mt-auto shadow-[0_2px_8px_rgb(0_0_0/5%)]";
+
+const STEP_NUMBER = `${PANEL} h-[180px]`;
+
+const FACT_VALUE = `${PANEL} min-h-[120px] px-4 text-center text-(length:--text-lg)`;
 
 export function StepCard({ number, title, description, index = 0 }: StepCardProps) {
   return (
@@ -240,5 +244,30 @@ export function TeamCard({ name, role, github }: TeamCardProps) {
       <TeamPortrait name={name} github={github} />
       <TeamLabel name={name} role={role} github={github} />
     </Card>
+  );
+}
+
+export function FactCard({ fact, index }: FactCardProps) {
+  return (
+    <Card data-part="fact-card" className={`flex flex-col rounded-[18px] p-[4px] ${STEP_TONES[index % STEP_TONES.length]}`}>
+      <p className="p-6 text-(length:--text-lg) font-semibold">{fact.label}</p>
+      <div data-part="fact-value" className={FACT_VALUE}>{fact.value}</div>
+    </Card>
+  );
+}
+
+const BENTO_CELLS: readonly string[] = [
+  "col-span-2 row-span-2 max-[800px]:col-span-1 max-[800px]:row-span-1",
+  "",
+  "",
+  "col-span-3 max-[800px]:col-span-1",
+];
+
+export function BentoCard({ image, index }: BentoCardProps) {
+  return (
+    <figure className={`relative m-0 overflow-hidden rounded-[18px] bg-gray ${BENTO_CELLS[index] ?? ""}`}>
+      <Picture className="absolute inset-0 size-full" image={image} />
+      {image.caption ? <figcaption className={`${GLASS} text-(length:--text-sm) leading-[1.5]`}>{image.caption}</figcaption> : null}
+    </figure>
   );
 }
