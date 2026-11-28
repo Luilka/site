@@ -15,39 +15,46 @@ const part = (container: HTMLElement, name: string) => container.querySelector(`
 afterEach(() => at("/fr"));
 
 describe("showcase hero", () => {
-  it("is a low banner on a dark panel, like a LinkedIn banner or an app store header", () => {
+  it("is a low banner whose background is a picture, with no night colour and no dot pattern", () => {
     const { container } = render(<ProductDetail lang="fr" slug="tala" />);
-    const hero = part(container, "detail-hero");
-    expect(hero.className).toContain("bg-night");
-    expect(hero.className).toContain("min-h-[220px]");
-    expect(hero.className).toContain("flex");
+    expect(hero(container).className).not.toContain("bg-night");
+    expect(hero(container).className).not.toContain("bg-dots");
+    expect(hero(container).className).toContain("overflow-hidden");
+    const background = hero(container).querySelector(":scope > img");
+    expect(background?.getAttribute("src")).toContain("/images/products/tala");
+    expect(background?.className).toContain("absolute");
   });
 
-  it("puts the icon on the left, then the title and the description, and no picture inside", () => {
+  it("lays a blurred glass over the picture, as tall as a banner", () => {
     const { container } = render(<ProductDetail lang="fr" slug="tala" />);
-    const hero = part(container, "detail-hero");
-    expect(hero.firstElementChild?.getAttribute("data-part")).toBe("detail-icon");
-    expect(hero.firstElementChild?.textContent).toBe("T");
-    expect(hero.firstElementChild?.getAttribute("aria-hidden")).toBe("true");
-    expect(within(hero).getByRole("heading", { level: 1, name: "Tala" })).toBeTruthy();
-    expect(within(hero).getByText(/plateforme de streaming vidéo/)).toBeTruthy();
-    expect(hero.querySelector("img")).toBeNull();
+    const glass = part(container, "detail-glass");
+    expect(glass.className).toContain("backdrop-blur");
+    expect(glass.className).toContain("min-h-[220px]");
+    expect(glass.parentElement).toBe(hero(container));
+  });
+
+  it("puts the icon on the left, then the title and the description, without the section tag", () => {
+    const { container } = render(<ProductDetail lang="fr" slug="tala" />);
+    const glass = part(container, "detail-glass");
+    expect(glass.firstElementChild?.getAttribute("data-part")).toBe("detail-icon");
+    expect(glass.firstElementChild?.textContent).toBe("T");
+    expect(within(glass).getByRole("heading", { level: 1, name: "Tala" })).toBeTruthy();
+    expect(within(glass).getByText(/plateforme de streaming vidéo/)).toBeTruthy();
+    expect(within(glass).queryByText("Produits")).toBeNull();
   });
 
   it("offers the contact action first and the way back to the list, on the right", () => {
     const { container } = render(<ProductDetail lang="fr" slug="tala" />);
     const actions = part(container, "detail-actions");
-    expect(hero(container).lastElementChild).toBe(actions);
+    expect(part(container, "detail-glass").lastElementChild).toBe(actions);
     expect(within(actions).getByRole("link", { name: /Nous contacter/ }).getAttribute("href")).toBe("/fr/contact");
-    const back = within(actions).getByRole("link", { name: /produits/i });
-    expect(back.getAttribute("href")).toBe("/fr/products");
-    expect(back.className).toContain("text-paper");
-    expect(back.className).toContain("bg-transparent");
+    expect(within(actions).getByRole("link", { name: /produits/i }).getAttribute("href")).toBe("/fr/products");
   });
 
-  it("has no icon on a page that has no picture, but keeps the title", () => {
+  it("has no icon and no background picture on a page that has no picture, but keeps the title", () => {
     const { container } = render(<ServiceDetail lang="fr" slug="ux-design" />);
     expect(hero(container).querySelector("[data-part='detail-icon']")).toBeNull();
+    expect(hero(container).querySelector("img")).toBeNull();
     expect(hero(container).querySelector("h1")).not.toBeNull();
   });
 });

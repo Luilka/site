@@ -313,7 +313,7 @@ function DetailBento({ detail }: DetailBodyProps) {
 
 function DetailBackLink({ detail }: DetailBackLinkProps) {
   return (
-    <Link className={buttonClasses("ghost")} href={detail.backHref}>
+    <Link className={buttonClasses("outline")} href={detail.backHref}>
       <ArrowLeft size={14} strokeWidth={1.8} aria-hidden="true" />{detail.backLabel}
     </Link>
   );
@@ -322,7 +322,7 @@ function DetailBackLink({ detail }: DetailBackLinkProps) {
 function DetailActions({ detail }: DetailBodyProps) {
   return (
     <div data-part="detail-actions" className="flex shrink-0 flex-wrap gap-3">
-      <ContactButton variant="primary" />
+      <ContactButton variant="dark" />
       <DetailBackLink detail={detail} />
     </div>
   );
@@ -331,9 +331,8 @@ function DetailActions({ detail }: DetailBodyProps) {
 function DetailHeroText({ detail }: DetailBodyProps) {
   return (
     <div className="min-w-0 flex-1">
-      <span className="inline-flex rounded-full border border-paper/30 px-3 py-1 text-(length:--text-xs) text-paper/80">{detail.eyebrow}</span>
-      <PageTitle className="mt-3 text-paper">{detail.title}</PageTitle>
-      <p className="mt-3 max-w-[40rem] text-(length:--text-base) text-paper/75 leading-[1.6]">{detail.description}</p>
+      <PageTitle>{detail.title}</PageTitle>
+      <p className="mt-3 max-w-[40rem] text-(length:--text-base) text-text/80 leading-[1.6]">{detail.description}</p>
     </div>
   );
 }
@@ -346,14 +345,23 @@ function DetailIcon({ title }: DetailIconProps) {
   );
 }
 
-const HERO_PANEL = "flex min-h-[220px] items-center gap-6 rounded-[22px] bg-night bg-dots p-[clamp(1.5rem,4vw,3rem)] text-paper max-[900px]:flex-col max-[900px]:items-start";
+const HERO_GLASS = "relative flex min-h-[220px] items-center gap-6 bg-paper/30 p-[clamp(1.5rem,4vw,3rem)] backdrop-blur-lg max-[900px]:flex-col max-[900px]:items-start";
 
-function HeroPanel({ detail }: DetailBodyProps) {
+function HeroGlass({ detail }: DetailBodyProps) {
   return (
-    <div data-part="detail-hero" className={HERO_PANEL}>
+    <div data-part="detail-glass" className={HERO_GLASS}>
       {detail.cover ? <DetailIcon title={detail.title} /> : null}
       <DetailHeroText detail={detail} />
       <DetailActions detail={detail} />
+    </div>
+  );
+}
+
+function HeroPanel({ detail }: DetailBodyProps) {
+  return (
+    <div data-part="detail-hero" className="relative overflow-hidden rounded-[22px] bg-gray">
+      {detail.cover ? <Picture className="absolute inset-0 size-full" image={detail.cover} loading="eager" fetchPriority="high" /> : null}
+      <HeroGlass detail={detail} />
     </div>
   );
 }
