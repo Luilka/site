@@ -2,7 +2,7 @@ import { Container } from "@/shared/ui/containers.tsx";
 import { ActionLink, Breadcrumb, ContactButton, ContactPanel, PageLead, PageTitle, NotFoundPanel, ProcessBand } from "@/components/patterns.tsx";
 import type { SectionProps } from "@/shared/types/section-props.type.ts";
 import { infoHref } from "@/shared/utils/info-href.util.ts";
-import type { AboutArtProps, InfoBlockProps, DetailAboutProps, DetailFactsProps, DetailIconProps, NextDetailProps, ParagraphsProps, PointsProps, AboutHeroProps, FilmPlayerProps, FilmSectionProps, FilmTranscriptProps, AboutSectionProps, AboutTextProps, BandProps, CardGridProps, CollectionSectionProps, DetailBackLinkProps, DetailBodyProps, DetailPageProps, DetailRouteViewProps, HeadingTextProps, InfoCard, InfoCardBodyProps, InfoCardProps, InfoSectionProps, MissionDetailsProps, MissionSectionProps, ProcessSectionProps, SectionHeadingProps, TeamGridProps, TeamSectionProps, ValueGridProps, ValuesSectionProps } from "@/shared/types";
+import type { AboutArtProps, InfoBlockProps, DetailAboutProps, DetailFactsProps, DetailIconProps, HeroShapesProps, NextDetailProps, ParagraphsProps, PointsProps, AboutHeroProps, FilmPlayerProps, FilmSectionProps, FilmTranscriptProps, AboutSectionProps, AboutTextProps, BandProps, CardGridProps, CollectionSectionProps, DetailBackLinkProps, DetailBodyProps, DetailPageProps, DetailRouteViewProps, HeadingTextProps, InfoCard, InfoCardBodyProps, InfoCardProps, InfoSectionProps, MissionDetailsProps, MissionSectionProps, ProcessSectionProps, SectionHeadingProps, TeamGridProps, TeamSectionProps, ValueGridProps, ValuesSectionProps } from "@/shared/types";
 import { buttonClasses } from "@/shared/ui/buttons.tsx";
 import { Link } from "@/shared/ui/links.tsx";
 import { Card } from "@/shared/ui/cards.tsx";
@@ -337,22 +337,30 @@ function DetailHeroText({ detail }: DetailBodyProps) {
   );
 }
 
-function DetailIcon({ title }: DetailIconProps) {
+function DetailIcon({ title, brand }: DetailIconProps) {
   return (
-    <div data-part="detail-icon" aria-hidden="true" className="flex size-[128px] shrink-0 items-center justify-center rounded-[28px] bg-gold text-[length:64px] font-semibold text-night max-[640px]:size-[88px] max-[640px]:text-[length:44px]">
+    <div data-part="detail-icon" aria-hidden="true" style={{ background: brand }} className="flex size-[128px] shrink-0 items-center justify-center rounded-[28px] text-[length:64px] font-semibold text-paper max-[640px]:size-[88px] max-[640px]:text-[length:44px]">
       {titleInitial(title)}
     </div>
   );
 }
 
-const HERO_GLASS = "relative flex min-h-[220px] items-center gap-6 bg-paper/30 p-[clamp(1.5rem,4vw,3rem)] backdrop-blur-lg max-[900px]:flex-col max-[900px]:items-start";
+const HERO_GLASS = "relative flex min-h-[220px] items-center gap-6 bg-paper/40 p-[clamp(1.5rem,4vw,3rem)] backdrop-blur-md max-[900px]:flex-col max-[900px]:items-start";
 
 function HeroGlass({ detail }: DetailBodyProps) {
   return (
     <div data-part="detail-glass" className={HERO_GLASS}>
-      {detail.cover ? <DetailIcon title={detail.title} /> : null}
+      {detail.brand ? <DetailIcon title={detail.title} brand={detail.brand} /> : null}
       <DetailHeroText detail={detail} />
       <DetailActions detail={detail} />
+    </div>
+  );
+}
+
+function HeroShapes({ shapes }: HeroShapesProps) {
+  return (
+    <div data-part="detail-shapes" aria-hidden="true" className="absolute inset-0">
+      {shapes.map((shape) => <span key={`${shape.left}-${shape.top}`} className="absolute" style={{ background: shape.color, left: `${shape.left}%`, top: `${shape.top}%`, width: shape.size, height: shape.size, borderRadius: shape.radius, transform: `rotate(${shape.rotate}deg)` }} />)}
     </div>
   );
 }
@@ -360,7 +368,7 @@ function HeroGlass({ detail }: DetailBodyProps) {
 function HeroPanel({ detail }: DetailBodyProps) {
   return (
     <div data-part="detail-hero" className="relative overflow-hidden rounded-[22px] bg-gray">
-      {detail.cover ? <Picture className="absolute inset-0 size-full" image={detail.cover} loading="eager" fetchPriority="high" /> : null}
+      {detail.shapes.length > 0 ? <HeroShapes shapes={detail.shapes} /> : null}
       <HeroGlass detail={detail} />
     </div>
   );

@@ -15,32 +15,45 @@ const part = (container: HTMLElement, name: string) => container.querySelector(`
 afterEach(() => at("/fr"));
 
 describe("showcase hero", () => {
-  it("is a low banner whose background is a picture, with no night colour and no dot pattern", () => {
-    const { container } = render(<ProductDetail lang="fr" slug="tala" />);
+  it("is a low banner with no picture, no night colour and no dot pattern", () => {
+    const { container } = render(<WorkDetail lang="fr" slug="yano" />);
     expect(hero(container).className).not.toContain("bg-night");
     expect(hero(container).className).not.toContain("bg-dots");
     expect(hero(container).className).toContain("overflow-hidden");
-    const background = hero(container).querySelector(":scope > img");
-    expect(background?.getAttribute("src")).toContain("/images/products/tala");
-    expect(background?.className).toContain("absolute");
+    expect(hero(container).querySelector("img")).toBeNull();
   });
 
-  it("lays a blurred glass over the picture, as tall as a banner", () => {
+  it("draws random shapes in the colours of the brand behind the glass", () => {
+    const { container } = render(<WorkDetail lang="fr" slug="yano" />);
+    const shapes = part(container, "detail-shapes");
+    expect(shapes.getAttribute("aria-hidden")).toBe("true");
+    expect(shapes.children).toHaveLength(7);
+    expect(part(container, "detail-glass").parentElement).toBe(hero(container));
+    expect(shapes.compareDocumentPosition(part(container, "detail-glass")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it("keeps the shapes the same from one render to the next", () => {
+    const first = render(<ProductDetail lang="fr" slug="tala" />).container.innerHTML;
+    const second = render(<ProductDetail lang="fr" slug="tala" />).container.innerHTML;
+    expect(second).toBe(first);
+  });
+
+  it("lays a blurred glass over the shapes, as tall as a banner", () => {
     const { container } = render(<ProductDetail lang="fr" slug="tala" />);
     const glass = part(container, "detail-glass");
     expect(glass.className).toContain("backdrop-blur");
     expect(glass.className).toContain("min-h-[220px]");
-    expect(glass.parentElement).toBe(hero(container));
   });
 
-  it("puts the icon on the left, then the title and the description, without the section tag", () => {
-    const { container } = render(<ProductDetail lang="fr" slug="tala" />);
+  it("puts the icon in the brand colour on the left, then the title and the description, without the section tag", () => {
+    const { container } = render(<WorkDetail lang="fr" slug="yano" />);
     const glass = part(container, "detail-glass");
-    expect(glass.firstElementChild?.getAttribute("data-part")).toBe("detail-icon");
-    expect(glass.firstElementChild?.textContent).toBe("T");
-    expect(within(glass).getByRole("heading", { level: 1, name: "Tala" })).toBeTruthy();
-    expect(within(glass).getByText(/plateforme de streaming vidéo/)).toBeTruthy();
-    expect(within(glass).queryByText("Produits")).toBeNull();
+    const icon = glass.firstElementChild as HTMLElement;
+    expect(icon.getAttribute("data-part")).toBe("detail-icon");
+    expect(icon.textContent).toBe("Y");
+    expect(icon.style.background).toContain("rgb(120, 83, 255)");
+    expect(within(glass).getByRole("heading", { level: 1, name: "Yano" })).toBeTruthy();
+    expect(within(glass).queryByText("Réalisations")).toBeNull();
   });
 
   it("offers the contact action first and the way back to the list, on the right", () => {
@@ -51,10 +64,10 @@ describe("showcase hero", () => {
     expect(within(actions).getByRole("link", { name: /produits/i }).getAttribute("href")).toBe("/fr/products");
   });
 
-  it("has no icon and no background picture on a page that has no picture, but keeps the title", () => {
+  it("has no icon and no shape on a page without a brand, but keeps the title", () => {
     const { container } = render(<ServiceDetail lang="fr" slug="ux-design" />);
     expect(hero(container).querySelector("[data-part='detail-icon']")).toBeNull();
-    expect(hero(container).querySelector("img")).toBeNull();
+    expect(hero(container).querySelector("[data-part='detail-shapes']")).toBeNull();
     expect(hero(container).querySelector("h1")).not.toBeNull();
   });
 });

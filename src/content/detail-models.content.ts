@@ -2,7 +2,10 @@ import { dictionaries } from "@/shared/i18n/dictionaries.i18n.ts";
 import type { DetailImage, DetailKind, DetailModel, DetailSlugs, DetailSpec, Dictionary, Language, RawDetail } from "@/shared/types";
 import { detailTexts } from "./detail-texts.content.ts";
 import { coverName } from "@/shared/utils/cover-name.util.ts";
+import { brandShades } from "@/shared/utils/brand-shades.util.ts";
+import { heroShapes } from "@/shared/utils/hero-shapes.util.ts";
 import { detailHref } from "@/shared/utils/detail-href.util.ts";
+import brandSource from "./brand-colors.json";
 import imageSource from "./images.json";
 import slugSource from "./details.json";
 
@@ -47,6 +50,15 @@ function nextOf(content: Dictionary, kind: DetailKind, slug: string): DetailMode
   return { label: content.detailNext[kind], title: following.title, href: detailHref(kind, following.slug), cover: following.image };
 }
 
+function brandOf(kind: DetailKind, slug: string): string | undefined {
+  const brands = brandSource as Partial<Record<DetailKind, Record<string, string>>>;
+  return brands[kind]?.[slug];
+}
+
+function shapesOf(title: string, brand: string | undefined): DetailModel["shapes"] {
+  return brand ? heroShapes(title, brandShades(brand)) : [];
+}
+
 function toModel(language: Language, content: Dictionary, kind: DetailKind, raw: RawDetail): DetailModel {
   const spec = SPECS[kind];
   const page = content.pages[spec.page];
@@ -54,7 +66,8 @@ function toModel(language: Language, content: Dictionary, kind: DetailKind, raw:
   const text = detailTexts(language, kind, raw.slug);
   const base = { eyebrow: raw.eyebrow ?? page.eyebrow, title, description, cover: toCover(kind, raw) };
   const story = { facts: text?.facts ?? [], sections: text?.sections ?? [], gallery: galleryOf(kind, raw.slug, text?.captions) };
-  return { ...base, ...story, next: nextOf(content, kind, raw.slug), backHref: spec.backHref, backLabel: page.title };
+  const brand = brandOf(kind, raw.slug);
+  return { ...base, ...story, brand, shapes: shapesOf(title, brand), next: nextOf(content, kind, raw.slug), backHref: spec.backHref, backLabel: page.title };
 }
 
 export function isKnownDetailSlug(kind: DetailKind, slug: string | undefined): slug is string {

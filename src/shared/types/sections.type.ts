@@ -1,6 +1,6 @@
 import type { DetailFact, DetailSection } from "./content.type.ts";
 import type { AboutImages, FilmCopy, InfoCard, PageIntro, TeamCopy, TeamMember, ValueItem, ValuesCopy } from "./dictionaries.type.ts";
-import type { DetailCover, DetailImage, DetailNext, DetailKind, DetailModel, DetailRouteProps } from "./detail.type.ts";
+import type { HeroShape, DetailCover, DetailImage, DetailNext, DetailKind, DetailModel, DetailRouteProps } from "./detail.type.ts";
 import type { SectionProps } from "./section-props.type.ts";
 import type { SectionAction } from "./dictionaries.type.ts";
 import type { Href } from "@/shared/ui/links.tsx";
@@ -156,6 +156,11 @@ export type DetailAboutProps = {
 
 export type DetailIconProps = {
   title: string;
+  brand: string;
+};
+
+export type HeroShapesProps = {
+  shapes: readonly HeroShape[];
 };
 
 export type DetailFactsProps = {

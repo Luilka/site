@@ -30,6 +30,8 @@ export type DetailNext = {
 };
 
 export type DetailModel = {
+  brand?: string;
+  shapes: readonly HeroShape[];
   facts: readonly DetailFact[];
   sections: readonly DetailSection[];
   eyebrow: string;
@@ -46,4 +48,13 @@ export type DetailSlugs = Record<DetailKind, readonly string[]>;
 
 export type BentoImage = CaptionedImage & {
   name?: string;
+};
+
+export type HeroShape = {
+  color: string;
+  left: number;
+  top: number;
+  size: number;
+  radius: string;
+  rotate: number;
 };
