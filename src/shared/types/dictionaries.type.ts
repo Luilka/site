@@ -1,4 +1,4 @@
-import type { DetailImage } from "./detail.type.ts";
+import type { DetailImage, DetailKind } from "./detail.type.ts";
 import type { ConsentCopy } from "./analytics.type.ts";
 import type { MetaCopy } from "./meta.type.ts";
 import type { PageHref } from "./site.type.ts";
@@ -184,6 +184,8 @@ export type Dictionary = {
   soundOn: string;
   processKeywords: readonly string[];
   consent: ConsentCopy;
+  detailNext: Record<DetailKind, string>;
+  viewer: ViewerCopy;
   meta: MetaCopy;
   soundOff: string;
   mobileNavigationLabel: string;
@@ -260,4 +262,10 @@ export type DropdownCopy = {
   labels: readonly string[];
   eyebrows: readonly string[];
   links: readonly DropdownSubLink[];
+};
+
+export type ViewerCopy = {
+  show: string;
+  previous: string;
+  next: string;
 };
