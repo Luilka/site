@@ -1,3 +1,4 @@
+import type { CaptionedImage } from "./detail.type.ts";
 import type { AnalyticsPlan, AnalyticsSettings } from "./analytics.type.ts";
 import type { MetaLink, PageMeta } from "./meta.type.ts";
 import type { VideoPlayback } from "./hooks.type.ts";
@@ -125,4 +126,54 @@ export type TrackersProps = {
 
 export type ThirdPartyTagsProps = {
   plan: AnalyticsPlan;
+};
+
+export type ViewerState = {
+  index: number;
+  select: (index: number) => void;
+  next: () => void;
+  previous: () => void;
+};
+
+export type DetailViewerProps = {
+  slides: readonly CaptionedImage[];
+  coverName?: string;
+};
+
+export type ViewerThumbsProps = {
+  slides: readonly CaptionedImage[];
+  viewer: ViewerState;
+};
+
+export type ViewerThumbProps = {
+  image: CaptionedImage;
+  position: number;
+  selected: boolean;
+  onSelect: (index: number) => void;
+};
+
+export type ViewerArrowsProps = {
+  viewer: ViewerState;
+};
+
+export type ViewerStageProps = {
+  slides: readonly CaptionedImage[];
+  viewer: ViewerState;
+  coverName?: string;
+};
+
+export type ViewerPictureProps = {
+  image: CaptionedImage;
+  first: boolean;
+  name?: string;
+};
+
+export type ViewerCaptionProps = {
+  text: string;
+};
+
+export type ViewerOverlayProps = {
+  image: CaptionedImage;
+  slides: readonly CaptionedImage[];
+  viewer: ViewerState;
 };

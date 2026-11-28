@@ -1,17 +1,18 @@
 import { Container } from "@/shared/ui/containers.tsx";
-import { ActionLink, Breadcrumb, ContactPanel, PageHero, PageLead, PageTitle, NotFoundPanel } from "@/components/patterns.tsx";
+import { ActionLink, Breadcrumb, ContactButton, ContactPanel, DetailViewer, PageLead, PageTitle, NotFoundPanel, ProcessBand } from "@/components/patterns.tsx";
 import type { SectionProps } from "@/shared/types/section-props.type.ts";
 import { infoHref } from "@/shared/utils/info-href.util.ts";
-import type { AboutArtProps, AboutHeroProps, FilmPlayerProps, FilmSectionProps, FilmTranscriptProps, AboutSectionProps, AboutTextProps, BandProps, CardGridProps, CollectionSectionProps, DetailBackLinkProps, DetailBodyProps, DetailMediaProps, DetailPageProps, DetailRouteViewProps, HeadingTextProps, InfoCard, InfoCardBodyProps, InfoCardProps, InfoSectionProps, MissionDetailsProps, MissionSectionProps, ProcessSectionProps, SectionHeadingProps, TeamGridProps, TeamSectionProps, ValueGridProps, ValuesSectionProps } from "@/shared/types";
+import type { AboutArtProps, InfoBlockProps, DetailAboutProps, DetailFactsProps, FactChipProps, NextDetailProps, ParagraphsProps, PointsProps, AboutHeroProps, FilmPlayerProps, FilmSectionProps, FilmTranscriptProps, AboutSectionProps, AboutTextProps, BandProps, CardGridProps, CollectionSectionProps, DetailBackLinkProps, DetailBodyProps, DetailPageProps, DetailRouteViewProps, HeadingTextProps, InfoCard, InfoCardBodyProps, InfoCardProps, InfoSectionProps, MissionDetailsProps, MissionSectionProps, ProcessSectionProps, SectionHeadingProps, TeamGridProps, TeamSectionProps, ValueGridProps, ValuesSectionProps } from "@/shared/types";
 import { buttonClasses } from "@/shared/ui/buttons.tsx";
 import { Link } from "@/shared/ui/links.tsx";
 import { Card } from "@/shared/ui/cards.tsx";
 import { Picture } from "@/shared/ui/images.tsx";
-import { Badge } from "@/shared/ui/badges.tsx";
 import { StepCard, ProductCard, ServiceCard, TeamCard, ValueCard, WorkCard } from "@/components/cards.tsx";
 import { useContent } from "@/shared/i18n";
+import { viewerSlides } from "@/shared/utils/viewer-slides.util.ts";
+import { Badge } from "@/shared/ui/badges.tsx";
 import { Fragment } from "react";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { useDetail } from "@/shared/hooks/use-detail.hook.ts";
 
 const LIST_SPACING = "pt-0 pb-20 has-[h2]:pt-20";
@@ -264,36 +265,127 @@ export function CollectionSection<T>({ id, className, gridClassName, items, getK
   );
 }
 
+function Paragraphs({ items }: ParagraphsProps) {
+  return <>{items.map((text) => <p key={text} className="mt-2 text-(length:--text-base) text-muted leading-[1.6]">{text}</p>)}</>;
+}
+
+function Points({ items }: PointsProps) {
+  return <ul className="mt-2 flex list-disc flex-col gap-1.5 pl-5 text-(length:--text-base) text-muted leading-[1.6]">{items.map((text) => <li key={text}>{text}</li>)}</ul>;
+}
+
+function InfoBlock({ section }: InfoBlockProps) {
+  return (
+    <div>
+      <h2 className="text-(length:--text-base) font-semibold">{section.title}</h2>
+      <Paragraphs items={section.paragraphs} />
+      {section.points ? <Points items={section.points} /> : null}
+    </div>
+  );
+}
+
+function DetailAbout({ sections }: DetailAboutProps) {
+  if (sections.length === 0) return null;
+  return (
+    <div data-part="detail-about" className="mt-10 flex flex-col gap-6">
+      {sections.map((section) => <InfoBlock key={section.title} section={section} />)}
+    </div>
+  );
+}
+
+function FactChip({ fact }: FactChipProps) {
+  return (
+    <div>
+      <p className="text-(length:--text-sm) font-semibold">{fact.label}</p>
+      <span data-part="fact" className="mt-2 inline-flex rounded-[10px] border border-[var(--border-ui)] px-3 py-2 text-(length:--text-sm)">{fact.value}</span>
+    </div>
+  );
+}
+
+function DetailFacts({ facts }: DetailFactsProps) {
+  if (facts.length === 0) return null;
+  return <div className="mt-8 flex flex-col gap-5">{facts.map((fact) => <FactChip key={fact.label} fact={fact} />)}</div>;
+}
+
 function DetailBackLink({ detail }: DetailBackLinkProps) {
   return (
-    <Link className={buttonClasses("outline")} href={detail.backHref}>
+    <Link className={buttonClasses("outline", "w-full justify-center")} href={detail.backHref}>
       <ArrowLeft size={14} strokeWidth={1.8} aria-hidden="true" />{detail.backLabel}
     </Link>
   );
 }
 
-function DetailMedia({ cover }: DetailMediaProps) {
+function DetailActions({ detail }: DetailBodyProps) {
   return (
-    <Picture className="max-h-[720px] rounded-[22px]" image={cover} loading="eager" fetchPriority="high" style={{ viewTransitionName: cover.name }} />
+    <div data-part="detail-actions" className="mt-8 flex flex-col gap-3">
+      <ContactButton variant="dark" className="w-full justify-center" />
+      <DetailBackLink detail={detail} />
+    </div>
   );
 }
 
-function DetailBody({ detail }: DetailBodyProps) {
+function DetailHeading({ detail }: DetailBodyProps) {
   return (
-    <section className="pb-20">
-      <Container className="flex flex-col items-start gap-10">
-        {detail.cover ? <DetailMedia cover={detail.cover} /> : null}
-        <DetailBackLink detail={detail} />
-      </Container>
-    </section>
+    <>
+      <Badge>{detail.eyebrow}</Badge>
+      <PageTitle className="mt-4">{detail.title}</PageTitle>
+      <PageLead>{detail.description}</PageLead>
+    </>
+  );
+}
+
+function DetailInfo({ detail }: DetailBodyProps) {
+  return (
+    <div data-part="detail-info">
+      <DetailHeading detail={detail} />
+      <DetailFacts facts={detail.facts} />
+      <DetailActions detail={detail} />
+      <DetailAbout sections={detail.sections} />
+    </div>
+  );
+}
+
+function DetailTop({ detail }: DetailBodyProps) {
+  const slides = viewerSlides(detail.cover, detail.gallery);
+  return (
+    <Container className="grid grid-cols-[1.1fr_1fr] items-start gap-12 py-[clamp(2rem,5vw,4rem)] max-[900px]:grid-cols-1">
+      <DetailViewer slides={slides} coverName={detail.cover?.name} />
+      <DetailInfo detail={detail} />
+    </Container>
+  );
+}
+
+function NextText({ next }: NextDetailProps) {
+  return (
+    <span>
+      <span className="block text-(length:--text-xs) font-semibold uppercase tracking-[0.08em] text-paper/70">{next.label}</span>
+      <span className="mt-2 flex items-center gap-2 text-(length:--text-2xl) font-semibold">{next.title}<ArrowUpRight size={22} strokeWidth={1.8} aria-hidden="true" /></span>
+    </span>
+  );
+}
+
+function NextDetail({ next }: NextDetailProps) {
+  return (
+    <Link className="flex w-full items-center justify-between gap-6 rounded-[22px] bg-night p-8 text-paper max-[640px]:flex-col max-[640px]:items-start" href={next.href}>
+      <NextText next={next} />
+      {next.cover ? <Picture className="h-[120px] w-[200px] rounded-[14px] object-cover max-[640px]:w-full" image={next.cover} /> : null}
+    </Link>
+  );
+}
+
+function DetailEnd({ detail }: DetailBodyProps) {
+  return (
+    <>
+      <ProcessBand />
+      {detail.next ? <Container className="py-[40px]"><NextDetail next={detail.next} /></Container> : null}
+    </>
   );
 }
 
 export function DetailPage({ detail }: DetailPageProps) {
   return (
     <>
-      <PageHero eyebrow={detail.eyebrow} title={detail.title} description={detail.description} />
-      <DetailBody detail={detail} />
+      <DetailTop detail={detail} />
+      <DetailEnd detail={detail} />
       <ContactPanel />
     </>
   );
