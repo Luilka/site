@@ -1,4 +1,4 @@
-import type { CaptionedImage, DetailImage } from "./detail.type.ts";
+import type { BentoImage, DetailImage } from "./detail.type.ts";
 import type { DetailFact } from "./content.type.ts";
 import type { TeamMember, ValueItem } from "./dictionaries.type.ts";
 
@@ -112,6 +112,6 @@ export type FactCardProps = {
 };
 
 export type BentoCardProps = {
-  image: CaptionedImage;
+  image: BentoImage;
   index: number;
 };

@@ -8,25 +8,36 @@ function at(pathname: string): void {
   (globalThis as Record<string, unknown>).__NEXY_LOCATION__ = { pathname, search: "", hash: "", params: {} };
 }
 
+const hero = (container: HTMLElement) => container.querySelector("[data-part='detail-hero']") as HTMLElement;
+
 const part = (container: HTMLElement, name: string) => container.querySelector(`[data-part='${name}']`) as HTMLElement;
 
 afterEach(() => at("/fr"));
 
 describe("showcase hero", () => {
-  it("opens on a dark panel with the title, the description and the big cover", () => {
+  it("is a low banner on a dark panel, like a LinkedIn banner or an app store header", () => {
     const { container } = render(<ProductDetail lang="fr" slug="tala" />);
     const hero = part(container, "detail-hero");
     expect(hero.className).toContain("bg-night");
-    expect(within(hero).getByRole("heading", { level: 1, name: "Tala" })).toBeTruthy();
-    const cover = hero.querySelector("img");
-    expect(cover?.getAttribute("src")).toContain("/images/products/tala");
-    expect(cover?.getAttribute("loading")).toBe("eager");
-    expect(cover?.getAttribute("fetchpriority")).toBe("high");
+    expect(hero.className).toContain("min-h-[220px]");
+    expect(hero.className).toContain("flex");
   });
 
-  it("offers the contact action first and the way back to the list", () => {
+  it("puts the icon on the left, then the title and the description, and no picture inside", () => {
+    const { container } = render(<ProductDetail lang="fr" slug="tala" />);
+    const hero = part(container, "detail-hero");
+    expect(hero.firstElementChild?.getAttribute("data-part")).toBe("detail-icon");
+    expect(hero.firstElementChild?.textContent).toBe("T");
+    expect(hero.firstElementChild?.getAttribute("aria-hidden")).toBe("true");
+    expect(within(hero).getByRole("heading", { level: 1, name: "Tala" })).toBeTruthy();
+    expect(within(hero).getByText(/plateforme de streaming vidéo/)).toBeTruthy();
+    expect(hero.querySelector("img")).toBeNull();
+  });
+
+  it("offers the contact action first and the way back to the list, on the right", () => {
     const { container } = render(<ProductDetail lang="fr" slug="tala" />);
     const actions = part(container, "detail-actions");
+    expect(hero(container).lastElementChild).toBe(actions);
     expect(within(actions).getByRole("link", { name: /Nous contacter/ }).getAttribute("href")).toBe("/fr/contact");
     const back = within(actions).getByRole("link", { name: /produits/i });
     expect(back.getAttribute("href")).toBe("/fr/products");
@@ -34,11 +45,10 @@ describe("showcase hero", () => {
     expect(back.className).toContain("bg-transparent");
   });
 
-  it("has no picture on a page that has none, but keeps the title", () => {
+  it("has no icon on a page that has no picture, but keeps the title", () => {
     const { container } = render(<ServiceDetail lang="fr" slug="ux-design" />);
-    const hero = part(container, "detail-hero");
-    expect(hero.querySelector("img")).toBeNull();
-    expect(hero.querySelector("h1")).not.toBeNull();
+    expect(hero(container).querySelector("[data-part='detail-icon']")).toBeNull();
+    expect(hero(container).querySelector("h1")).not.toBeNull();
   });
 });
 
@@ -66,26 +76,35 @@ describe("fact cards", () => {
 });
 
 describe("bento gallery", () => {
-  it("lays the four pictures out as a grid with one large picture", () => {
+  it("opens with the big cover, then the pictures of the gallery", () => {
     const { container } = render(<ProductDetail lang="fr" slug="tala" />);
     const cells = Array.from(part(container, "bento").children);
-    expect(cells).toHaveLength(4);
+    expect(cells).toHaveLength(5);
     expect(cells[0]?.className).toContain("col-span-2");
-    expect(cells[3]?.className).toContain("col-span-3");
-    expect(cells[0]?.querySelector("img")?.getAttribute("src")).toContain("/images/gallery/tala-1");
+    expect(cells[0]?.querySelector("img")?.getAttribute("src")).toContain("/images/products/tala");
+    expect(cells[1]?.querySelector("img")?.getAttribute("src")).toContain("/images/gallery/tala-1");
+    expect(cells[4]?.className).toContain("col-span-2");
   });
 
-  it("lays each caption on glass over its picture and loads the pictures late", () => {
+  it("loads the cover at once, with the cover transition name, and the rest late", () => {
+    const { container } = render(<ProductDetail lang="fr" slug="tala" />);
+    const images = part(container, "bento").querySelectorAll("img");
+    expect(images[0]?.getAttribute("loading")).toBe("eager");
+    expect(images[0]?.getAttribute("fetchpriority")).toBe("high");
+    expect((images[0] as HTMLElement).style.viewTransitionName).toContain("cover");
+    expect(images[1]?.getAttribute("loading")).toBe("lazy");
+  });
+
+  it("lays each caption on glass over its picture", () => {
     const { container } = render(<ProductDetail lang="fr" slug="tala" />);
     const caption = part(container, "bento").querySelector("figcaption");
     expect(caption?.textContent).toContain("affiche à la une");
     expect(caption?.className).toContain("backdrop-blur");
-    expect(part(container, "bento").querySelector("img")?.getAttribute("loading")).toBe("lazy");
   });
 
   it("works for a project too, without a caption when none is written", () => {
     const { container } = render(<WorkDetail lang="fr" slug="yano" />);
-    expect(part(container, "bento").children).toHaveLength(4);
+    expect(part(container, "bento").children).toHaveLength(5);
     expect(part(container, "bento").querySelector("figcaption")).toBeNull();
   });
 

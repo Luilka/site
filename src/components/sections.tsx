@@ -2,11 +2,13 @@ import { Container } from "@/shared/ui/containers.tsx";
 import { ActionLink, Breadcrumb, ContactButton, ContactPanel, PageLead, PageTitle, NotFoundPanel, ProcessBand } from "@/components/patterns.tsx";
 import type { SectionProps } from "@/shared/types/section-props.type.ts";
 import { infoHref } from "@/shared/utils/info-href.util.ts";
-import type { AboutArtProps, InfoBlockProps, DetailAboutProps, DetailBentoProps, DetailCoverFrameProps, DetailFactsProps, NextDetailProps, ParagraphsProps, PointsProps, AboutHeroProps, FilmPlayerProps, FilmSectionProps, FilmTranscriptProps, AboutSectionProps, AboutTextProps, BandProps, CardGridProps, CollectionSectionProps, DetailBackLinkProps, DetailBodyProps, DetailPageProps, DetailRouteViewProps, HeadingTextProps, InfoCard, InfoCardBodyProps, InfoCardProps, InfoSectionProps, MissionDetailsProps, MissionSectionProps, ProcessSectionProps, SectionHeadingProps, TeamGridProps, TeamSectionProps, ValueGridProps, ValuesSectionProps } from "@/shared/types";
+import type { AboutArtProps, InfoBlockProps, DetailAboutProps, DetailFactsProps, DetailIconProps, NextDetailProps, ParagraphsProps, PointsProps, AboutHeroProps, FilmPlayerProps, FilmSectionProps, FilmTranscriptProps, AboutSectionProps, AboutTextProps, BandProps, CardGridProps, CollectionSectionProps, DetailBackLinkProps, DetailBodyProps, DetailPageProps, DetailRouteViewProps, HeadingTextProps, InfoCard, InfoCardBodyProps, InfoCardProps, InfoSectionProps, MissionDetailsProps, MissionSectionProps, ProcessSectionProps, SectionHeadingProps, TeamGridProps, TeamSectionProps, ValueGridProps, ValuesSectionProps } from "@/shared/types";
 import { buttonClasses } from "@/shared/ui/buttons.tsx";
 import { Link } from "@/shared/ui/links.tsx";
 import { Card } from "@/shared/ui/cards.tsx";
 import { Picture } from "@/shared/ui/images.tsx";
+import { bentoImages } from "@/shared/utils/bento-images.util.ts";
+import { titleInitial } from "@/shared/utils/title-initial.util.ts";
 import { BentoCard, FactCard, StepCard, ProductCard, ServiceCard, TeamCard, ValueCard, WorkCard } from "@/components/cards.tsx";
 import { useContent } from "@/shared/i18n";
 import { Badge } from "@/shared/ui/badges.tsx";
@@ -299,7 +301,8 @@ function DetailFacts({ facts }: DetailFactsProps) {
   );
 }
 
-function DetailBento({ images }: DetailBentoProps) {
+function DetailBento({ detail }: DetailBodyProps) {
+  const images = bentoImages(detail.cover, detail.gallery);
   if (images.length === 0) return null;
   return (
     <Container data-part="bento" className="grid grid-cols-3 auto-rows-[240px] gap-4 py-[40px] max-[800px]:grid-cols-1">
@@ -318,7 +321,7 @@ function DetailBackLink({ detail }: DetailBackLinkProps) {
 
 function DetailActions({ detail }: DetailBodyProps) {
   return (
-    <div data-part="detail-actions" className="mt-8 flex flex-wrap gap-3">
+    <div data-part="detail-actions" className="flex shrink-0 flex-wrap gap-3">
       <ContactButton variant="primary" />
       <DetailBackLink detail={detail} />
     </div>
@@ -327,31 +330,30 @@ function DetailActions({ detail }: DetailBodyProps) {
 
 function DetailHeroText({ detail }: DetailBodyProps) {
   return (
-    <div>
+    <div className="min-w-0 flex-1">
       <span className="inline-flex rounded-full border border-paper/30 px-3 py-1 text-(length:--text-xs) text-paper/80">{detail.eyebrow}</span>
-      <PageTitle className="mt-5 text-paper">{detail.title}</PageTitle>
-      <p className="mt-5 max-w-[34rem] text-(length:--text-base) text-paper/75 leading-[1.6]">{detail.description}</p>
-      <DetailActions detail={detail} />
+      <PageTitle className="mt-3 text-paper">{detail.title}</PageTitle>
+      <p className="mt-3 max-w-[40rem] text-(length:--text-base) text-paper/75 leading-[1.6]">{detail.description}</p>
     </div>
   );
 }
 
-function DetailCoverFrame({ cover }: DetailCoverFrameProps) {
+function DetailIcon({ title }: DetailIconProps) {
   return (
-    <div className="max-h-[560px] overflow-hidden rounded-[18px]">
-      <Picture image={cover} loading="eager" fetchPriority="high" style={{ viewTransitionName: cover.name }} />
+    <div data-part="detail-icon" aria-hidden="true" className="flex size-[128px] shrink-0 items-center justify-center rounded-[28px] bg-gold text-[length:64px] font-semibold text-night max-[640px]:size-[88px] max-[640px]:text-[length:44px]">
+      {titleInitial(title)}
     </div>
   );
 }
 
-const HERO_PANEL = "items-center gap-10 rounded-[22px] bg-night bg-dots p-[clamp(1.5rem,4vw,3rem)] text-paper max-[900px]:grid-cols-1";
+const HERO_PANEL = "flex min-h-[220px] items-center gap-6 rounded-[22px] bg-night bg-dots p-[clamp(1.5rem,4vw,3rem)] text-paper max-[900px]:flex-col max-[900px]:items-start";
 
 function HeroPanel({ detail }: DetailBodyProps) {
-  const columns = detail.cover ? "grid-cols-2" : "grid-cols-1";
   return (
-    <div data-part="detail-hero" className={`grid ${columns} ${HERO_PANEL}`}>
+    <div data-part="detail-hero" className={HERO_PANEL}>
+      {detail.cover ? <DetailIcon title={detail.title} /> : null}
       <DetailHeroText detail={detail} />
-      {detail.cover ? <DetailCoverFrame cover={detail.cover} /> : null}
+      <DetailActions detail={detail} />
     </div>
   );
 }
@@ -391,7 +393,7 @@ function DetailContent({ detail }: DetailBodyProps) {
   return (
     <>
       <DetailFacts facts={detail.facts} />
-      <DetailBento images={detail.gallery} />
+      <DetailBento detail={detail} />
       <DetailBlocks sections={detail.sections} />
     </>
   );

@@ -260,13 +260,14 @@ const BENTO_CELLS: readonly string[] = [
   "col-span-2 row-span-2 max-[800px]:col-span-1 max-[800px]:row-span-1",
   "",
   "",
-  "col-span-3 max-[800px]:col-span-1",
+  "",
+  "col-span-2 max-[800px]:col-span-1",
 ];
 
 export function BentoCard({ image, index }: BentoCardProps) {
   return (
     <figure className={`relative m-0 overflow-hidden rounded-[18px] bg-gray ${BENTO_CELLS[index] ?? ""}`}>
-      <Picture className="absolute inset-0 size-full" image={image} />
+      <Picture className="absolute inset-0 size-full" image={image} {...(index === 0 ? { loading: "eager", fetchPriority: "high" } : {})} style={{ viewTransitionName: image.name }} />
       {image.caption ? <figcaption className={`${GLASS} text-(length:--text-sm) leading-[1.5]`}>{image.caption}</figcaption> : null}
     </figure>
   );

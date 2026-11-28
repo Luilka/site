@@ -43,3 +43,7 @@ export type DetailModel = {
 };
 
 export type DetailSlugs = Record<DetailKind, readonly string[]>;
+
+export type BentoImage = CaptionedImage & {
+  name?: string;
+};

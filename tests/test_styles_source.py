@@ -124,7 +124,7 @@ def test_cards_and_detail_pages_share_the_cover_transition_name() -> None:
     detail = (SRC / "content" / "detail-models.content.ts").read_text(encoding="utf-8")
     assert cards.count("coverName(") == 2
     assert "viewTransitionName" in cards
-    assert "viewTransitionName: cover.name" in sections
+    assert "viewTransitionName: image.name" in cards
     assert "coverName(kind, raw.slug)" in detail
 
 
