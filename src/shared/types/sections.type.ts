@@ -4,7 +4,7 @@ import type { HeroShape, DetailCover, DetailImage, DetailNext, DetailKind, Detai
 import type { SectionProps } from "./section-props.type.ts";
 import type { SectionAction } from "./dictionaries.type.ts";
 import type { Href } from "@/shared/ui/links.tsx";
-import type { ReactNode } from "react";
+import type { KeyboardEvent, ReactNode } from "react";
 
 export type BandProps = {
   children: ReactNode;
@@ -164,4 +164,32 @@ export type DetailFactsProps = {
 
 export type NextDetailProps = {
   next: DetailNext;
+};
+
+export type TabsState = {
+  index: number;
+  select: (index: number) => void;
+  onKeyDown: (event: KeyboardEvent<HTMLElement>) => void;
+  register: (position: number) => (node: HTMLButtonElement | null) => void;
+};
+
+export type DetailTabsProps = {
+  labels: readonly string[];
+  panels: readonly ReactNode[];
+};
+
+export type TabListProps = {
+  labels: readonly string[];
+  tabs: TabsState;
+};
+
+export type TabButtonProps = {
+  label: string;
+  position: number;
+  tabs: TabsState;
+};
+
+export type TabPanelsProps = {
+  panels: readonly ReactNode[];
+  active: number;
 };

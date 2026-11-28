@@ -3,11 +3,12 @@ import { Container } from "@/shared/ui/containers.tsx";
 import { ActionLink, Breadcrumb, ContactButton, ContactPanel, PageLead, PageTitle, NotFoundPanel, ProcessBand } from "@/components/patterns.tsx";
 import type { SectionProps } from "@/shared/types/section-props.type.ts";
 import { infoHref } from "@/shared/utils/info-href.util.ts";
-import type { AboutArtProps, InfoBlockProps, DetailAboutProps, DetailFactsProps, HeroShapesProps, NextDetailProps, ParagraphsProps, PointsProps, AboutHeroProps, FilmPlayerProps, FilmSectionProps, FilmTranscriptProps, AboutSectionProps, AboutTextProps, BandProps, CardGridProps, CollectionSectionProps, DetailBackLinkProps, DetailBodyProps, DetailPageProps, DetailRouteViewProps, HeadingTextProps, InfoCard, InfoCardBodyProps, InfoCardProps, InfoSectionProps, MissionDetailsProps, MissionSectionProps, ProcessSectionProps, SectionHeadingProps, TeamGridProps, TeamSectionProps, ValueGridProps, ValuesSectionProps } from "@/shared/types";
+import type { AboutArtProps, DetailTabsProps, TabButtonProps, TabListProps, TabPanelsProps, InfoBlockProps, DetailAboutProps, DetailFactsProps, HeroShapesProps, NextDetailProps, ParagraphsProps, PointsProps, AboutHeroProps, FilmPlayerProps, FilmSectionProps, FilmTranscriptProps, AboutSectionProps, AboutTextProps, BandProps, CardGridProps, CollectionSectionProps, DetailBackLinkProps, DetailBodyProps, DetailPageProps, DetailRouteViewProps, HeadingTextProps, InfoCard, InfoCardBodyProps, InfoCardProps, InfoSectionProps, MissionDetailsProps, MissionSectionProps, ProcessSectionProps, SectionHeadingProps, TeamGridProps, TeamSectionProps, ValueGridProps, ValuesSectionProps } from "@/shared/types";
 import { buttonClasses } from "@/shared/ui/buttons.tsx";
 import { Link } from "@/shared/ui/links.tsx";
 import { Card } from "@/shared/ui/cards.tsx";
 import { Picture } from "@/shared/ui/images.tsx";
+import { useTabs } from "@/shared/hooks/use-tabs.hook.ts";
 import { bentoImages } from "@/shared/utils/bento-images.util.ts";
 import { BentoCard, BrandLogo, FactCard, StepCard, ProductCard, ServiceCard, TeamCard, ValueCard, WorkCard } from "@/components/cards.tsx";
 import { useContent } from "@/shared/i18n";
@@ -397,14 +398,61 @@ function DetailEnd({ detail }: DetailBodyProps) {
   );
 }
 
-function DetailContent({ detail }: DetailBodyProps) {
+const TAB = "pill-shape cursor-pointer py-[8px] px-[18px] text-(length:--text-sm) font-medium";
+
+function TabButton({ label, position, tabs }: TabButtonProps) {
+  const selected = tabs.index === position;
+  const tone = selected ? "bg-night text-paper" : "border border-[var(--border-ui)] text-text hover:bg-gray";
+  return (
+    <button type="button" role="tab" id={`detail-tab-${position}`} aria-selected={selected} aria-controls={`detail-panel-${position}`} tabIndex={selected ? 0 : -1} ref={tabs.register(position)} className={`${TAB} ${tone}`} onClick={() => tabs.select(position)}>
+      {label}
+    </button>
+  );
+}
+
+function TabList({ labels, tabs }: TabListProps) {
+  const { detailTabs } = useContent();
+  return (
+    <Container className="pt-[24px]">
+      <div role="tablist" aria-label={detailTabs.label} className="flex gap-2" onKeyDown={tabs.onKeyDown}>
+        {labels.map((label, position) => <TabButton key={label} label={label} position={position} tabs={tabs} />)}
+      </div>
+    </Container>
+  );
+}
+
+function TabPanels({ panels, active }: TabPanelsProps) {
+  return (
+    <>
+      {panels.map((panel, position) => <div key={position} role="tabpanel" id={`detail-panel-${position}`} aria-labelledby={`detail-tab-${position}`} hidden={position !== active}>{panel}</div>)}
+    </>
+  );
+}
+
+function DetailTabs({ labels, panels }: DetailTabsProps) {
+  const tabs = useTabs(panels.length);
+  return (
+    <>
+      <TabList labels={labels} tabs={tabs} />
+      <TabPanels panels={panels} active={tabs.index} />
+    </>
+  );
+}
+
+function DetailOverview({ detail }: DetailBodyProps) {
   return (
     <>
       <DetailFacts facts={detail.facts} />
-      <DetailBento detail={detail} />
       <DetailBlocks sections={detail.sections} />
     </>
   );
+}
+
+function DetailContent({ detail }: DetailBodyProps) {
+  const { detailTabs } = useContent();
+  const overview = <DetailOverview detail={detail} />;
+  if (!detail.cover && detail.gallery.length === 0) return overview;
+  return <DetailTabs labels={[detailTabs.overview, detailTabs.gallery]} panels={[overview, <DetailBento detail={detail} />]} />;
 }
 
 export function DetailPage({ detail }: DetailPageProps) {
