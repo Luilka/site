@@ -1,5 +1,5 @@
 import { dictionaries } from "@/shared/i18n/dictionaries.i18n.ts";
-import type { DetailImage, DetailKind, DetailModel, DetailSlugs, DetailSpec, Dictionary, Language, RawDetail } from "@/shared/types";
+import type { BrandFields, DetailImage, DetailKind, DetailModel, DetailSlugs, DetailSpec, Dictionary, Language, RawDetail } from "@/shared/types";
 import { detailTexts } from "./detail-texts.content.ts";
 import { coverName } from "@/shared/utils/cover-name.util.ts";
 import { brandEdge, brandGradient, brandInk, brandLight, brandShades } from "@/shared/utils/brand-shades.util.ts";
@@ -66,8 +66,6 @@ function inkOn(brand: string, tone: string, colors: readonly string[]): string {
   const surfaces = [tone, ...colors].map((color) => mixWhite(color, 0.15));
   return readableInk(surfaces, [brandInk(brand), "#ffffff"]);
 }
-
-type BrandFields = Pick<DetailModel, "brand" | "tone" | "edge" | "shapes" | "icon" | "iconBackground" | "ink">;
 
 function brandFields(kind: DetailKind, slug: string, title: string): BrandFields {
   const brand = brandOf(kind, slug);

@@ -63,3 +63,5 @@ export type HeroShape = {
   radius: string;
   rotate: number;
 };
+
+export type BrandFields = Pick<DetailModel, "brand" | "tone" | "edge" | "shapes" | "icon" | "iconBackground" | "ink">;
