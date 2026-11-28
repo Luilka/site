@@ -1,19 +1,19 @@
 {
   "__nexy__/main.ts": {
-    "file": "assets/main-BkOt31Nh.js",
+    "file": "assets/main-DMgmmtat.js",
     "name": "main",
     "src": "__nexy__/main.ts",
     "isEntry": true,
     "dynamicImports": [
       "src/components/cards.tsx",
-      "_layout-Ducu4tqm.js",
-      "_notfound-_H-oOWCJ.js",
+      "_layout-BGG1MI_w.js",
+      "_notfound-Bq6_VNP5.js",
       "src/components/sections.tsx",
       "src/routes/[lang]/about.tsx",
       "src/routes/[lang]/blog/[slug].tsx",
       "src/routes/[lang]/blog/index.tsx",
       "src/routes/[lang]/contact.tsx",
-      "_index-DxKu6wKj.js",
+      "_index-DFe15Y_X.js",
       "src/routes/[lang]/job.tsx",
       "src/routes/[lang]/products/[slug].tsx",
       "src/routes/[lang]/products/index.tsx",
@@ -21,11 +21,11 @@
       "src/routes/[lang]/services/index.tsx",
       "src/routes/[lang]/work/[slug].tsx",
       "src/routes/[lang]/works.tsx",
-      "_notfound-_H-oOWCJ.js",
-      "_index-DxKu6wKj.js",
+      "_notfound-Bq6_VNP5.js",
+      "_index-DFe15Y_X.js",
       "src/routes/layout.tsx",
       "src/routes/loading.tsx",
-      "_notfound-_H-oOWCJ.js",
+      "_notfound-Bq6_VNP5.js",
       "src/shared/ui/badges.tsx",
       "src/shared/ui/buttons.tsx",
       "src/shared/ui/cards.tsx",
@@ -33,7 +33,7 @@
       "src/shared/ui/icon-tiles.tsx",
       "src/shared/ui/images.tsx",
       "src/shared/ui/inputs.tsx",
-      "_links-BPCo_sfn.js",
+      "_links-DqrZpzDR.js",
       "src/shared/ui/logos.tsx",
       "src/shared/ui/panels.tsx",
       "src/shared/ui/social-icons.tsx",
@@ -41,14 +41,14 @@
       "_client-B_xVUOmq.js"
     ],
     "css": [
-      "assets/main-BIoSNgNl.css"
+      "assets/main-CtwIuXYp.css"
     ]
   },
-  "_calendar-days-DURU4Z7_.js": {
-    "file": "assets/calendar-days-DURU4Z7_.js",
+  "_calendar-days-DFzPNtJW.js": {
+    "file": "assets/calendar-days-DFzPNtJW.js",
     "name": "calendar-days",
     "imports": [
-      "_use-content.i18n-6Ae6wYeB.js"
+      "_use-content.i18n-D8Xzy-L5.js"
     ]
   },
   "_client-B_xVUOmq.js": {
@@ -67,11 +67,11 @@
     "file": "assets/cover-name.util-BHkEEIB_.js",
     "name": "cover-name.util"
   },
-  "_detail-models.content-BUgLxpFa.js": {
-    "file": "assets/detail-models.content-BUgLxpFa.js",
+  "_detail-models.content-Dx7OydfP.js": {
+    "file": "assets/detail-models.content-Dx7OydfP.js",
     "name": "detail-models.content",
     "imports": [
-      "_links-BPCo_sfn.js",
+      "_links-DqrZpzDR.js",
       "_cover-name.util-BHkEEIB_.js"
     ]
   },
@@ -87,15 +87,15 @@
     "file": "assets/index-CstGYLK3.js",
     "name": "index"
   },
-  "_index-DxKu6wKj.js": {
-    "file": "assets/index-DxKu6wKj.js",
+  "_index-DFe15Y_X.js": {
+    "file": "assets/index-DFe15Y_X.js",
     "name": "index",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-u17CrQMm.js",
-      "_notfound-_H-oOWCJ.js",
-      "_links-BPCo_sfn.js",
-      "_use-content.i18n-6Ae6wYeB.js",
+      "_notfound-Bq6_VNP5.js",
+      "_links-DqrZpzDR.js",
+      "_use-content.i18n-D8Xzy-L5.js",
       "_index-BQrK0G40.js",
       "src/components/sections.tsx",
       "src/shared/ui/containers.tsx"
@@ -105,26 +105,26 @@
     "file": "assets/jsx-runtime-u17CrQMm.js",
     "name": "jsx-runtime"
   },
-  "_layout-Ducu4tqm.js": {
-    "file": "assets/layout-Ducu4tqm.js",
+  "_layout-BGG1MI_w.js": {
+    "file": "assets/layout-BGG1MI_w.js",
     "name": "layout",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-u17CrQMm.js",
       "src/shared/ui/buttons.tsx",
-      "_links-BPCo_sfn.js",
-      "_use-content.i18n-6Ae6wYeB.js",
+      "_links-DqrZpzDR.js",
+      "_use-content.i18n-D8Xzy-L5.js",
       "_index-BQrK0G40.js",
       "src/shared/ui/containers.tsx",
       "src/shared/ui/images.tsx",
       "src/shared/ui/logos.tsx",
       "src/shared/ui/social-icons.tsx",
       "src/shared/ui/inputs.tsx",
-      "_calendar-days-DURU4Z7_.js"
+      "_calendar-days-DFzPNtJW.js"
     ]
   },
-  "_links-BPCo_sfn.js": {
-    "file": "assets/links-BPCo_sfn.js",
+  "_links-DqrZpzDR.js": {
+    "file": "assets/links-DqrZpzDR.js",
     "name": "links",
     "isDynamicEntry": true,
     "imports": [
@@ -134,45 +134,45 @@
       "_cn.util-2dOUpm6k.js"
     ]
   },
-  "_notfound-_H-oOWCJ.js": {
-    "file": "assets/notfound-_H-oOWCJ.js",
+  "_notfound-Bq6_VNP5.js": {
+    "file": "assets/notfound-Bq6_VNP5.js",
     "name": "notfound",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-u17CrQMm.js",
       "src/shared/ui/buttons.tsx",
       "_index-BQrK0G40.js",
-      "_links-BPCo_sfn.js",
+      "_links-DqrZpzDR.js",
       "src/shared/ui/containers.tsx",
-      "_use-content.i18n-6Ae6wYeB.js",
+      "_use-content.i18n-D8Xzy-L5.js",
       "src/shared/ui/badges.tsx",
       "_cn.util-2dOUpm6k.js",
-      "_calendar-days-DURU4Z7_.js"
+      "_calendar-days-DFzPNtJW.js"
     ]
   },
-  "_use-content.i18n-6Ae6wYeB.js": {
-    "file": "assets/use-content.i18n-6Ae6wYeB.js",
+  "_use-content.i18n-D8Xzy-L5.js": {
+    "file": "assets/use-content.i18n-D8Xzy-L5.js",
     "name": "use-content.i18n",
     "imports": [
       "_index-BQrK0G40.js",
-      "_links-BPCo_sfn.js"
+      "_links-DqrZpzDR.js"
     ]
   },
   "src/components/cards.tsx": {
-    "file": "assets/cards-CQoJTqZn.js",
+    "file": "assets/cards-CR1wJ26u.js",
     "name": "cards",
     "src": "src/components/cards.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-u17CrQMm.js",
       "_cover-name.util-BHkEEIB_.js",
-      "_links-BPCo_sfn.js",
+      "_links-DqrZpzDR.js",
       "src/shared/ui/icon-tiles.tsx",
       "src/shared/ui/cards.tsx",
       "src/shared/ui/images.tsx",
       "src/shared/ui/panels.tsx",
       "src/shared/ui/social-icons.tsx",
-      "_use-content.i18n-6Ae6wYeB.js",
+      "_use-content.i18n-D8Xzy-L5.js",
       "_index-BQrK0G40.js",
       "__nexy__/main.ts",
       "_cn.util-2dOUpm6k.js",
@@ -180,26 +180,26 @@
     ]
   },
   "src/components/sections.tsx": {
-    "file": "assets/sections-CHkNb3Et.js",
+    "file": "assets/sections-CLWtRrHX.js",
     "name": "sections",
     "src": "src/components/sections.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-u17CrQMm.js",
       "src/shared/ui/containers.tsx",
-      "_notfound-_H-oOWCJ.js",
+      "_notfound-Bq6_VNP5.js",
       "_cover-name.util-BHkEEIB_.js",
       "src/shared/ui/buttons.tsx",
-      "_links-BPCo_sfn.js",
+      "_links-DqrZpzDR.js",
       "src/shared/ui/cards.tsx",
       "src/shared/ui/images.tsx",
       "src/components/cards.tsx",
-      "_use-content.i18n-6Ae6wYeB.js",
+      "_use-content.i18n-D8Xzy-L5.js",
       "_index-BQrK0G40.js",
       "src/shared/ui/badges.tsx",
-      "_detail-models.content-BUgLxpFa.js",
+      "_detail-models.content-Dx7OydfP.js",
       "_cn.util-2dOUpm6k.js",
-      "_calendar-days-DURU4Z7_.js",
+      "_calendar-days-DFzPNtJW.js",
       "__nexy__/main.ts",
       "src/shared/ui/icon-tiles.tsx",
       "src/shared/ui/panels.tsx",
@@ -208,22 +208,22 @@
     ]
   },
   "src/routes/[lang]/about.tsx": {
-    "file": "assets/about-gphdVxg-.js",
+    "file": "assets/about-DYDHfb86.js",
     "name": "about",
     "src": "src/routes/[lang]/about.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-u17CrQMm.js",
-      "_notfound-_H-oOWCJ.js",
+      "_notfound-Bq6_VNP5.js",
       "src/components/sections.tsx",
-      "_links-BPCo_sfn.js",
-      "_use-content.i18n-6Ae6wYeB.js",
+      "_links-DqrZpzDR.js",
+      "_use-content.i18n-D8Xzy-L5.js",
       "_index-BQrK0G40.js",
       "src/shared/ui/buttons.tsx",
       "_cn.util-2dOUpm6k.js",
       "src/shared/ui/containers.tsx",
       "src/shared/ui/badges.tsx",
-      "_calendar-days-DURU4Z7_.js",
+      "_calendar-days-DFzPNtJW.js",
       "_cover-name.util-BHkEEIB_.js",
       "src/shared/ui/cards.tsx",
       "src/shared/ui/images.tsx",
@@ -231,13 +231,13 @@
       "src/shared/ui/icon-tiles.tsx",
       "src/shared/ui/panels.tsx",
       "src/shared/ui/social-icons.tsx",
-      "_detail-models.content-BUgLxpFa.js",
+      "_detail-models.content-Dx7OydfP.js",
       "__nexy__/main.ts",
       "_index-CstGYLK3.js"
     ]
   },
   "src/routes/[lang]/blog/[slug].tsx": {
-    "file": "assets/_slug_-B_38SgTu.js",
+    "file": "assets/_slug_-BU0acHgd.js",
     "name": "_slug_",
     "src": "src/routes/[lang]/blog/[slug].tsx",
     "isDynamicEntry": true,
@@ -246,15 +246,15 @@
       "src/components/sections.tsx",
       "src/shared/ui/containers.tsx",
       "_cn.util-2dOUpm6k.js",
-      "_notfound-_H-oOWCJ.js",
+      "_notfound-Bq6_VNP5.js",
       "src/shared/ui/buttons.tsx",
       "_index-BQrK0G40.js",
       "_index-CstGYLK3.js",
-      "_links-BPCo_sfn.js",
+      "_links-DqrZpzDR.js",
       "__nexy__/main.ts",
-      "_use-content.i18n-6Ae6wYeB.js",
+      "_use-content.i18n-D8Xzy-L5.js",
       "src/shared/ui/badges.tsx",
-      "_calendar-days-DURU4Z7_.js",
+      "_calendar-days-DFzPNtJW.js",
       "_cover-name.util-BHkEEIB_.js",
       "src/shared/ui/cards.tsx",
       "src/shared/ui/images.tsx",
@@ -262,26 +262,26 @@
       "src/shared/ui/icon-tiles.tsx",
       "src/shared/ui/panels.tsx",
       "src/shared/ui/social-icons.tsx",
-      "_detail-models.content-BUgLxpFa.js"
+      "_detail-models.content-Dx7OydfP.js"
     ]
   },
   "src/routes/[lang]/blog/index.tsx": {
-    "file": "assets/blog-hL8i4JlK.js",
+    "file": "assets/blog-DhmivaXq.js",
     "name": "blog",
     "src": "src/routes/[lang]/blog/index.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-u17CrQMm.js",
-      "_notfound-_H-oOWCJ.js",
+      "_notfound-Bq6_VNP5.js",
       "src/components/sections.tsx",
-      "_links-BPCo_sfn.js",
-      "_use-content.i18n-6Ae6wYeB.js",
+      "_links-DqrZpzDR.js",
+      "_use-content.i18n-D8Xzy-L5.js",
       "_index-BQrK0G40.js",
       "src/shared/ui/buttons.tsx",
       "_cn.util-2dOUpm6k.js",
       "src/shared/ui/containers.tsx",
       "src/shared/ui/badges.tsx",
-      "_calendar-days-DURU4Z7_.js",
+      "_calendar-days-DFzPNtJW.js",
       "_cover-name.util-BHkEEIB_.js",
       "src/shared/ui/cards.tsx",
       "src/shared/ui/images.tsx",
@@ -289,48 +289,48 @@
       "src/shared/ui/icon-tiles.tsx",
       "src/shared/ui/panels.tsx",
       "src/shared/ui/social-icons.tsx",
-      "_detail-models.content-BUgLxpFa.js",
+      "_detail-models.content-Dx7OydfP.js",
       "__nexy__/main.ts",
       "_index-CstGYLK3.js"
     ]
   },
   "src/routes/[lang]/contact.tsx": {
-    "file": "assets/contact-CsqOBgFb.js",
+    "file": "assets/contact-CgOhTzAp.js",
     "name": "contact",
     "src": "src/routes/[lang]/contact.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-u17CrQMm.js",
-      "_notfound-_H-oOWCJ.js",
-      "_links-BPCo_sfn.js",
-      "_use-content.i18n-6Ae6wYeB.js",
+      "_notfound-Bq6_VNP5.js",
+      "_links-DqrZpzDR.js",
+      "_use-content.i18n-D8Xzy-L5.js",
       "_index-BQrK0G40.js",
       "src/shared/ui/buttons.tsx",
       "_cn.util-2dOUpm6k.js",
       "src/shared/ui/containers.tsx",
       "src/shared/ui/badges.tsx",
-      "_calendar-days-DURU4Z7_.js",
+      "_calendar-days-DFzPNtJW.js",
       "__nexy__/main.ts",
       "_index-CstGYLK3.js"
     ]
   },
   "src/routes/[lang]/job.tsx": {
-    "file": "assets/job-CUWel1rf.js",
+    "file": "assets/job-Cd7iB2Y0.js",
     "name": "job",
     "src": "src/routes/[lang]/job.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-u17CrQMm.js",
-      "_notfound-_H-oOWCJ.js",
+      "_notfound-Bq6_VNP5.js",
       "src/components/sections.tsx",
-      "_links-BPCo_sfn.js",
-      "_use-content.i18n-6Ae6wYeB.js",
+      "_links-DqrZpzDR.js",
+      "_use-content.i18n-D8Xzy-L5.js",
       "_index-BQrK0G40.js",
       "src/shared/ui/buttons.tsx",
       "_cn.util-2dOUpm6k.js",
       "src/shared/ui/containers.tsx",
       "src/shared/ui/badges.tsx",
-      "_calendar-days-DURU4Z7_.js",
+      "_calendar-days-DFzPNtJW.js",
       "_cover-name.util-BHkEEIB_.js",
       "src/shared/ui/cards.tsx",
       "src/shared/ui/images.tsx",
@@ -338,13 +338,13 @@
       "src/shared/ui/icon-tiles.tsx",
       "src/shared/ui/panels.tsx",
       "src/shared/ui/social-icons.tsx",
-      "_detail-models.content-BUgLxpFa.js",
+      "_detail-models.content-Dx7OydfP.js",
       "__nexy__/main.ts",
       "_index-CstGYLK3.js"
     ]
   },
   "src/routes/[lang]/products/[slug].tsx": {
-    "file": "assets/_slug_-N7eaU7RZ.js",
+    "file": "assets/_slug_-CMjQJQ3Y.js",
     "name": "_slug_",
     "src": "src/routes/[lang]/products/[slug].tsx",
     "isDynamicEntry": true,
@@ -353,15 +353,15 @@
       "src/components/sections.tsx",
       "src/shared/ui/containers.tsx",
       "_cn.util-2dOUpm6k.js",
-      "_notfound-_H-oOWCJ.js",
+      "_notfound-Bq6_VNP5.js",
       "src/shared/ui/buttons.tsx",
       "_index-BQrK0G40.js",
       "_index-CstGYLK3.js",
-      "_links-BPCo_sfn.js",
+      "_links-DqrZpzDR.js",
       "__nexy__/main.ts",
-      "_use-content.i18n-6Ae6wYeB.js",
+      "_use-content.i18n-D8Xzy-L5.js",
       "src/shared/ui/badges.tsx",
-      "_calendar-days-DURU4Z7_.js",
+      "_calendar-days-DFzPNtJW.js",
       "_cover-name.util-BHkEEIB_.js",
       "src/shared/ui/cards.tsx",
       "src/shared/ui/images.tsx",
@@ -369,28 +369,28 @@
       "src/shared/ui/icon-tiles.tsx",
       "src/shared/ui/panels.tsx",
       "src/shared/ui/social-icons.tsx",
-      "_detail-models.content-BUgLxpFa.js"
+      "_detail-models.content-Dx7OydfP.js"
     ]
   },
   "src/routes/[lang]/products/index.tsx": {
-    "file": "assets/products-PCrFvB9m.js",
+    "file": "assets/products-wtyQSd4B.js",
     "name": "products",
     "src": "src/routes/[lang]/products/index.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-u17CrQMm.js",
-      "_notfound-_H-oOWCJ.js",
+      "_notfound-Bq6_VNP5.js",
       "src/components/sections.tsx",
       "src/shared/ui/buttons.tsx",
       "_cn.util-2dOUpm6k.js",
       "_index-BQrK0G40.js",
       "_index-CstGYLK3.js",
-      "_links-BPCo_sfn.js",
+      "_links-DqrZpzDR.js",
       "__nexy__/main.ts",
       "src/shared/ui/containers.tsx",
-      "_use-content.i18n-6Ae6wYeB.js",
+      "_use-content.i18n-D8Xzy-L5.js",
       "src/shared/ui/badges.tsx",
-      "_calendar-days-DURU4Z7_.js",
+      "_calendar-days-DFzPNtJW.js",
       "_cover-name.util-BHkEEIB_.js",
       "src/shared/ui/cards.tsx",
       "src/shared/ui/images.tsx",
@@ -398,11 +398,11 @@
       "src/shared/ui/icon-tiles.tsx",
       "src/shared/ui/panels.tsx",
       "src/shared/ui/social-icons.tsx",
-      "_detail-models.content-BUgLxpFa.js"
+      "_detail-models.content-Dx7OydfP.js"
     ]
   },
   "src/routes/[lang]/services/[slug].tsx": {
-    "file": "assets/_slug_-BLm13VIb.js",
+    "file": "assets/_slug_-B_Bs-eou.js",
     "name": "_slug_",
     "src": "src/routes/[lang]/services/[slug].tsx",
     "isDynamicEntry": true,
@@ -411,15 +411,15 @@
       "src/components/sections.tsx",
       "src/shared/ui/containers.tsx",
       "_cn.util-2dOUpm6k.js",
-      "_notfound-_H-oOWCJ.js",
+      "_notfound-Bq6_VNP5.js",
       "src/shared/ui/buttons.tsx",
       "_index-BQrK0G40.js",
       "_index-CstGYLK3.js",
-      "_links-BPCo_sfn.js",
+      "_links-DqrZpzDR.js",
       "__nexy__/main.ts",
-      "_use-content.i18n-6Ae6wYeB.js",
+      "_use-content.i18n-D8Xzy-L5.js",
       "src/shared/ui/badges.tsx",
-      "_calendar-days-DURU4Z7_.js",
+      "_calendar-days-DFzPNtJW.js",
       "_cover-name.util-BHkEEIB_.js",
       "src/shared/ui/cards.tsx",
       "src/shared/ui/images.tsx",
@@ -427,28 +427,28 @@
       "src/shared/ui/icon-tiles.tsx",
       "src/shared/ui/panels.tsx",
       "src/shared/ui/social-icons.tsx",
-      "_detail-models.content-BUgLxpFa.js"
+      "_detail-models.content-Dx7OydfP.js"
     ]
   },
   "src/routes/[lang]/services/index.tsx": {
-    "file": "assets/services-CgEVPePd.js",
+    "file": "assets/services-6gXEYptp.js",
     "name": "services",
     "src": "src/routes/[lang]/services/index.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-u17CrQMm.js",
-      "_notfound-_H-oOWCJ.js",
+      "_notfound-Bq6_VNP5.js",
       "src/components/sections.tsx",
       "src/shared/ui/buttons.tsx",
       "_cn.util-2dOUpm6k.js",
       "_index-BQrK0G40.js",
       "_index-CstGYLK3.js",
-      "_links-BPCo_sfn.js",
+      "_links-DqrZpzDR.js",
       "__nexy__/main.ts",
       "src/shared/ui/containers.tsx",
-      "_use-content.i18n-6Ae6wYeB.js",
+      "_use-content.i18n-D8Xzy-L5.js",
       "src/shared/ui/badges.tsx",
-      "_calendar-days-DURU4Z7_.js",
+      "_calendar-days-DFzPNtJW.js",
       "_cover-name.util-BHkEEIB_.js",
       "src/shared/ui/cards.tsx",
       "src/shared/ui/images.tsx",
@@ -456,11 +456,11 @@
       "src/shared/ui/icon-tiles.tsx",
       "src/shared/ui/panels.tsx",
       "src/shared/ui/social-icons.tsx",
-      "_detail-models.content-BUgLxpFa.js"
+      "_detail-models.content-Dx7OydfP.js"
     ]
   },
   "src/routes/[lang]/work/[slug].tsx": {
-    "file": "assets/_slug_-HG9Otngl.js",
+    "file": "assets/_slug_-B3l5PE6-.js",
     "name": "_slug_",
     "src": "src/routes/[lang]/work/[slug].tsx",
     "isDynamicEntry": true,
@@ -469,15 +469,15 @@
       "src/components/sections.tsx",
       "src/shared/ui/containers.tsx",
       "_cn.util-2dOUpm6k.js",
-      "_notfound-_H-oOWCJ.js",
+      "_notfound-Bq6_VNP5.js",
       "src/shared/ui/buttons.tsx",
       "_index-BQrK0G40.js",
       "_index-CstGYLK3.js",
-      "_links-BPCo_sfn.js",
+      "_links-DqrZpzDR.js",
       "__nexy__/main.ts",
-      "_use-content.i18n-6Ae6wYeB.js",
+      "_use-content.i18n-D8Xzy-L5.js",
       "src/shared/ui/badges.tsx",
-      "_calendar-days-DURU4Z7_.js",
+      "_calendar-days-DFzPNtJW.js",
       "_cover-name.util-BHkEEIB_.js",
       "src/shared/ui/cards.tsx",
       "src/shared/ui/images.tsx",
@@ -485,28 +485,28 @@
       "src/shared/ui/icon-tiles.tsx",
       "src/shared/ui/panels.tsx",
       "src/shared/ui/social-icons.tsx",
-      "_detail-models.content-BUgLxpFa.js"
+      "_detail-models.content-Dx7OydfP.js"
     ]
   },
   "src/routes/[lang]/works.tsx": {
-    "file": "assets/works-CyiVspvx.js",
+    "file": "assets/works-DJCuNdd3.js",
     "name": "works",
     "src": "src/routes/[lang]/works.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-u17CrQMm.js",
-      "_notfound-_H-oOWCJ.js",
+      "_notfound-Bq6_VNP5.js",
       "src/components/sections.tsx",
       "src/shared/ui/buttons.tsx",
       "_cn.util-2dOUpm6k.js",
       "_index-BQrK0G40.js",
       "_index-CstGYLK3.js",
-      "_links-BPCo_sfn.js",
+      "_links-DqrZpzDR.js",
       "__nexy__/main.ts",
       "src/shared/ui/containers.tsx",
-      "_use-content.i18n-6Ae6wYeB.js",
+      "_use-content.i18n-D8Xzy-L5.js",
       "src/shared/ui/badges.tsx",
-      "_calendar-days-DURU4Z7_.js",
+      "_calendar-days-DFzPNtJW.js",
       "_cover-name.util-BHkEEIB_.js",
       "src/shared/ui/cards.tsx",
       "src/shared/ui/images.tsx",
@@ -514,29 +514,29 @@
       "src/shared/ui/icon-tiles.tsx",
       "src/shared/ui/panels.tsx",
       "src/shared/ui/social-icons.tsx",
-      "_detail-models.content-BUgLxpFa.js"
+      "_detail-models.content-Dx7OydfP.js"
     ]
   },
   "src/routes/layout.tsx": {
-    "file": "assets/layout-MDnx7CHL.js",
+    "file": "assets/layout-BwYwkdls.js",
     "name": "layout",
     "src": "src/routes/layout.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-u17CrQMm.js",
-      "_links-BPCo_sfn.js",
+      "_links-DqrZpzDR.js",
       "_index-BQrK0G40.js",
-      "_notfound-_H-oOWCJ.js",
-      "_layout-Ducu4tqm.js",
-      "_use-content.i18n-6Ae6wYeB.js",
-      "_detail-models.content-BUgLxpFa.js",
+      "_notfound-Bq6_VNP5.js",
+      "_layout-BGG1MI_w.js",
+      "_use-content.i18n-D8Xzy-L5.js",
+      "_detail-models.content-Dx7OydfP.js",
       "__nexy__/main.ts",
       "_cn.util-2dOUpm6k.js",
       "_index-CstGYLK3.js",
       "src/shared/ui/buttons.tsx",
       "src/shared/ui/containers.tsx",
       "src/shared/ui/badges.tsx",
-      "_calendar-days-DURU4Z7_.js",
+      "_calendar-days-DFzPNtJW.js",
       "src/shared/ui/images.tsx",
       "src/shared/ui/logos.tsx",
       "src/shared/ui/social-icons.tsx",
@@ -545,21 +545,21 @@
     ]
   },
   "src/routes/loading.tsx": {
-    "file": "assets/loading-CyWw0Fsj.js",
+    "file": "assets/loading-boKPWA32.js",
     "name": "loading",
     "src": "src/routes/loading.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-u17CrQMm.js",
-      "_notfound-_H-oOWCJ.js",
-      "_links-BPCo_sfn.js",
-      "_use-content.i18n-6Ae6wYeB.js",
+      "_notfound-Bq6_VNP5.js",
+      "_links-DqrZpzDR.js",
+      "_use-content.i18n-D8Xzy-L5.js",
       "_index-BQrK0G40.js",
       "src/shared/ui/buttons.tsx",
       "_cn.util-2dOUpm6k.js",
       "src/shared/ui/containers.tsx",
       "src/shared/ui/badges.tsx",
-      "_calendar-days-DURU4Z7_.js",
+      "_calendar-days-DFzPNtJW.js",
       "__nexy__/main.ts",
       "_index-CstGYLK3.js"
     ]
