@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { brandShades, hexToHsl } from "@/shared/utils/brand-shades.util.ts";
+import { brandDark, brandShades, hexToHsl } from "@/shared/utils/brand-shades.util.ts";
 import { heroShapes } from "@/shared/utils/hero-shapes.util.ts";
 
 const COLORS = ["#7853FF", "#9B7DFF", "#5B3AE0", "#B7A0FF"];
@@ -23,6 +23,25 @@ describe("brand shades", () => {
 
   it("reads grey as having no saturation", () => {
     expect(hexToHsl("#808080")[1]).toBe(0);
+  });
+});
+
+describe("brand dark", () => {
+  it("gives a dark tone of the brand, neither black nor white", () => {
+    const [, , light] = hexToHsl(brandDark("#7853FF"));
+    expect(light).toBeGreaterThan(0.08);
+    expect(light).toBeLessThanOrEqual(0.2);
+  });
+
+  it("keeps the hue of the brand colour, so the tone stays close to the logo", () => {
+    const [hue] = hexToHsl("#7853FF");
+    const gap = Math.abs((hexToHsl(brandDark("#7853FF"))[0] ?? 0) - (hue ?? 0));
+    expect(Math.min(gap, 360 - gap)).toBeLessThanOrEqual(4);
+  });
+
+  it("stays a colour even for a very dark brand", () => {
+    expect(brandDark("#273879")).toMatch(/^#[0-9a-f]{6}$/i);
+    expect(brandDark("#273879")).not.toBe("#000000");
   });
 });
 

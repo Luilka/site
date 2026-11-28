@@ -34,3 +34,9 @@ function shift(hex: string, hueShift: number, lightShift: number): string {
 export function brandShades(main: string): string[] {
   return [main, shift(main, -14, 0.12), shift(main, 14, -0.1), shift(main, 0, 0.22)];
 }
+
+/** Gives a dark tone with the hue of the brand colour: dark, but not black. */
+export function brandDark(main: string): string {
+  const [hue, saturation] = hexToHsl(main);
+  return hslToHex(hue, Math.min(saturation, 0.55), 0.15);
+}

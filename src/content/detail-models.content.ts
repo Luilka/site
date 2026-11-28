@@ -2,7 +2,7 @@ import { dictionaries } from "@/shared/i18n/dictionaries.i18n.ts";
 import type { DetailImage, DetailKind, DetailModel, DetailSlugs, DetailSpec, Dictionary, Language, RawDetail } from "@/shared/types";
 import { detailTexts } from "./detail-texts.content.ts";
 import { coverName } from "@/shared/utils/cover-name.util.ts";
-import { brandShades } from "@/shared/utils/brand-shades.util.ts";
+import { brandDark, brandShades } from "@/shared/utils/brand-shades.util.ts";
 import { heroShapes } from "@/shared/utils/hero-shapes.util.ts";
 import { detailHref } from "@/shared/utils/detail-href.util.ts";
 import brandSource from "./brand-colors.json";
@@ -55,8 +55,10 @@ function brandOf(kind: DetailKind, slug: string): string | undefined {
   return brands[kind]?.[slug];
 }
 
-function shapesOf(title: string, brand: string | undefined): DetailModel["shapes"] {
-  return brand ? heroShapes(title, brandShades(brand)) : [];
+function brandFields(kind: DetailKind, slug: string, title: string): Pick<DetailModel, "brand" | "tone" | "shapes"> {
+  const brand = brandOf(kind, slug);
+  if (!brand) return { shapes: [] };
+  return { brand, tone: brandDark(brand), shapes: heroShapes(title, brandShades(brand)) };
 }
 
 function toModel(language: Language, content: Dictionary, kind: DetailKind, raw: RawDetail): DetailModel {
@@ -66,8 +68,7 @@ function toModel(language: Language, content: Dictionary, kind: DetailKind, raw:
   const text = detailTexts(language, kind, raw.slug);
   const base = { eyebrow: raw.eyebrow ?? page.eyebrow, title, description, cover: toCover(kind, raw) };
   const story = { facts: text?.facts ?? [], sections: text?.sections ?? [], gallery: galleryOf(kind, raw.slug, text?.captions) };
-  const brand = brandOf(kind, raw.slug);
-  return { ...base, ...story, brand, shapes: shapesOf(title, brand), next: nextOf(content, kind, raw.slug), backHref: spec.backHref, backLabel: page.title };
+  return { ...base, ...story, ...brandFields(kind, raw.slug, title), next: nextOf(content, kind, raw.slug), backHref: spec.backHref, backLabel: page.title };
 }
 
 export function isKnownDetailSlug(kind: DetailKind, slug: string | undefined): slug is string {

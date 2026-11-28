@@ -15,11 +15,13 @@ const part = (container: HTMLElement, name: string) => container.querySelector(`
 afterEach(() => at("/fr"));
 
 describe("showcase hero", () => {
-  it("is a low banner with no picture, no night colour and no dot pattern", () => {
+  it("is a low banner with no picture and no dot pattern, on a dark tone of the brand, not white", () => {
     const { container } = render(<WorkDetail lang="fr" slug="yano" />);
-    expect(hero(container).className).not.toContain("bg-night");
     expect(hero(container).className).not.toContain("bg-dots");
+    expect(hero(container).className).not.toContain("bg-gray");
     expect(hero(container).className).toContain("overflow-hidden");
+    expect(hero(container).style.background).toMatch(/^rgb\(\d+, \d+, \d+\)$/);
+    expect(hero(container).style.background).not.toBe("rgb(255, 255, 255)");
     expect(hero(container).querySelector("img")).toBeNull();
   });
 
@@ -42,7 +44,7 @@ describe("showcase hero", () => {
     const { container } = render(<ProductDetail lang="fr" slug="tala" />);
     const glass = part(container, "detail-glass");
     expect(glass.className).toContain("backdrop-blur");
-    expect(glass.className).toContain("min-h-[220px]");
+    expect(glass.className).toContain("min-h-[260px]");
   });
 
   it("puts the icon in the brand colour on the left, then the title and the description, without the section tag", () => {
@@ -54,6 +56,7 @@ describe("showcase hero", () => {
     expect(icon.style.background).toContain("rgb(120, 83, 255)");
     expect(within(glass).getByRole("heading", { level: 1, name: "Yano" })).toBeTruthy();
     expect(within(glass).queryByText("Réalisations")).toBeNull();
+    expect(within(glass).getByRole("heading", { level: 1 }).className).toContain("text-paper");
   });
 
   it("offers the contact action first and the way back to the list, on the right", () => {
@@ -62,6 +65,11 @@ describe("showcase hero", () => {
     expect(part(container, "detail-glass").lastElementChild).toBe(actions);
     expect(within(actions).getByRole("link", { name: /Nous contacter/ }).getAttribute("href")).toBe("/fr/contact");
     expect(within(actions).getByRole("link", { name: /produits/i }).getAttribute("href")).toBe("/fr/products");
+  });
+
+  it("falls back to the night colour on a page without a brand, so the light text stays readable", () => {
+    const { container } = render(<ServiceDetail lang="fr" slug="ux-design" />);
+    expect(hero(container).className).toContain("bg-night");
   });
 
   it("has no icon and no shape on a page without a brand, but keeps the title", () => {

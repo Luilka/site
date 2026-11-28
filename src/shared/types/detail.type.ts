@@ -31,6 +31,7 @@ export type DetailNext = {
 
 export type DetailModel = {
   brand?: string;
+  tone?: string;
   shapes: readonly HeroShape[];
   facts: readonly DetailFact[];
   sections: readonly DetailSection[];
