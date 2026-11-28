@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { Container } from "@/shared/ui/containers.tsx";
-import { ActionLink, Breadcrumb, ContactButton, ContactPanel, PageLead, PageTitle, NotFoundPanel, ProcessBand } from "@/components/patterns.tsx";
+import { ActionLink, Breadcrumb, ContactButton, ContactPanel, PageLead, PageTitle, NotFoundPanel } from "@/components/patterns.tsx";
 import type { SectionProps } from "@/shared/types/section-props.type.ts";
 import { infoHref } from "@/shared/utils/info-href.util.ts";
 import type { AboutArtProps, DetailTabsProps, TabBadgeProps, TabButtonProps, TabListProps, TabPanelsProps, InfoBlockProps, DetailAboutProps, DetailFactsProps, HeroShapesProps, NextDetailProps, ParagraphsProps, PointsProps, AboutHeroProps, FilmPlayerProps, FilmSectionProps, FilmTranscriptProps, AboutSectionProps, AboutTextProps, BandProps, CardGridProps, CollectionSectionProps, DetailBackLinkProps, DetailBodyProps, DetailPageProps, DetailRouteViewProps, HeadingTextProps, InfoCard, InfoCardBodyProps, InfoCardProps, InfoSectionProps, MissionDetailsProps, MissionSectionProps, ProcessSectionProps, SectionHeadingProps, TeamGridProps, TeamSectionProps, ValueGridProps, ValuesSectionProps } from "@/shared/types";
@@ -390,12 +390,8 @@ function NextDetail({ next }: NextDetailProps) {
 }
 
 function DetailEnd({ detail }: DetailBodyProps) {
-  return (
-    <>
-      <ProcessBand />
-      {detail.next ? <Container className="py-[40px]"><NextDetail next={detail.next} /></Container> : null}
-    </>
-  );
+  if (!detail.next) return null;
+  return <Container className="py-[40px]"><NextDetail next={detail.next} /></Container>;
 }
 
 const TAB = "relative -mb-px flex cursor-pointer items-center gap-2 border-b-2 py-3 text-(length:--text-sm) font-medium";

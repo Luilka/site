@@ -197,9 +197,10 @@ describe("text blocks", () => {
 });
 
 describe("end of the page", () => {
-  it("keeps a process band and the dark next card", () => {
+  it("has no process band and ends on the dark next card", () => {
     const { container } = render(<ProductDetail lang="fr" slug="tala" />);
-    expect(container.querySelectorAll("[aria-hidden='true'] .lucide-motorbike").length).toBeGreaterThan(0);
+    expect(container.querySelectorAll(".lucide-motorbike")).toHaveLength(0);
+    expect(container.textContent).not.toMatch(/Observer|Cadrer|Concevoir|Construire|Tester|Lancer/);
     expect(screen.getByRole("link", { name: /Produit suivant/ }).className).toContain("bg-night");
   });
 });
