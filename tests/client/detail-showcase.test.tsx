@@ -178,7 +178,7 @@ describe("text blocks", () => {
   it("writes one wide block per section, with a large title and the text beside it", () => {
     const { container } = render(<ProductDetail lang="fr" slug="tala" />);
     const blocks = Array.from(container.querySelectorAll("[data-part='detail-block']"));
-    expect(Array.from(blocks, (block) => block.querySelector("h2")?.textContent)).toEqual(["Le défi", "La mission", "Nos choix de conception", "Les écrans"]);
+    expect(Array.from(blocks, (block) => block.querySelector("h2")?.textContent)).toEqual(["Le problème", "La mission", "Nos choix de conception", "Les écrans"]);
     expect(blocks[0]?.querySelector("h2")?.className).toContain("text-(length:--text-2xl)");
     expect(within(blocks[3] as HTMLElement).getAllByRole("listitem", { hidden: true }).length).toBeGreaterThanOrEqual(3);
   });

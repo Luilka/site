@@ -17,12 +17,12 @@ def Cards(caller: Any = None, children: str = '', **kwargs: Any) -> str:
     else:
         Slot = lambda: children if children else ''
     __is_prod = __Path('__nexy__/nexy.prod').is_file()
-    __mount_id = 'nexy-' + __import__('hashlib').md5((__Path('__nexy__/src/components/cards.py').as_posix() + '|CardIcon|1').encode()).hexdigest()[:10]
+    __mount_id = 'nexy-' + __import__('hashlib').md5((__Path('__nexy__/src/components/cards.py').as_posix() + '|BrandLogo|1').encode()).hexdigest()[:10]
     # SSR static HTML: populated by SSG build, empty in dev
     __ssr = ''
     __ext = '.tsx'
     if __is_prod:
-        __ssg_file = __Path('__nexy__/client/static/src/components/cards.CardIcon.html')
+        __ssg_file = __Path('__nexy__/client/static/src/components/cards.BrandLogo.html')
         try:
             __ssr = __ssg_file.read_text(encoding='utf-8')
         except OSError:
