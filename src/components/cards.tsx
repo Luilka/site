@@ -11,7 +11,6 @@ import { useContent } from "@/shared/i18n";
 import { githubAvatar, githubProfile } from "@/shared/utils/github.util.ts";
 import { initialsOf } from "@/shared/utils/initials.util.ts";
 import { profileLabel } from "@/shared/utils/profile-label.util.ts";
-import { isPortrait } from "@/shared/utils/image-shape.util.ts";
 import { coverName } from "@/shared/utils/cover-name.util.ts";
 import type { BrandLogoProps, FigureCardProps, FactItemProps, CardCoverProps, CardIconProps, ProductCardProps, ProductInfoProps, ProductHeaderProps, ProductTitleProps, ServiceCardProps, StepCardProps, StepTextProps, TeamCardProps, TeamLabelProps, TeamNameProps, TeamPortraitProps, TeamProfileLinkProps, ValueCardProps, ValueIconProps, ValueTextProps, WorkCardProps, WorkInfoProps, WorkWhoProps } from "@/shared/types";
 
@@ -279,10 +278,9 @@ export function FactItem({ fact }: FactItemProps) {
   );
 }
 
-export function FigureCard({ image, eager = false, className }: FigureCardProps) {
-  const portrait = isPortrait(image);
+export function FigureCard({ image, eager = false, className = "aspect-[16/10]" }: FigureCardProps) {
   return (
-    <figure className={`relative m-0 overflow-hidden rounded-[18px] bg-gray ${className ?? (portrait ? "" : "aspect-[16/10]")}`} style={portrait ? { aspectRatio: `${image.width} / ${image.height}` } : undefined}>
+    <figure className={`relative m-0 overflow-hidden rounded-[18px] bg-gray ${className}`}>
       <Picture className="absolute inset-0 size-full" image={image} {...(eager ? { loading: "eager", fetchPriority: "high" } : {})} style={{ viewTransitionName: image.name }} />
       {image.caption ? <figcaption className={`${GLASS} text-(length:--text-sm) leading-[1.5]`}>{image.caption}</figcaption> : null}
     </figure>
