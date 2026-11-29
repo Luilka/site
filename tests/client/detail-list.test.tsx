@@ -86,6 +86,15 @@ describe("detail page as a list", () => {
     expect((first.lastElementChild as HTMLElement).className).not.toContain("max-w");
   });
 
+  it("sets the context of Pro: a mix of LinkedIn and TikTok for users who know TikTok best", () => {
+    const { container } = render(<ProductDetail lang="fr" slug="pro" />);
+    const first = container.querySelector("[data-part='detail-block']") as HTMLElement;
+    expect(first.textContent).toContain("LinkedIn");
+    expect(first.textContent).toContain("TikTok");
+    expect(first.textContent).toContain("Congo");
+    expect(first.textContent).not.toContain("Pro répond");
+  });
+
   it("names each stage as a region of the page, reachable by its own id", () => {
     render(<ProductDetail lang="fr" slug="tala" />);
     expect(screen.getByRole("region", { name: "Contexte" }).id).toBe("stage-problem");
