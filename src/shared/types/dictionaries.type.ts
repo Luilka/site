@@ -267,6 +267,7 @@ export type DropdownCopy = {
 
 export type DetailStagesCopy = {
   problem: string;
+  research: string;
   mission: string;
   design: string;
   deliverables: string;

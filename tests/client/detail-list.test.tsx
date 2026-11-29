@@ -86,13 +86,37 @@ describe("detail page as a list", () => {
     expect((first.lastElementChild as HTMLElement).className).not.toContain("max-w");
   });
 
-  it("sets the context of Pro: a mix of LinkedIn and TikTok for users who know TikTok best", () => {
+  it("sets the context of Pro: a mix of LinkedIn and TikTok, for users in Congo and Africa", () => {
     const { container } = render(<ProductDetail lang="fr" slug="pro" />);
     const first = container.querySelector("[data-part='detail-block']") as HTMLElement;
     expect(first.textContent).toContain("LinkedIn");
     expect(first.textContent).toContain("TikTok");
     expect(first.textContent).toContain("Congo");
     expect(first.textContent).not.toContain("Pro répond");
+  });
+
+  it("backs the approach of Pro with a study stage between the context and the mission", () => {
+    const { container } = render(<ProductDetail lang="fr" slug="pro" />);
+    expect(labelsOf(container)).toEqual(["Contexte", "Étude", "Mission", "Conception", "Livrables"]);
+    const study = screen.getByRole("region", { name: "Étude" });
+    expect(study.id).toBe("stage-research");
+    expect(study.textContent).toContain("L'étude du marché et de la concurrence");
+    expect(study.textContent).toContain("LinkedIn");
+    expect(study.textContent).toContain("TikTok");
+    expect(study.textContent).toContain("grande majorité");
+  });
+
+  it("adds the study to the index and keeps it out of the products that have none", () => {
+    render(<ProductDetail lang="fr" slug="pro" />);
+    const links = within(screen.getByRole("navigation", { name: "Sur cette page" })).getAllByRole("link");
+    expect(links[1]?.textContent).toBe("Étude");
+    expect(links[1]?.getAttribute("href")).toBe("#stage-research");
+  });
+
+  it("names the study in English", () => {
+    at("/en/products/pro");
+    const { container } = render(<ProductDetail lang="en" slug="pro" />);
+    expect(labelsOf(container)).toEqual(["Context", "Research", "Mission", "Design", "Deliverables"]);
   });
 
   it("names each stage as a region of the page, reachable by its own id", () => {
@@ -129,8 +153,8 @@ describe("detail page as a list", () => {
   });
 
   it("works in English", () => {
-    at("/en/products/pro");
-    const { container } = render(<ProductDetail lang="en" slug="pro" />);
+    at("/en/products/tala");
+    const { container } = render(<ProductDetail lang="en" slug="tala" />);
     expect(labelsOf(container)).toEqual(["Context", "Mission", "Design", "Deliverables"]);
   });
 

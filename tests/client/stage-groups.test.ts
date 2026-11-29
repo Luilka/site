@@ -6,8 +6,8 @@ const section = (stage: DetailSection["stage"], title: string): DetailSection =>
 
 describe("group by stage", () => {
   it("follows the order of the process, whatever the order of the sections", () => {
-    const groups = groupByStage([section("deliverables", "D"), section("problem", "P"), section("design", "C"), section("mission", "M")]);
-    expect(Array.from(groups, (group) => group.stage)).toEqual(["problem", "mission", "design", "deliverables"]);
+    const groups = groupByStage([section("deliverables", "D"), section("research", "R"), section("problem", "P"), section("design", "C"), section("mission", "M")]);
+    expect(Array.from(groups, (group) => group.stage)).toEqual(["problem", "research", "mission", "design", "deliverables"]);
   });
 
   it("keeps only the stages that have a section, so no tab is empty", () => {
