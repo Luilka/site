@@ -1,5 +1,5 @@
 import { dictionaries } from "@/shared/i18n/dictionaries.i18n.ts";
-import type { BrandFields, DetailImage, DetailKind, DetailModel, DetailSlugs, DetailSpec, Dictionary, Language, RawDetail } from "@/shared/types";
+import type { BrandFields, DetailFact, DetailImage, DetailKind, DetailModel, DetailSlugs, DetailSpec, Dictionary, Language, RawDetail } from "@/shared/types";
 import { detailTexts } from "./detail-texts.content.ts";
 import { coverName } from "@/shared/utils/cover-name.util.ts";
 import { brandEdge, brandGradient, brandInk, brandLight, brandShades } from "@/shared/utils/brand-shades.util.ts";
@@ -10,6 +10,8 @@ import brandSource from "./brand-colors.json";
 import iconSource from "./brand-icons.json";
 import imageSource from "./images.json";
 import slugSource from "./details.json";
+import linkSource from "./detail-links.json";
+import { formatDetailDate } from "@/shared/utils/format-detail-date.util.ts";
 
 export const detailSlugs: DetailSlugs = slugSource;
 
@@ -49,7 +51,18 @@ function nextOf(content: Dictionary, kind: DetailKind, slug: string): DetailMode
   const entries = SPECS[kind].entries(content);
   const following = entries[(entries.findIndex((entry) => entry.slug === slug) + 1) % entries.length];
   if (!following || following.slug === slug) return null;
-  return { label: content.detailNext[kind], title: following.title, href: detailHref(kind, following.slug), cover: following.image };
+  const preview = { ...brandFields(kind, following.slug, following.title), description: following.description };
+  return { label: content.detailNext[kind], title: following.title, href: detailHref(kind, following.slug), preview };
+}
+
+function linksOf(kind: DetailKind, slug: string): { url?: string; date?: string } {
+  const links = linkSource as Partial<Record<DetailKind, Record<string, { url?: string; date?: string }>>>;
+  return links[kind]?.[slug] ?? {};
+}
+
+function factsOf(content: Dictionary, language: Language, kind: DetailKind, slug: string, written: readonly DetailFact[]): DetailFact[] {
+  const { date } = linksOf(kind, slug);
+  return date ? [...written, { label: content.detailMeta.date, value: formatDetailDate(date, language) }] : [...written];
 }
 
 function brandOf(kind: DetailKind, slug: string): string | undefined {
@@ -81,7 +94,7 @@ function toModel(language: Language, content: Dictionary, kind: DetailKind, raw:
   const { title, description } = raw;
   const text = detailTexts(language, kind, raw.slug);
   const base = { eyebrow: raw.eyebrow ?? page.eyebrow, title, description, cover: toCover(kind, raw) };
-  const story = { facts: text?.facts ?? [], sections: text?.sections ?? [], gallery: galleryOf(kind, raw.slug, text?.captions) };
+  const story = { facts: factsOf(content, language, kind, raw.slug, text?.facts ?? []), site: linksOf(kind, raw.slug).url, sections: text?.sections ?? [], gallery: galleryOf(kind, raw.slug, text?.captions) };
   return { ...base, ...story, ...brandFields(kind, raw.slug, title), next: nextOf(content, kind, raw.slug), backHref: spec.backHref, backLabel: page.title };
 }
 

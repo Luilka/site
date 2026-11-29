@@ -22,15 +22,20 @@ export type CaptionedImage = DetailImage & {
   caption?: string;
 };
 
+export type DetailPreview = BrandFields & {
+  description: string;
+};
+
 export type DetailNext = {
   label: string;
   title: string;
   href: string;
-  cover?: DetailImage;
+  preview: DetailPreview;
 };
 
 export type DetailModel = {
   brand?: string;
+  site?: string;
   tone?: string;
   edge?: string;
   icon?: string;

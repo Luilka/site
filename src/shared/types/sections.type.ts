@@ -1,6 +1,6 @@
 import type { DetailFact, DetailSection, DetailStage } from "./content.type.ts";
 import type { AboutImages, FilmCopy, InfoCard, PageIntro, TeamCopy, TeamMember, ValueItem, ValuesCopy } from "./dictionaries.type.ts";
-import type { CaptionedImage, BentoImage, HeroShape, DetailCover, DetailImage, DetailNext, DetailKind, DetailModel, DetailRouteProps } from "./detail.type.ts";
+import type { DetailPreview, CaptionedImage, BentoImage, HeroShape, DetailCover, DetailImage, DetailNext, DetailKind, DetailModel, DetailRouteProps } from "./detail.type.ts";
 import type { SectionProps } from "./section-props.type.ts";
 import type { SectionAction } from "./dictionaries.type.ts";
 import type { Href } from "@/shared/ui/links.tsx";
@@ -221,4 +221,12 @@ export type CarouselSlideProps = {
 export type CarouselTrackProps = {
   images: readonly BentoImage[];
   carousel: CarouselState;
+};
+
+export type DetailSiteLinkProps = {
+  site: string;
+};
+
+export type NextPreviewProps = {
+  preview: DetailPreview;
 };

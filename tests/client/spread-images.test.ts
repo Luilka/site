@@ -7,9 +7,15 @@ describe("spreadImages", () => {
     expect(spreadImages([1, 2, 3, 4], 4)).toEqual([[1], [2], [3], [4]]);
   });
 
-  it("gives the last stage what is left", () => {
-    expect(spreadImages([1, 2, 3, 4], 3)).toEqual([[1], [2], [3, 4]]);
-    expect(spreadImages([1, 2, 3, 4, 5], 2)).toEqual([[1], [2, 3, 4, 5]]);
+  it("shares the pictures as evenly as possible, the first stages taking the extra ones", () => {
+    expect(spreadImages([1, 2, 3, 4], 3)).toEqual([[1, 2], [3], [4]]);
+    expect(spreadImages([1, 2, 3, 4], 2)).toEqual([[1, 2], [3, 4]]);
+    expect(spreadImages([1, 2, 3, 4, 5], 4)).toEqual([[1, 2], [3], [4], [5]]);
+  });
+
+  it("gives two or three screens to each stage when there are enough", () => {
+    expect(spreadImages([1, 2, 3, 4, 5, 6, 7, 8], 4)).toEqual([[1, 2], [3, 4], [5, 6], [7, 8]]);
+    expect(spreadImages([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], 4).map((group) => group.length)).toEqual([3, 3, 3, 3]);
   });
 
   it("leaves the last stages without picture when there are too few", () => {

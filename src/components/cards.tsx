@@ -11,6 +11,7 @@ import { useContent } from "@/shared/i18n";
 import { githubAvatar, githubProfile } from "@/shared/utils/github.util.ts";
 import { initialsOf } from "@/shared/utils/initials.util.ts";
 import { profileLabel } from "@/shared/utils/profile-label.util.ts";
+import { isPortrait } from "@/shared/utils/image-shape.util.ts";
 import { coverName } from "@/shared/utils/cover-name.util.ts";
 import type { BrandLogoProps, FigureCardProps, FactItemProps, CardCoverProps, CardIconProps, ProductCardProps, ProductInfoProps, ProductHeaderProps, ProductTitleProps, ServiceCardProps, StepCardProps, StepTextProps, TeamCardProps, TeamLabelProps, TeamNameProps, TeamPortraitProps, TeamProfileLinkProps, ValueCardProps, ValueIconProps, ValueTextProps, WorkCardProps, WorkInfoProps, WorkWhoProps } from "@/shared/types";
 
@@ -40,11 +41,13 @@ const LOGO_GLYPHS: Record<string, LucideIcon> = {
 
 const LOGO_TILE = "flex size-[128px] shrink-0 items-center justify-center rounded-[28px] text-paper shadow-[inset_0_1px_0_rgb(255_255_255/45%),0_10px_24px_rgb(0_0_0/18%)] max-[640px]:size-[88px]";
 
+const LOGO_SMALL = "flex size-14 shrink-0 items-center justify-center rounded-2xl text-paper shadow-[inset_0_1px_0_rgb(255_255_255/45%),0_6px_14px_rgb(0_0_0/18%)]";
+
 /** Draws an app icon: a gradient card in the brand colour with a glyph. */
-export function BrandLogo({ icon, background }: BrandLogoProps) {
+export function BrandLogo({ icon, background, small = false }: BrandLogoProps) {
   const Glyph = LOGO_GLYPHS[icon] ?? ImageIcon;
   return (
-    <div data-part="detail-icon" aria-hidden="true" style={{ background }} className={LOGO_TILE}>
+    <div data-part="detail-icon" aria-hidden="true" style={{ background }} className={small ? LOGO_SMALL : LOGO_TILE}>
       <Glyph className="size-1/2" strokeWidth={1.6} />
     </div>
   );
@@ -276,9 +279,10 @@ export function FactItem({ fact }: FactItemProps) {
   );
 }
 
-export function FigureCard({ image, eager = false, className = "aspect-[16/10]" }: FigureCardProps) {
+export function FigureCard({ image, eager = false, className }: FigureCardProps) {
+  const portrait = isPortrait(image);
   return (
-    <figure className={`relative m-0 overflow-hidden rounded-[18px] bg-gray ${className}`}>
+    <figure className={`relative m-0 overflow-hidden rounded-[18px] bg-gray ${className ?? (portrait ? "" : "aspect-[16/10]")}`} style={portrait ? { aspectRatio: `${image.width} / ${image.height}` } : undefined}>
       <Picture className="absolute inset-0 size-full" image={image} {...(eager ? { loading: "eager", fetchPriority: "high" } : {})} style={{ viewTransitionName: image.name }} />
       {image.caption ? <figcaption className={`${GLASS} text-(length:--text-sm) leading-[1.5]`}>{image.caption}</figcaption> : null}
     </figure>
