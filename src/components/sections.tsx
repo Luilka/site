@@ -3,7 +3,7 @@ import { Container } from "@/shared/ui/containers.tsx";
 import { ActionLink, Breadcrumb, ContactButton, ContactPanel, PageLead, PageTitle, NotFoundPanel } from "@/components/patterns.tsx";
 import type { SectionProps } from "@/shared/types/section-props.type.ts";
 import { infoHref } from "@/shared/utils/info-href.util.ts";
-import type { AboutArtProps, StagePanelProps, StageSectionProps, StageImagesProps, DetailIndexProps, DetailIndexLinkProps, StageListProps, InfoBlockProps, DetailAboutProps, DetailFactsProps, HeroShapesProps, NextDetailProps, ParagraphsProps, PointsProps, AboutHeroProps, FilmPlayerProps, FilmSectionProps, FilmTranscriptProps, AboutSectionProps, AboutTextProps, BandProps, CardGridProps, CollectionSectionProps, DetailBackLinkProps, DetailBodyProps, DetailPageProps, DetailRouteViewProps, HeadingTextProps, InfoCard, InfoCardBodyProps, InfoCardProps, InfoSectionProps, MissionDetailsProps, MissionSectionProps, ProcessSectionProps, SectionHeadingProps, TeamGridProps, TeamSectionProps, ValueGridProps, ValuesSectionProps } from "@/shared/types";
+import type { BentoImage, AboutArtProps, StagePanelProps, StageSectionProps, StageImagesProps, DetailIndexProps, DetailIndexLinkProps, StageListProps, CarouselControlsProps, CarouselSlideProps, CarouselTrackProps, InfoBlockProps, DetailAboutProps, DetailFactsProps, HeroShapesProps, NextDetailProps, ParagraphsProps, PointsProps, AboutHeroProps, FilmPlayerProps, FilmSectionProps, FilmTranscriptProps, AboutSectionProps, AboutTextProps, BandProps, CardGridProps, CollectionSectionProps, DetailBackLinkProps, DetailBodyProps, DetailPageProps, DetailRouteViewProps, HeadingTextProps, InfoCard, InfoCardBodyProps, InfoCardProps, InfoSectionProps, MissionDetailsProps, MissionSectionProps, ProcessSectionProps, SectionHeadingProps, TeamGridProps, TeamSectionProps, ValueGridProps, ValuesSectionProps } from "@/shared/types";
 import { buttonClasses } from "@/shared/ui/buttons.tsx";
 import { Link } from "@/shared/ui/links.tsx";
 import type { Href } from "@/shared/ui/links.tsx";
@@ -11,12 +11,13 @@ import { Card } from "@/shared/ui/cards.tsx";
 import { Picture } from "@/shared/ui/images.tsx";
 import { groupByStage } from "@/shared/utils/group-by-stage.util.ts";
 import { spreadImages } from "@/shared/utils/spread-images.util.ts";
+import { useCarousel } from "@/shared/hooks/use-carousel.hook.ts";
 import { useActiveSection } from "@/shared/hooks/use-active-section.hook.ts";
 import { FigureCard, BrandLogo, FactItem, StepCard, ProductCard, ServiceCard, TeamCard, ValueCard, WorkCard } from "@/components/cards.tsx";
 import { useContent } from "@/shared/i18n";
 import { Badge } from "@/shared/ui/badges.tsx";
 import { Fragment } from "react";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { useDetail } from "@/shared/hooks/use-detail.hook.ts";
 
 const LIST_SPACING = "pt-0 pb-20 has-[h2]:pt-20";
@@ -305,10 +306,51 @@ function DetailCover({ detail }: DetailBodyProps) {
   return <Container data-part="cover" className="pt-[32px]"><FigureCard image={detail.cover} eager className="aspect-[21/9] max-[800px]:aspect-[16/10]" /></Container>;
 }
 
+const ARROW = "inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-[var(--border-ui)] bg-paper text-text disabled:cursor-default disabled:opacity-40";
+
+function CarouselControls({ carousel, count }: CarouselControlsProps) {
+  const { detailCarousel } = useContent();
+  return (
+    <div className="mt-4 flex items-center justify-end gap-3">
+      <span className="mr-auto text-(length:--text-sm) text-muted">{carousel.index + 1} / {count}</span>
+      <button type="button" className={ARROW} aria-label={detailCarousel.previous} disabled={carousel.index === 0} onClick={() => carousel.go(carousel.index - 1)}><ArrowLeft size={18} aria-hidden="true" /></button>
+      <button type="button" className={ARROW} aria-label={detailCarousel.next} disabled={carousel.index === count - 1} onClick={() => carousel.go(carousel.index + 1)}><ArrowRight size={18} aria-hidden="true" /></button>
+    </div>
+  );
+}
+
+function CarouselSlide({ image, position, count }: CarouselSlideProps) {
+  const { detailCarousel } = useContent();
+  return (
+    <div role="group" aria-roledescription="slide" aria-label={`${detailCarousel.slide} ${position + 1} ${detailCarousel.of} ${count}`} className="shrink-0 basis-[85%] snap-start">
+      <FigureCard image={image} />
+    </div>
+  );
+}
+
+function CarouselTrack({ images, carousel }: CarouselTrackProps) {
+  return (
+    <div ref={carousel.track} data-part="carousel-track" onScroll={carousel.onScroll} className="flex snap-x snap-mandatory gap-4 overflow-x-auto">
+      {images.map((image, position) => <CarouselSlide key={image.src} image={image} position={position} count={images.length} />)}
+    </div>
+  );
+}
+
+function StageCarousel({ images }: StageImagesProps) {
+  const { detailCarousel } = useContent();
+  const carousel = useCarousel(images.length);
+  return (
+    <div role="group" aria-roledescription="carousel" aria-label={detailCarousel.label} className="mt-6">
+      <CarouselTrack images={images} carousel={carousel} />
+      <CarouselControls carousel={carousel} count={images.length} />
+    </div>
+  );
+}
+
 function StageImages({ images }: StageImagesProps) {
   if (images.length === 0) return null;
-  const columns = images.length === 1 ? "grid-cols-1" : "grid-cols-2";
-  return <div data-part="stage-images" className={`mt-6 grid gap-4 ${columns} max-[800px]:grid-cols-1`}>{images.map((image) => <FigureCard key={image.src} image={image} />)}</div>;
+  if (images.length > 1) return <StageCarousel images={images} />;
+  return <div data-part="stage-images" className="mt-6"><FigureCard image={images[0] as BentoImage} /></div>;
 }
 
 function DetailBackLink({ detail }: DetailBackLinkProps) {

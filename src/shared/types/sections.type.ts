@@ -4,7 +4,7 @@ import type { CaptionedImage, BentoImage, HeroShape, DetailCover, DetailImage, D
 import type { SectionProps } from "./section-props.type.ts";
 import type { SectionAction } from "./dictionaries.type.ts";
 import type { Href } from "@/shared/ui/links.tsx";
-import type { ReactNode } from "react";
+import type { ReactNode, RefObject } from "react";
 
 export type BandProps = {
   children: ReactNode;
@@ -198,4 +198,27 @@ export type StageListProps = {
 export type DetailIndexLinkProps = {
   item: StageIndexItem;
   active: boolean;
+};
+
+export type CarouselState = {
+  track: RefObject<HTMLDivElement | null>;
+  index: number;
+  go: (to: number) => void;
+  onScroll: () => void;
+};
+
+export type CarouselControlsProps = {
+  carousel: CarouselState;
+  count: number;
+};
+
+export type CarouselSlideProps = {
+  image: BentoImage;
+  position: number;
+  count: number;
+};
+
+export type CarouselTrackProps = {
+  images: readonly BentoImage[];
+  carousel: CarouselState;
 };

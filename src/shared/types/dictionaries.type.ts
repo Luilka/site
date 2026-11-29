@@ -186,6 +186,7 @@ export type Dictionary = {
   consent: ConsentCopy;
   detailNext: Record<DetailKind, string>;
   detailStages: DetailStagesCopy;
+  detailCarousel: DetailCarouselCopy;
   meta: MetaCopy;
   soundOff: string;
   mobileNavigationLabel: string;
@@ -270,4 +271,12 @@ export type DetailStagesCopy = {
   design: string;
   deliverables: string;
   index: string;
+};
+
+export type DetailCarouselCopy = {
+  label: string;
+  previous: string;
+  next: string;
+  slide: string;
+  of: string;
 };
