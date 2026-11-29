@@ -277,9 +277,9 @@ function Points({ items }: PointsProps) {
 
 function DetailBlock({ section }: InfoBlockProps) {
   return (
-    <div data-part="detail-block" className="grid grid-cols-[1fr_1.4fr] gap-10 border-t border-t-[var(--border-ui)] py-10 max-[800px]:grid-cols-1">
+    <div data-part="detail-block" className="flex flex-col gap-4 border-t border-t-[var(--border-ui)] py-10">
       <h2 className="text-(length:--text-2xl) font-semibold tracking-[-0.01em]">{section.title}</h2>
-      <div><Paragraphs items={section.paragraphs} />{section.points ? <Points items={section.points} /> : null}</div>
+      <div className="max-w-[720px]"><Paragraphs items={section.paragraphs} />{section.points ? <Points items={section.points} /> : null}</div>
     </div>
   );
 }

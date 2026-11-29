@@ -54,7 +54,22 @@ describe("detail page as a list", () => {
   it("writes each stage under its own label with its own title", () => {
     const { container } = render(<ProductDetail lang="fr" slug="tala" />);
     const titles = Array.from(container.querySelectorAll("[data-part='detail-block'] h2"), (node) => node.textContent);
-    expect(titles).toEqual(["Le défi", "La mission", "Nos choix de conception", "Les écrans"]);
+    expect(titles).toEqual(["Le problème", "La mission", "Nos choix de conception", "Les écrans"]);
+  });
+
+  it("stacks the title above its text, in one column", () => {
+    const { container } = render(<ProductDetail lang="fr" slug="vuga" />);
+    const block = container.querySelector("[data-part='detail-block']") as HTMLElement;
+    expect(block.className).toContain("flex-col");
+    expect(block.className).not.toContain("grid-cols");
+    expect(block.firstElementChild?.tagName).toBe("H2");
+  });
+
+  it("opens with the problem that was posed, not with a challenge", () => {
+    const { container } = render(<ProductDetail lang="fr" slug="vuga" />);
+    const first = container.querySelector("[data-part='detail-block']") as HTMLElement;
+    expect(first.querySelector("h2")?.textContent).toBe("Le problème");
+    expect(first.textContent).toContain("ouvrir chaque annonce");
   });
 
   it("names each stage as a region of the page", () => {
