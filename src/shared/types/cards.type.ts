@@ -106,14 +106,14 @@ export type WorkCardProps = {
   image: DetailImage;
 };
 
-export type FactCardProps = {
+export type FactItemProps = {
   fact: DetailFact;
-  index: number;
 };
 
-export type BentoCardProps = {
+export type FigureCardProps = {
   image: BentoImage;
-  index: number;
+  eager?: boolean;
+  className?: string;
 };
 
 export type BrandLogoProps = {
