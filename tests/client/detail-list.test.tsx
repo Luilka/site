@@ -70,7 +70,9 @@ describe("detail page as a list", () => {
     const first = container.querySelector("[data-part='detail-block']") as HTMLElement;
     expect(first.querySelector("h2")?.textContent).toBe("Le problème");
     expect(first.textContent).toContain("Brazzaville");
-    expect(first.querySelectorAll("p").length).toBeGreaterThanOrEqual(3);
+    expect(first.querySelectorAll("p").length).toBeGreaterThanOrEqual(2);
+    expect(first.textContent).not.toContain("Vuga répond");
+    expect((first.lastElementChild as HTMLElement).className).not.toContain("max-w");
   });
 
   it("names each stage as a region of the page", () => {
