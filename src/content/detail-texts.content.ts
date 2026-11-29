@@ -10,7 +10,7 @@ const FR: Record<string, DetailContent> = {
       { label: "Conception", value: "Luilka : UX Design et UI design" },
     ],
     sections: [
-      { stage: "problem", title: "Le défi", paragraphs: ["Choisir une vidéo et la lancer doit prendre quelques secondes, depuis un téléphone."] },
+      { stage: "problem", title: "Le problème", paragraphs: ["Regarder une vidéo depuis un téléphone demande trop de gestes : ouvrir l'application, chercher dans un catalogue, retrouver où l'on s'était arrêté.", "Sur un petit écran, chaque étape de trop fait perdre l'envie de regarder. Le public attend de lancer une vidéo en quelques secondes, d'un seul pouce."] },
       { stage: "mission", title: "La mission", paragraphs: ["Tala est une plateforme de streaming vidéo. On y parcourt un catalogue, on reprend une lecture là où elle s'est arrêtée et on lance une vidéo en un geste.", "Luilka en a conçu l'UX Design et l'UI design."] },
       { stage: "design", title: "Nos choix de conception", paragraphs: ["Un fond sombre, pour que l'image reste au centre de l'écran. Peu de texte et une seule action principale par écran, pour que le choix d'une vidéo prenne quelques secondes."] },
       { stage: "deliverables", title: "Les écrans", paragraphs: [], points: ["Une affiche à la une, avec un bouton de lecture bien visible.", "Une rangée « Continuer à regarder », qui montre où en est chaque vidéo.", "Une navigation en bas de l'écran, à portée de pouce."] },
@@ -29,7 +29,7 @@ const FR: Record<string, DetailContent> = {
       { label: "Conception", value: "Luilka : UX Design et UI design" },
     ],
     sections: [
-      { stage: "problem", title: "Le défi", paragraphs: ["Comparer des logements à louer doit se faire sans ouvrir chaque annonce."] },
+      { stage: "problem", title: "Le problème", paragraphs: ["À Brazzaville, trouver un logement à louer demande du temps. Les annonces sont dispersées, les informations ne sont pas les mêmes d'une annonce à l'autre, et il faut souvent appeler ou se déplacer avant de savoir si le logement convient.", "Une personne qui cherche une maison, un appartement ou un studio n'a pas de moyen simple de comparer au même endroit le type de bien, le quartier et les photos."] },
       { stage: "mission", title: "La mission", paragraphs: ["Vuga aide à trouver un logement à louer : une maison, un appartement ou un studio. On filtre par type, on regarde l'annonce en grand et on réserve une visite sans quitter l'écran.", "Luilka en a conçu l'UX Design et l'UI design."] },
       { stage: "design", title: "Nos choix de conception", paragraphs: ["Un fond clair, pour que les photos du logement restent lisibles. Une carte par annonce, pour comparer sans ouvrir chaque page."] },
       { stage: "deliverables", title: "Les écrans", paragraphs: [], points: ["Des filtres par type de logement, en haut de l'écran.", "Une annonce par carte, avec le quartier et les atouts essentiels.", "Un cœur pour garder une annonce de côté.", "Un bouton « Réserver une visite », toujours visible."] },
@@ -48,7 +48,7 @@ const FR: Record<string, DetailContent> = {
       { label: "Support", value: MOBILE.fr },
     ],
     sections: [
-      { stage: "problem", title: "Le défi", paragraphs: ["Présenter un parcours professionnel doit prendre quelques secondes, pas plusieurs pages de texte."] },
+      { stage: "problem", title: "Le problème", paragraphs: ["Un parcours professionnel se présente d'ordinaire dans un CV ou un profil écrit, long à lire. Pour se faire connaître, ou pour découvrir quelqu'un, il faut parcourir plusieurs pages avant de voir qui est la personne et ce qu'elle sait faire.", "Une vidéo montre en quelques secondes une voix, un visage et un projet."] },
       { stage: "mission", title: "La mission", paragraphs: ["Pro est un réseau social professionnel dont le flux est fait de vidéos verticales. On y découvre des parcours et des projets en quelques secondes, puis on suit la personne, on aime, on commente et on partage."] },
       { stage: "design", title: "Nos choix de conception", paragraphs: ["Le plein écran laisse toute la place à la personne qui parle. Les actions restent sous le pouce, sans cacher la vidéo."] },
       { stage: "deliverables", title: "Les écrans", paragraphs: [], points: ["Un flux plein écran, qui passe à la vidéo suivante d'un geste.", "Les actions (suivre, aimer, commenter, partager) sur le bord droit de l'écran.", "Le nom, le rôle et la légende de la personne, en bas de la vidéo.", "Deux onglets en haut : Réseau et Pour vous."] },
@@ -111,7 +111,7 @@ const EN: Record<string, DetailContent> = {
       { label: "Design", value: "Luilka: UX Design and UI design" },
     ],
     sections: [
-      { stage: "problem", title: "The challenge", paragraphs: ["Choosing a video and starting it must take a few seconds, from a phone."] },
+      { stage: "problem", title: "The problem", paragraphs: ["Watching a video on a phone takes too many steps: opening the app, searching a catalogue, finding where you stopped.", "On a small screen, every extra step takes away the wish to watch. People expect to start a video in a few seconds, with one thumb."] },
       { stage: "mission", title: "The mission", paragraphs: ["Tala is a video streaming platform. You browse a catalogue, resume a video where it stopped and start a new one in a single tap.", "Luilka designed its UX Design and UI design."] },
       { stage: "design", title: "Our design choices", paragraphs: ["A dark background, so the picture stays at the centre of the screen. Little text and one main action per screen, so choosing a video takes a few seconds."] },
       { stage: "deliverables", title: "The screens", paragraphs: [], points: ["A featured poster with a clear play button.", "A \"Continue watching\" row that shows how far each video has gone.", "A navigation bar at the bottom of the screen, within thumb reach."] },
@@ -130,7 +130,7 @@ const EN: Record<string, DetailContent> = {
       { label: "Design", value: "Luilka: UX Design and UI design" },
     ],
     sections: [
-      { stage: "problem", title: "The challenge", paragraphs: ["Comparing homes to rent must be possible without opening every listing."] },
+      { stage: "problem", title: "The problem", paragraphs: ["In Brazzaville, finding a home to rent takes time. Listings are scattered, the information differs from one listing to the next, and you often have to call or travel before knowing whether the home suits you.", "Someone looking for a house, an apartment or a studio has no simple way to compare the type of home, the area and the photos in one place."] },
       { stage: "mission", title: "The mission", paragraphs: ["Vuga helps people find a home to rent: a house, an apartment or a studio. You filter by type, look at the listing in full and book a visit without leaving the screen.", "Luilka designed its UX Design and UI design."] },
       { stage: "design", title: "Our design choices", paragraphs: ["A light background, so the photos of the home stay readable. One card per listing, to compare without opening every page."] },
       { stage: "deliverables", title: "The screens", paragraphs: [], points: ["Filters by type of home at the top of the screen.", "One card per listing, with the area and the key features.", "A heart to keep a listing aside.", "A \"Book a visit\" button that is always in view."] },
@@ -149,7 +149,7 @@ const EN: Record<string, DetailContent> = {
       { label: "Medium", value: MOBILE.en },
     ],
     sections: [
-      { stage: "problem", title: "The challenge", paragraphs: ["Presenting a career must take a few seconds, not several pages of text."] },
+      { stage: "problem", title: "The problem", paragraphs: ["A career is usually presented in a CV or a written profile, which is long to read. To make yourself known, or to discover someone, you go through several pages before seeing who the person is and what they can do.", "A video shows a voice, a face and a project in a few seconds."] },
       { stage: "mission", title: "The mission", paragraphs: ["Pro is a professional social network whose feed is made of vertical videos. You discover careers and projects in a few seconds, then follow the person, like, comment and share."] },
       { stage: "design", title: "Our design choices", paragraphs: ["Full screen leaves all the room to the person speaking. The actions stay under the thumb without hiding the video."] },
       { stage: "deliverables", title: "The screens", paragraphs: [], points: ["A full screen feed that moves to the next video with a swipe.", "The actions (follow, like, comment, share) on the right edge of the screen.", "The name, the role and the caption of the person at the bottom of the video.", "Two tabs at the top: Network and For you."] },
