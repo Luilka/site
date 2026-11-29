@@ -1,6 +1,6 @@
 import type { DetailFact, DetailSection, DetailStage } from "./content.type.ts";
 import type { AboutImages, FilmCopy, InfoCard, PageIntro, TeamCopy, TeamMember, ValueItem, ValuesCopy } from "./dictionaries.type.ts";
-import type { HeroShape, DetailCover, DetailImage, DetailNext, DetailKind, DetailModel, DetailRouteProps } from "./detail.type.ts";
+import type { CaptionedImage, BentoImage, HeroShape, DetailCover, DetailImage, DetailNext, DetailKind, DetailModel, DetailRouteProps } from "./detail.type.ts";
 import type { SectionProps } from "./section-props.type.ts";
 import type { SectionAction } from "./dictionaries.type.ts";
 import type { Href } from "@/shared/ui/links.tsx";
@@ -168,10 +168,34 @@ export type NextDetailProps = {
 
 export type StagePanelProps = {
   group: DetailStage;
-  facts: readonly DetailFact[];
+  images: readonly BentoImage[];
 };
 
 export type StageSectionProps = {
+  id: string;
   label: string;
   children: ReactNode;
+};
+
+export type StageImagesProps = {
+  images: readonly BentoImage[];
+};
+
+export type StageIndexItem = {
+  id: string;
+  label: string;
+};
+
+export type DetailIndexProps = {
+  groups: readonly DetailStage[];
+};
+
+export type StageListProps = {
+  groups: readonly DetailStage[];
+  gallery: readonly CaptionedImage[];
+};
+
+export type DetailIndexLinkProps = {
+  item: StageIndexItem;
+  active: boolean;
 };

@@ -1,5 +1,5 @@
-import { render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { act, render, screen, within } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import ProductDetail from "@/routes/[lang]/products/[slug].tsx";
 import ServiceDetail from "@/routes/[lang]/services/[slug].tsx";
 import WorkDetail from "@/routes/[lang]/work/[slug].tsx";
@@ -23,15 +23,15 @@ describe("detail page as a list", () => {
 
   it("starts with the context, then the process, and ends with the result in pictures", () => {
     const { container } = render(<ProductDetail lang="fr" slug="tala" />);
-    expect(labelsOf(container)).toEqual(["Contexte", "Mission", "Conception", "Livrables", "Galerie"]);
+    expect(labelsOf(container)).toEqual(["Contexte", "Mission", "Conception", "Livrables"]);
   });
 
   it("only lists the stages a project has something to say about", () => {
     const yano = render(<WorkDetail lang="fr" slug="yano" />);
-    expect(labelsOf(yano.container)).toEqual(["Mission", "Conception", "Livrables", "Galerie"]);
+    expect(labelsOf(yano.container)).toEqual(["Mission", "Conception", "Livrables"]);
     yano.unmount();
     const privatis = render(<WorkDetail lang="fr" slug="privatis-capital-invest" />);
-    expect(labelsOf(privatis.container)).toEqual(["Mission", "Livrables", "Galerie"]);
+    expect(labelsOf(privatis.container)).toEqual(["Mission", "Livrables"]);
   });
 
   it("shows everything at once, nothing hidden", () => {
@@ -40,15 +40,27 @@ describe("detail page as a list", () => {
     expect(container.querySelectorAll("[data-part='detail-block']")).toHaveLength(4);
   });
 
-  it("puts the context before the facts and the facts before the pictures", () => {
+  it("goes from the hero to the fact strip, the cover, then the first stage", () => {
     const { container } = render(<ProductDetail lang="fr" slug="tala" />);
-    const label = container.querySelector("[data-part='stage-label']");
-    const card = container.querySelector("[data-part='fact-card']");
-    const bento = container.querySelector("[data-part='bento']");
-    expect(after(container.querySelector("[data-part='detail-hero']"), label)).toBe(true);
-    expect(after(label, card)).toBe(true);
-    expect(after(card, bento)).toBe(true);
-    expect(container.querySelectorAll("[data-part='bento']")).toHaveLength(1);
+    const part = (name: string) => container.querySelector(`[data-part='${name}']`);
+    expect(after(part("detail-hero"), part("fact-strip"))).toBe(true);
+    expect(after(part("fact-strip"), part("cover"))).toBe(true);
+    expect(after(part("cover"), part("stage-label"))).toBe(true);
+  });
+
+  it("follows each stage with its own picture instead of piling them at the end", () => {
+    const { container } = render(<ProductDetail lang="fr" slug="tala" />);
+    const stages = Array.from(container.querySelectorAll("[data-part='stage']"));
+    expect(Array.from(stages, (stage) => stage.querySelectorAll("figure").length)).toEqual([1, 1, 1, 1]);
+    expect(container.querySelector("[data-part='bento']")).toBeNull();
+    expect(Array.from(stages, (stage) => stage.lastElementChild?.tagName)).toEqual(["DIV", "DIV", "DIV", "DIV"]);
+  });
+
+  it("gives the last stage the pictures that are left, side by side", () => {
+    const { container } = render(<WorkDetail lang="fr" slug="privatis-capital-invest" />);
+    const stages = container.querySelectorAll("[data-part='stage']");
+    expect(stages[1]?.querySelectorAll("figure")).toHaveLength(3);
+    expect(stages[1]?.querySelector("[data-part='stage-images']")?.className).toContain("grid-cols-2");
   });
 
   it("writes each stage under its own label with its own title", () => {
@@ -75,21 +87,49 @@ describe("detail page as a list", () => {
     expect((first.lastElementChild as HTMLElement).className).not.toContain("max-w");
   });
 
-  it("names each stage as a region of the page", () => {
+  it("names each stage as a region of the page, reachable by its own id", () => {
     render(<ProductDetail lang="fr" slug="tala" />);
-    expect(screen.getByRole("region", { name: "Contexte" })).toBeTruthy();
-    expect(screen.getByRole("region", { name: "Galerie" })).toBeTruthy();
+    expect(screen.getByRole("region", { name: "Contexte" }).id).toBe("stage-problem");
+    expect(screen.getByRole("region", { name: "Livrables" }).id).toBe("stage-deliverables");
+  });
+
+  it("offers an index of the stages, the first one marked as current", () => {
+    render(<ProductDetail lang="fr" slug="tala" />);
+    const links = within(screen.getByRole("navigation", { name: "Sur cette page" })).getAllByRole("link");
+    expect(Array.from(links, (link) => link.textContent)).toEqual(["Contexte", "Mission", "Conception", "Livrables"]);
+    expect(links[0]?.getAttribute("href")).toBe("#stage-problem");
+    expect(links[0]?.closest("li")?.getAttribute("aria-current")).toBe("true");
+    expect(links[1]?.closest("li")?.getAttribute("aria-current")).toBeNull();
+  });
+
+  it("keeps the index on the left for wide screens only, and sticky", () => {
+    render(<ProductDetail lang="fr" slug="tala" />);
+    const nav = screen.getByRole("navigation", { name: "Sur cette page" });
+    expect(nav.className).toContain("max-[1100px]:hidden");
+    expect(nav.className).toContain("sticky");
+  });
+
+  it("moves the mark when the reader reaches another stage", () => {
+    let callback: (entries: unknown[]) => void = () => undefined;
+    vi.stubGlobal("IntersectionObserver", class { constructor(cb: typeof callback) { callback = cb; } observe() {} disconnect() {} });
+    render(<ProductDetail lang="fr" slug="tala" />);
+    act(() => callback([{ isIntersecting: true, target: { id: "stage-design" } }]));
+    const links = within(screen.getByRole("navigation", { name: "Sur cette page" })).getAllByRole("link");
+    expect(links[2]?.closest("li")?.getAttribute("aria-current")).toBe("true");
+    expect(links[0]?.closest("li")?.getAttribute("aria-current")).toBeNull();
+    vi.unstubAllGlobals();
   });
 
   it("works in English", () => {
     at("/en/products/pro");
     const { container } = render(<ProductDetail lang="en" slug="pro" />);
-    expect(labelsOf(container)).toEqual(["Context", "Mission", "Design", "Deliverables", "Gallery"]);
+    expect(labelsOf(container)).toEqual(["Context", "Mission", "Design", "Deliverables"]);
   });
 
   it("shows no stage on a page without pictures or text", () => {
     const { container } = render(<ServiceDetail lang="fr" slug="ux-design" />);
     expect(labelsOf(container)).toEqual([]);
+    expect(screen.queryByRole("navigation", { name: "Sur cette page" })).toBeNull();
     expect(container.querySelector("h1")).not.toBeNull();
   });
 });

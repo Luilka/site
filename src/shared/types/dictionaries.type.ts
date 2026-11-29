@@ -269,5 +269,5 @@ export type DetailStagesCopy = {
   mission: string;
   design: string;
   deliverables: string;
-  gallery: string;
+  index: string;
 };

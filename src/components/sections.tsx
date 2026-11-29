@@ -3,14 +3,16 @@ import { Container } from "@/shared/ui/containers.tsx";
 import { ActionLink, Breadcrumb, ContactButton, ContactPanel, PageLead, PageTitle, NotFoundPanel } from "@/components/patterns.tsx";
 import type { SectionProps } from "@/shared/types/section-props.type.ts";
 import { infoHref } from "@/shared/utils/info-href.util.ts";
-import type { AboutArtProps, StagePanelProps, StageSectionProps, InfoBlockProps, DetailAboutProps, DetailFactsProps, HeroShapesProps, NextDetailProps, ParagraphsProps, PointsProps, AboutHeroProps, FilmPlayerProps, FilmSectionProps, FilmTranscriptProps, AboutSectionProps, AboutTextProps, BandProps, CardGridProps, CollectionSectionProps, DetailBackLinkProps, DetailBodyProps, DetailPageProps, DetailRouteViewProps, HeadingTextProps, InfoCard, InfoCardBodyProps, InfoCardProps, InfoSectionProps, MissionDetailsProps, MissionSectionProps, ProcessSectionProps, SectionHeadingProps, TeamGridProps, TeamSectionProps, ValueGridProps, ValuesSectionProps } from "@/shared/types";
+import type { AboutArtProps, StagePanelProps, StageSectionProps, StageImagesProps, DetailIndexProps, DetailIndexLinkProps, StageListProps, InfoBlockProps, DetailAboutProps, DetailFactsProps, HeroShapesProps, NextDetailProps, ParagraphsProps, PointsProps, AboutHeroProps, FilmPlayerProps, FilmSectionProps, FilmTranscriptProps, AboutSectionProps, AboutTextProps, BandProps, CardGridProps, CollectionSectionProps, DetailBackLinkProps, DetailBodyProps, DetailPageProps, DetailRouteViewProps, HeadingTextProps, InfoCard, InfoCardBodyProps, InfoCardProps, InfoSectionProps, MissionDetailsProps, MissionSectionProps, ProcessSectionProps, SectionHeadingProps, TeamGridProps, TeamSectionProps, ValueGridProps, ValuesSectionProps } from "@/shared/types";
 import { buttonClasses } from "@/shared/ui/buttons.tsx";
 import { Link } from "@/shared/ui/links.tsx";
+import type { Href } from "@/shared/ui/links.tsx";
 import { Card } from "@/shared/ui/cards.tsx";
 import { Picture } from "@/shared/ui/images.tsx";
 import { groupByStage } from "@/shared/utils/group-by-stage.util.ts";
-import { bentoImages } from "@/shared/utils/bento-images.util.ts";
-import { BentoCard, BrandLogo, FactCard, StepCard, ProductCard, ServiceCard, TeamCard, ValueCard, WorkCard } from "@/components/cards.tsx";
+import { spreadImages } from "@/shared/utils/spread-images.util.ts";
+import { useActiveSection } from "@/shared/hooks/use-active-section.hook.ts";
+import { FigureCard, BrandLogo, FactItem, StepCard, ProductCard, ServiceCard, TeamCard, ValueCard, WorkCard } from "@/components/cards.tsx";
 import { useContent } from "@/shared/i18n";
 import { Badge } from "@/shared/ui/badges.tsx";
 import { Fragment } from "react";
@@ -286,30 +288,27 @@ function DetailBlock({ section }: InfoBlockProps) {
 
 function DetailBlocks({ sections }: DetailAboutProps) {
   if (sections.length === 0) return null;
-  return (
-    <Container className="py-[40px]">
-      {sections.map((section) => <DetailBlock key={section.title} section={section} />)}
-    </Container>
-  );
+  return <div>{sections.map((section) => <DetailBlock key={section.title} section={section} />)}</div>;
 }
 
 function DetailFacts({ facts }: DetailFactsProps) {
   if (facts.length === 0) return null;
   return (
-    <Container className="grid grid-cols-[repeat(auto-fit,minmax(15rem,1fr))] gap-4 pt-[32px]">
-      {facts.map((fact, index) => <FactCard key={fact.label} fact={fact} index={index} />)}
+    <Container data-part="fact-strip" className="pt-[32px]">
+      <dl className="m-0 flex flex-wrap gap-x-10 gap-y-4">{facts.map((fact) => <FactItem key={fact.label} fact={fact} />)}</dl>
     </Container>
   );
 }
 
-function DetailBento({ detail }: DetailBodyProps) {
-  const images = bentoImages(detail.cover, detail.gallery);
+function DetailCover({ detail }: DetailBodyProps) {
+  if (!detail.cover) return null;
+  return <Container data-part="cover" className="pt-[32px]"><FigureCard image={detail.cover} eager className="aspect-[21/9] max-[800px]:aspect-[16/10]" /></Container>;
+}
+
+function StageImages({ images }: StageImagesProps) {
   if (images.length === 0) return null;
-  return (
-    <Container data-part="bento" className="grid grid-cols-3 auto-rows-[240px] gap-4 py-[40px] max-[800px]:grid-cols-1">
-      {images.map((image, index) => <BentoCard key={image.src} image={image} index={index} />)}
-    </Container>
-  );
+  const columns = images.length === 1 ? "grid-cols-1" : "grid-cols-2";
+  return <div data-part="stage-images" className={`mt-6 grid gap-4 ${columns} max-[800px]:grid-cols-1`}>{images.map((image) => <FigureCard key={image.src} image={image} />)}</div>;
 }
 
 function DetailBackLink({ detail }: DetailBackLinkProps) {
@@ -394,38 +393,65 @@ function DetailEnd({ detail }: DetailBodyProps) {
   return <Container className="py-[40px]"><NextDetail next={detail.next} /></Container>;
 }
 
-const STAGE_LABEL = "text-(length:--text-sm) font-semibold uppercase tracking-[0.08em] text-muted";
+const STAGE_LABEL = "pt-[48px] text-(length:--text-sm) font-semibold uppercase tracking-[0.08em] text-muted";
 
-function StageSection({ label, children }: StageSectionProps) {
+function StageSection({ id, label, children }: StageSectionProps) {
   return (
-    <section aria-label={label} data-part="stage">
-      <Container className="pt-[48px]"><p data-part="stage-label" className={STAGE_LABEL}>{label}</p></Container>
+    <section id={id} aria-label={label} data-part="stage" className="scroll-mt-[96px]">
+      <p data-part="stage-label" className={STAGE_LABEL}>{label}</p>
       {children}
     </section>
   );
 }
 
-function StagePanel({ group, facts }: StagePanelProps) {
+function StagePanel({ group, images }: StagePanelProps) {
   const { detailStages } = useContent();
   return (
-    <StageSection label={detailStages[group.stage]}>
-      <DetailFacts facts={group.stage === "mission" ? facts : []} />
+    <StageSection id={`stage-${group.stage}`} label={detailStages[group.stage]}>
       <DetailBlocks sections={group.sections} />
+      <StageImages images={images} />
     </StageSection>
   );
 }
 
-function DetailGallery({ detail }: DetailBodyProps) {
+function DetailIndex({ groups }: DetailIndexProps) {
   const { detailStages } = useContent();
-  if (bentoImages(detail.cover, detail.gallery).length === 0) return null;
-  return <StageSection label={detailStages.gallery}><DetailBento detail={detail} /></StageSection>;
+  const items = Array.from(groups, (group) => ({ id: `stage-${group.stage}`, label: detailStages[group.stage] }));
+  const active = useActiveSection(Array.from(items, (item) => item.id));
+  return (
+    <nav aria-label={detailStages.index} className="sticky top-[96px] self-start pt-[48px] max-[1100px]:hidden">
+      <ul className="m-0 flex list-none flex-col gap-2 p-0">{items.map((item) => <DetailIndexLink key={item.id} item={item} active={item.id === active} />)}</ul>
+    </nav>
+  );
+}
+
+function DetailIndexLink({ item, active }: DetailIndexLinkProps) {
+  const tone = active ? "border-l-night font-semibold text-text" : "border-l-transparent text-muted hover:text-text";
+  return <li aria-current={active ? "true" : undefined}><Link href={`#${item.id}` as Href} className={`block border-l-2 py-1 pl-3 text-(length:--text-sm) ${tone}`}>{item.label}</Link></li>;
+}
+
+function StageList({ groups, gallery }: StageListProps) {
+  const images = spreadImages(gallery, groups.length);
+  return <div>{groups.map((group, position) => <StagePanel key={group.stage} group={group} images={images[position] ?? []} />)}</div>;
+}
+
+function DetailStages({ detail }: DetailBodyProps) {
+  const groups = groupByStage(detail.sections);
+  if (groups.length === 0) return null;
+  return (
+    <Container className="grid grid-cols-[170px_minmax(0,1fr)] gap-12 max-[1100px]:grid-cols-1">
+      <DetailIndex groups={groups} />
+      <StageList groups={groups} gallery={detail.gallery} />
+    </Container>
+  );
 }
 
 function DetailContent({ detail }: DetailBodyProps) {
   return (
     <>
-      {groupByStage(detail.sections).map((group) => <StagePanel key={group.stage} group={group} facts={detail.facts} />)}
-      <DetailGallery detail={detail} />
+      <DetailFacts facts={detail.facts} />
+      <DetailCover detail={detail} />
+      <DetailStages detail={detail} />
     </>
   );
 }
