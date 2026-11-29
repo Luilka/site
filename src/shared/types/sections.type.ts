@@ -1,10 +1,10 @@
 import type { DetailFact, DetailSection, DetailStage } from "./content.type.ts";
 import type { AboutImages, FilmCopy, InfoCard, PageIntro, TeamCopy, TeamMember, ValueItem, ValuesCopy } from "./dictionaries.type.ts";
-import type { CaptionedImage, BentoImage, HeroShape, DetailCover, DetailImage, DetailNext, DetailKind, DetailModel, DetailRouteProps } from "./detail.type.ts";
+import type { DetailPreview, CaptionedImage, BentoImage, HeroShape, DetailCover, DetailImage, DetailNext, DetailKind, DetailModel, DetailRouteProps } from "./detail.type.ts";
 import type { SectionProps } from "./section-props.type.ts";
 import type { SectionAction } from "./dictionaries.type.ts";
 import type { Href } from "@/shared/ui/links.tsx";
-import type { ReactNode, RefObject } from "react";
+import type { ReactNode } from "react";
 
 export type BandProps = {
   children: ReactNode;
@@ -200,25 +200,14 @@ export type DetailIndexLinkProps = {
   active: boolean;
 };
 
-export type CarouselState = {
-  track: RefObject<HTMLDivElement | null>;
-  index: number;
-  go: (to: number) => void;
-  onScroll: () => void;
+
+
+
+
+export type DetailSiteLinkProps = {
+  site: string;
 };
 
-export type CarouselControlsProps = {
-  carousel: CarouselState;
-  count: number;
-};
-
-export type CarouselSlideProps = {
-  image: BentoImage;
-  position: number;
-  count: number;
-};
-
-export type CarouselTrackProps = {
-  images: readonly BentoImage[];
-  carousel: CarouselState;
+export type NextPreviewProps = {
+  preview: DetailPreview;
 };

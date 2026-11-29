@@ -56,9 +56,10 @@ describe("detail page as a list", () => {
     expect(Array.from(stages, (stage) => stage.lastElementChild?.tagName)).toEqual(["DIV", "DIV", "DIV", "DIV"]);
   });
 
-  it("gives the last stage the pictures that are left", () => {
+  it("gives the last stage the screens that are left", () => {
     const { container } = render(<WorkDetail lang="fr" slug="privatis-capital-invest" />);
     const stages = container.querySelectorAll("[data-part='stage']");
+    expect(stages[0]?.querySelectorAll("figure")).toHaveLength(1);
     expect(stages[1]?.querySelectorAll("figure")).toHaveLength(3);
   });
 

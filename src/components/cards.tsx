@@ -40,11 +40,13 @@ const LOGO_GLYPHS: Record<string, LucideIcon> = {
 
 const LOGO_TILE = "flex size-[128px] shrink-0 items-center justify-center rounded-[28px] text-paper shadow-[inset_0_1px_0_rgb(255_255_255/45%),0_10px_24px_rgb(0_0_0/18%)] max-[640px]:size-[88px]";
 
+const LOGO_SMALL = "flex size-14 shrink-0 items-center justify-center rounded-2xl text-paper shadow-[inset_0_1px_0_rgb(255_255_255/45%),0_6px_14px_rgb(0_0_0/18%)]";
+
 /** Draws an app icon: a gradient card in the brand colour with a glyph. */
-export function BrandLogo({ icon, background }: BrandLogoProps) {
+export function BrandLogo({ icon, background, small = false }: BrandLogoProps) {
   const Glyph = LOGO_GLYPHS[icon] ?? ImageIcon;
   return (
-    <div data-part="detail-icon" aria-hidden="true" style={{ background }} className={LOGO_TILE}>
+    <div data-part="detail-icon" aria-hidden="true" style={{ background }} className={small ? LOGO_SMALL : LOGO_TILE}>
       <Glyph className="size-1/2" strokeWidth={1.6} />
     </div>
   );

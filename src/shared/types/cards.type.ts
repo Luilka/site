@@ -119,4 +119,5 @@ export type FigureCardProps = {
 export type BrandLogoProps = {
   icon: string;
   background: string;
+  small?: boolean;
 };
