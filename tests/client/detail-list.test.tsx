@@ -69,7 +69,8 @@ describe("detail page as a list", () => {
     const { container } = render(<ProductDetail lang="fr" slug="vuga" />);
     const first = container.querySelector("[data-part='detail-block']") as HTMLElement;
     expect(first.querySelector("h2")?.textContent).toBe("Le problème");
-    expect(first.textContent).toContain("à Brazzaville");
+    expect(first.textContent).toContain("Brazzaville");
+    expect(first.querySelectorAll("p").length).toBeGreaterThanOrEqual(3);
   });
 
   it("names each stage as a region of the page", () => {
