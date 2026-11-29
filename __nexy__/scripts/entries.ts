@@ -5,24 +5,19 @@ import path from 'path'
 import { pathToFileURL } from 'node:url'
 import esbuild from 'esbuild'
 import {
-  type BuildMode,
   type Framework,
-  checkFrameworks,
-  csrGroupDirs,
-  csrGroupSources,
-  detectTsxFramework,
   getProjectFrameworks,
+  checkFrameworks,
+  detectTsxFramework,
   getTempDir,
   globIgnore,
-  isCsrSource,
-  readBuildMode,
   c
 } from './utils'
 
 async function loadModuleExports(file: string, framework: Framework): Promise<string[]> {
   if (framework === 'vue' || framework === 'svelte') return ['default']
 
-  const tempDir = getTempDir();
+  const tempDir = getTempDir(); // Utilise le nouveau dossier
   const ext = path.extname(file)
   const fileName = path.basename(file, ext)
   const outFile = path.join(tempDir, `${fileName}-${Date.now()}.mjs`)
@@ -105,20 +100,6 @@ if (el) hydrate(Component, { target: el })
   }
 }
 
-/** One entry per opted route group: Vite bundles its layout and page as client modules. */
-function writeCsrGroupEntry(dir: string, mode: BuildMode, entriesDir: string): void {
-  const targetDir = path.join(entriesDir, dir)
-  fs.mkdirSync(targetDir, { recursive: true })
-  const imports = csrGroupSources(dir, mode).map(source => {
-    const absolute = path.resolve(process.cwd(), source)
-    const importPath = path.relative(targetDir, absolute)
-      .replace(/\\/g, '/')
-      .replace(/\.(tsx|jsx|vue|svelte)$/, '')
-    return `import ${JSON.stringify(importPath)}`
-  })
-  fs.writeFileSync(path.join(targetDir, 'entry.ts'), imports.join('\n') + '\nexport {}\n')
-}
-
 async function generateEntries() {
   const usedFrameworks = getProjectFrameworks()
   if (usedFrameworks.size === 0) {
@@ -132,11 +113,6 @@ async function generateEntries() {
     cwd: process.cwd(),
     ignore: globIgnore()
   })
-  const mode = readBuildMode()
-  const groups = csrGroupDirs(mode)
-  const mixed = !mode.csr && groups.length > 0
-  // Opted routes and their layouts are bundled by their group entry, not as islands.
-  const entryFiles = mixed ? files.filter(file => !isCsrSource(file, mode)) : files
 
   const entriesDir = path.resolve(process.cwd(), '__nexy__/client/entries')
   fs.mkdirSync(entriesDir, { recursive: true })
@@ -146,7 +122,7 @@ async function generateEntries() {
   ) as Framework[]
   const primaryTsx = tsxInstalled.length === 1 ? tsxInstalled[0] : null
 
-  for (const file of entryFiles) {
+  for (const file of files) {
     const relativePath = path.dirname(file)
     const ext = path.extname(file)
     const fileName = path.basename(file, ext)
@@ -191,10 +167,6 @@ async function generateEntries() {
 
       fs.writeFileSync(path.join(targetDir, `${entryId}${entryExt}`), content)
     }
-  }
-
-  for (const group of groups) {
-    if (mixed) writeCsrGroupEntry(group, mode, entriesDir)
   }
 
   fs.rmSync(path.resolve(process.cwd(), 'node_modules/.nexy-temp'), { recursive: true, force: true })

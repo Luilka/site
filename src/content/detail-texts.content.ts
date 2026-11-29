@@ -29,7 +29,7 @@ const FR: Record<string, DetailContent> = {
       { label: "Conception", value: "Luilka : UX Design et UI design" },
     ],
     sections: [
-      { stage: "problem", title: "Le problème", paragraphs: ["Pour comparer des logements à louer, il faut ouvrir chaque annonce, l'une après l'autre."] },
+      { stage: "problem", title: "Le problème", paragraphs: ["Trouver facilement un logement à louer à Brazzaville n'est pas simple."] },
       { stage: "mission", title: "La mission", paragraphs: ["Vuga aide à trouver un logement à louer : une maison, un appartement ou un studio. On filtre par type, on regarde l'annonce en grand et on réserve une visite sans quitter l'écran.", "Luilka en a conçu l'UX Design et l'UI design."] },
       { stage: "design", title: "Nos choix de conception", paragraphs: ["Un fond clair, pour que les photos du logement restent lisibles. Une carte par annonce, pour comparer sans ouvrir chaque page."] },
       { stage: "deliverables", title: "Les écrans", paragraphs: [], points: ["Des filtres par type de logement, en haut de l'écran.", "Une annonce par carte, avec le quartier et les atouts essentiels.", "Un cœur pour garder une annonce de côté.", "Un bouton « Réserver une visite », toujours visible."] },
@@ -130,7 +130,7 @@ const EN: Record<string, DetailContent> = {
       { label: "Design", value: "Luilka: UX Design and UI design" },
     ],
     sections: [
-      { stage: "problem", title: "The problem", paragraphs: ["To compare homes to rent, you have to open every listing, one after the other."] },
+      { stage: "problem", title: "The problem", paragraphs: ["Finding a home to rent easily in Brazzaville is not simple."] },
       { stage: "mission", title: "The mission", paragraphs: ["Vuga helps people find a home to rent: a house, an apartment or a studio. You filter by type, look at the listing in full and book a visit without leaving the screen.", "Luilka designed its UX Design and UI design."] },
       { stage: "design", title: "Our design choices", paragraphs: ["A light background, so the photos of the home stay readable. One card per listing, to compare without opening every page."] },
       { stage: "deliverables", title: "The screens", paragraphs: [], points: ["Filters by type of home at the top of the screen.", "One card per listing, with the area and the key features.", "A heart to keep a listing aside.", "A \"Book a visit\" button that is always in view."] },
