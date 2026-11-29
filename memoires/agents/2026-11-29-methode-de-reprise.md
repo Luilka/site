@@ -9,9 +9,9 @@ Quelle méthode permet à un agent qui n'a pas vu la conversation de livrer au m
 
 ## Sources
 
-- [AGENTS.md](../AGENTS.md), règles canoniques. À lire avant tout.
-- [Registre des décisions](../docs/Product/decisions.md), D-027 pour les pages de détail.
-- [Architecture](../docs/Technique/architecture.md), puce « Pages de détail (D-027) ».
+- [AGENTS.md](../../AGENTS.md), règles canoniques. À lire avant tout.
+- [Registre des décisions](../../docs/Product/decisions.md), D-027 pour les pages de détail.
+- [Architecture](../../docs/Technique/architecture.md), puce « Pages de détail (D-027) ».
 - Historique Git de `develop`, PR numéro 22 à 33, messages de commit.
 
 ## Options examinées
@@ -19,11 +19,11 @@ Quelle méthode permet à un agent qui n'a pas vu la conversation de livrer au m
 | Option | Motif pour | Motif contre | Source |
 |---|---|---|---|
 | Laisser l'agent deviner depuis le code | Aucun travail d'écriture | Le code ne dit pas pourquoi un choix a été fait ni ce que le titulaire a refusé | état du dépôt |
-| Une note de méthode datée, ici | Lisible par tout modèle, versionnée, vérifiée par `check:docs` | À tenir à jour | [README des mémoires](./README.md) |
+| Une note de méthode datée, ici | Lisible par tout modèle, versionnée, vérifiée par `check:docs` | À tenir à jour | [README des mémoires](../README.md) |
 
 ## Conclusion
 
-Garder cette note. Elle dit comment le titulaire travaille, la boucle à suivre, les pièges déjà rencontrés et l'état exact du chantier.
+Garder cette note, rangée dans `memoires/agents/`, dossier réservé aux notes pour les agents. Elle dit comment le titulaire travaille, la boucle à suivre, les pièges déjà rencontrés et l'état exact du chantier.
 
 ### 1. Comment travaille le titulaire
 
@@ -66,12 +66,7 @@ Garder cette note. Elle dit comment le titulaire travaille, la boucle à suivre,
 
 Sur `main` : pages de détail en liste (étapes Contexte, Étude pour Pro, Mission, Conception, Livrables), repères sur une ligne, couverture, images par étape en carrousel, index latéral, bandeau en formes de la marque.
 
-Branche `feature/detail-mobile-links` (non terminée) : tests écrits, code à faire. Les demandes du titulaire :
-
-- Images d'une application mobile : au format d'un iPhone (largeur 390 pixels, sans cadre de téléphone), deux à trois par étape. Pour cela : répartir les images de façon égale entre les étapes (`spreadImages`), détecter une image plus haute que large (`isPortrait` dans `image-shape.util.ts`), lui donner la largeur `w-[min(390px,80%)]` dans le carrousel et le rapport de l'image dans `FigureCard`.
-- Dates et site officiel : fichier `src/content/detail-links.json` (clés `products` et `work`, par slug, champs `url` et `date`), `formatDetailDate`, un lien « Voir le site officiel » dans les actions du bandeau, la date dans les repères. Seule l'adresse de Yano (`https://www.yano.app/`) est connue.
-- Bloc « suivant » : à la place de l'image, un aperçu du bandeau de la page suivante, sans bouton ni titre, avec le logo et la description (`data-part="next-preview"`). Le type `DetailNext` reçoit les champs de marque de la page suivante.
-- Les tests de ces trois sujets existent : `phone-screens.test.tsx`, `detail-links.test.tsx`, `detail-date.test.tsx`, `detail-next.test.tsx`, `test_content_detail_links.py`, plus `spread-images.test.ts` mis à jour. Ils échouent tant que le code n'est pas écrit : c'est voulu.
+Pull request 35, branche `feature/detail-mobile-links`, en attente de « vas y » : images au format iPhone (390 pixels au plus, sans cadre de téléphone, en rangée comme dans un magasin d'applications), répartition égale des images entre les étapes, lien « Voir le site officiel » et date quand elles existent (`src/content/detail-links.json`, seule l'adresse de Yano est connue), aperçu du bandeau de la page suivante à la place de l'image dans la carte « suivant ».
 
 ### 6. Questions ouvertes pour le titulaire
 
@@ -86,5 +81,5 @@ Branche `feature/detail-mobile-links` (non terminée) : tests écrits, code à f
 
 ## Lien
 
-- Décision ou question : [D-027](../docs/Product/decisions.md).
-- ADR ou fiche concernée : [architecture](../docs/Technique/architecture.md).
+- Décision ou question : [D-027](../../docs/Product/decisions.md).
+- ADR ou fiche concernée : [architecture](../../docs/Technique/architecture.md).
