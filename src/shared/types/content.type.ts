@@ -21,7 +21,7 @@ export type DetailFact = {
   value: string;
 };
 
-export type StageKey = "problem" | "mission" | "design" | "deliverables";
+export type StageKey = "problem" | "research" | "mission" | "design" | "deliverables";
 
 export type DetailStage = {
   stage: StageKey;

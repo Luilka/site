@@ -48,9 +48,10 @@ const FR: Record<string, DetailContent> = {
       { label: "Support", value: MOBILE.fr },
     ],
     sections: [
-      { stage: "problem", title: "Le problème", paragraphs: ["Un parcours professionnel se présente d'ordinaire dans un CV ou un profil écrit, long à lire. Pour se faire connaître, ou pour découvrir quelqu'un, il faut parcourir plusieurs pages avant de voir qui est la personne et ce qu'elle sait faire.", "Une vidéo montre en quelques secondes une voix, un visage et un projet."] },
+      { stage: "problem", title: "Le problème", paragraphs: ["Pro mélange deux univers : LinkedIn pour le réseau professionnel, TikTok pour le flux de vidéos verticales. Il s'adresse à des utilisateurs du Congo et d'Afrique.", "Il fallait choisir quel modèle suivre par défaut : celui de LinkedIn, fait de profils et de textes à lire, ou celui de TikTok, fait d'un flux de vidéos."] },
+      { stage: "research", title: "L'étude du marché et de la concurrence", paragraphs: ["Nous avons comparé les deux références. LinkedIn organise le réseau autour de profils et de publications écrites. TikTok organise tout autour d'un flux de vidéos en plein écran.", "La grande majorité des utilisateurs visés connaît mieux TikTok que LinkedIn. Ils comprennent donc d'abord un flux de vidéos qu'on fait défiler d'un geste. Nous avons retenu ce flux par défaut."] },
       { stage: "mission", title: "La mission", paragraphs: ["Pro est un réseau social professionnel dont le flux est fait de vidéos verticales. On y découvre des parcours et des projets en quelques secondes, puis on suit la personne, on aime, on commente et on partage."] },
-      { stage: "design", title: "Nos choix de conception", paragraphs: ["Le plein écran laisse toute la place à la personne qui parle. Les actions restent sous le pouce, sans cacher la vidéo."] },
+      { stage: "design", title: "Nos choix de conception", paragraphs: ["Le flux part des habitudes de TikTok, que la majorité des utilisateurs connaît déjà. Le plein écran laisse toute la place à la personne qui parle. Les actions restent sous le pouce, sans cacher la vidéo."] },
       { stage: "deliverables", title: "Les écrans", paragraphs: [], points: ["Un flux plein écran, qui passe à la vidéo suivante d'un geste.", "Les actions (suivre, aimer, commenter, partager) sur le bord droit de l'écran.", "Le nom, le rôle et la légende de la personne, en bas de la vidéo.", "Deux onglets en haut : Réseau et Pour vous."] },
     ],
     captions: {
@@ -149,9 +150,10 @@ const EN: Record<string, DetailContent> = {
       { label: "Medium", value: MOBILE.en },
     ],
     sections: [
-      { stage: "problem", title: "The problem", paragraphs: ["A career is usually presented in a CV or a written profile, which is long to read. To make yourself known, or to discover someone, you go through several pages before seeing who the person is and what they can do.", "A video shows a voice, a face and a project in a few seconds."] },
+      { stage: "problem", title: "The problem", paragraphs: ["Pro mixes two worlds: LinkedIn for the professional network, TikTok for the feed of vertical videos. It is made for users in Congo and Africa.", "The question was which model to follow by default: LinkedIn's, made of profiles and text to read, or TikTok's, made of a feed of videos."] },
+      { stage: "research", title: "The market and competition study", paragraphs: ["We compared the two references. LinkedIn builds the network around profiles and written posts. TikTok builds everything around a full screen feed of videos.", "Most of the target users know TikTok better than LinkedIn. So they first understand a feed of videos that you move through with a swipe. We kept this feed by default."] },
       { stage: "mission", title: "The mission", paragraphs: ["Pro is a professional social network whose feed is made of vertical videos. You discover careers and projects in a few seconds, then follow the person, like, comment and share."] },
-      { stage: "design", title: "Our design choices", paragraphs: ["Full screen leaves all the room to the person speaking. The actions stay under the thumb without hiding the video."] },
+      { stage: "design", title: "Our design choices", paragraphs: ["The feed starts from TikTok habits, which most users already know. Full screen leaves all the room to the person speaking. The actions stay under the thumb without hiding the video."] },
       { stage: "deliverables", title: "The screens", paragraphs: [], points: ["A full screen feed that moves to the next video with a swipe.", "The actions (follow, like, comment, share) on the right edge of the screen.", "The name, the role and the caption of the person at the bottom of the video.", "Two tabs at the top: Network and For you."] },
     ],
     captions: {
