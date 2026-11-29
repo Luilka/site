@@ -8,7 +8,6 @@ import { pathToFileURL } from 'url'
 import { transform } from 'esbuild'
 import { __NEXY_DEPS } from './src/deps.auto.ts'
 import {
-  canRenderDocument,
   DOCUMENT_FRAMEWORKS,
   isLoopback,
   isRootLayout,
@@ -137,37 +136,16 @@ const mdxDevTransform = makeMdxTransform(false, '@mdx-js/react')
  */
 function documentForBrowser(source: string, id: string, ssr: boolean): string | null {
   if (ssr) return null
-  const mode = readMode()
-  const { framework } = mode
-  if (framework !== 'vue' && framework !== 'svelte') return null
-  if (!mode.csr && !(mode.csrLayouts ?? []).length) return null
-  if (!isRootLayout(id, framework, process.cwd(), process.platform, mode)) return null
+  const { csr, framework } = readMode()
+  if (!csr || (framework !== 'vue' && framework !== 'svelte')) return null
+  if (!isRootLayout(id, framework, process.cwd())) return null
   return stripDocumentTags(source, framework)
 }
-
-// A static import in main.ts makes this run before the client runtime evaluates a route. The
-// async preamble used before #690 let a reloaded tab render first, so Fast Refresh had no hook.
-const REACT_PREAMBLE_ID = 'virtual:nexy-react-preamble'
-const REACT_PREAMBLE_CODE = `import { injectIntoGlobalHook } from '/@react-refresh'
-injectIntoGlobalHook(window)
-window.$RefreshReg$ = () => {}
-window.$RefreshSig$ = () => (type) => type
-`
 
 function nexyPlugin(): Plugin {
   return {
     name: 'nexy',
     enforce: 'pre',
-
-    resolveId(id) {
-      if (id === REACT_PREAMBLE_ID) return '\0' + id
-      return null
-    },
-
-    load(id) {
-      if (id !== '\0' + REACT_PREAMBLE_ID) return null
-      return isProduction ? '' : REACT_PREAMBLE_CODE
-    },
 
     transform(source, id, options) {
       const stripped = documentForBrowser(source, id, options?.ssr === true)
@@ -267,7 +245,7 @@ function nexyPlugin(): Plugin {
           if (!isLoopback(req.socket.remoteAddress)) return reply(403, 'forbidden')
           if (req.method !== 'POST') return reply(405, 'use POST')
           const mode = readMode()
-          if (!DOCUMENT_FRAMEWORKS.includes(mode.framework)) {
+          if (!mode.csr || !DOCUMENT_FRAMEWORKS.includes(mode.framework)) {
             return reply(404, 'document rendering is not enabled')
           }
           const chunks: Buffer[] = []
@@ -282,9 +260,6 @@ function nexyPlugin(): Plugin {
             request = parseRenderRequest(Buffer.concat(chunks).toString('utf8'))
           } catch (error) {
             return reply(400, (error as Error).message)
-          }
-          if (!canRenderDocument(mode, request)) {
-            return reply(404, 'document rendering is not enabled')
           }
           const html = await renderDocument(
             server,

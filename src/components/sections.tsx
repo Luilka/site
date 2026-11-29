@@ -10,7 +10,7 @@ import type { Href } from "@/shared/ui/links.tsx";
 import { Card } from "@/shared/ui/cards.tsx";
 import { Picture } from "@/shared/ui/images.tsx";
 import { groupByStage } from "@/shared/utils/group-by-stage.util.ts";
-import { isPortrait, slideClass } from "@/shared/utils/image-shape.util.ts";
+import { arePhoneScreens } from "@/shared/utils/image-shape.util.ts";
 import { spreadImages } from "@/shared/utils/spread-images.util.ts";
 import { useCarousel } from "@/shared/hooks/use-carousel.hook.ts";
 import { useActiveSection } from "@/shared/hooks/use-active-section.hook.ts";
@@ -323,7 +323,7 @@ function CarouselControls({ carousel, count }: CarouselControlsProps) {
 function CarouselSlide({ image, position, count }: CarouselSlideProps) {
   const { detailCarousel } = useContent();
   return (
-    <div role="group" aria-roledescription="slide" aria-label={`${detailCarousel.slide} ${position + 1} ${detailCarousel.of} ${count}`} className={slideClass(image)}>
+    <div role="group" aria-roledescription="slide" aria-label={`${detailCarousel.slide} ${position + 1} ${detailCarousel.of} ${count}`} className="shrink-0 snap-start basis-[85%]">
       <FigureCard image={image} />
     </div>
   );
@@ -348,10 +348,19 @@ function StageCarousel({ images }: StageImagesProps) {
   );
 }
 
-function StageImages({ images }: StageImagesProps) {
+function PhoneGrid({ images }: StageImagesProps) {
+  return (
+    <div data-part="phone-grid" className="mt-6 grid grid-cols-[repeat(auto-fill,minmax(120px,180px))] gap-4">
+      {images.map((image) => <FigureCard key={image.src} image={image} />)}
+    </div>
+  );
+}
+
+export function StageImages({ images }: StageImagesProps) {
   if (images.length === 0) return null;
+  if (arePhoneScreens(images)) return <PhoneGrid images={images} />;
   if (images.length > 1) return <StageCarousel images={images} />;
-  return <div data-part="stage-images" className={`mt-6 ${isPortrait(images[0] as BentoImage) ? "w-[min(390px,100%)]" : ""}`}><FigureCard image={images[0] as BentoImage} /></div>;
+  return <div data-part="stage-images" className="mt-6"><FigureCard image={images[0] as BentoImage} /></div>;
 }
 
 function DetailBackLink({ detail }: DetailBackLinkProps) {
