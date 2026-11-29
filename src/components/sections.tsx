@@ -305,13 +305,15 @@ function DetailCover({ detail }: DetailBodyProps) {
   return <Container data-part="cover" className="pt-[32px]"><FigureCard image={detail.cover} eager className="aspect-[21/9] max-[800px]:aspect-[16/10]" /></Container>;
 }
 
-const SHOT = "h-[545px] max-[640px]:h-[460px]";
+const SHOT = "h-[545px] max-[640px]:h-[460px] max-[640px]:shrink-0 max-[640px]:snap-start";
+const ROW = "max-[640px]:flex max-[640px]:snap-x max-[640px]:snap-mandatory max-[640px]:overflow-x-auto";
 
 export function StageImages({ images }: StageImagesProps) {
   if (images.length === 0) return null;
+  const width = images.length === 1 ? "max-[640px]:w-full" : "max-[640px]:w-[72%]";
   return (
-    <div data-part="stage-images" className={`mt-6 grid grid-cols-3 gap-4 ${STACK}`}>
-      {images.map((image) => <FigureCard key={image.src} image={image} className={SHOT} />)}
+    <div data-part="stage-images" className={`mt-6 grid grid-cols-3 gap-4 ${STACK} ${ROW}`}>
+      {images.map((image) => <FigureCard key={image.src} image={image} className={`${SHOT} ${width}`} />)}
     </div>
   );
 }

@@ -26,6 +26,23 @@ describe("stage pictures", () => {
     expect(figure.style.aspectRatio).toBe("");
   });
 
+  it("turn into a slider row on a phone: one line that scrolls and snaps, each picture most of the width", () => {
+    const { container } = render(<StageImages images={[image("a"), image("b"), image("c")]} />);
+    const grid = container.querySelector("[data-part='stage-images']") as HTMLElement;
+    expect(grid.className).toContain("max-[640px]:flex");
+    expect(grid.className).toContain("max-[640px]:snap-x");
+    expect(grid.className).toContain("max-[640px]:overflow-x-auto");
+    const figure = container.querySelector("figure") as HTMLElement;
+    expect(figure.className).toContain("max-[640px]:w-[72%]");
+    expect(figure.className).toContain("max-[640px]:snap-start");
+    expect(figure.className).toContain("max-[640px]:shrink-0");
+  });
+
+  it("keep a lone picture the whole width on a phone", () => {
+    const { container } = render(<StageImages images={[image("a")]} />);
+    expect((container.querySelector("figure") as HTMLElement).className).toContain("max-[640px]:w-full");
+  });
+
   it("have no carousel, no button and no counter", () => {
     const { container } = render(<WorkDetail lang="fr" slug="yano" />);
     expect(container.querySelector("[aria-roledescription]")).toBeNull();
@@ -37,10 +54,10 @@ describe("stage pictures", () => {
     expect(container.querySelector("[data-part='stage-images']")).toBeNull();
   });
 
-  it("put the pictures of a stage in one grid, under its text", () => {
+  it("show the screens in the last stage, one picture in the stages before", () => {
     const { container } = render(<WorkDetail lang="fr" slug="privatis-capital-invest" />);
     const stages = container.querySelectorAll("[data-part='stage']");
-    expect(Array.from(stages, (stage) => stage.querySelectorAll("[data-part='stage-images'] figure").length)).toEqual([2, 2]);
+    expect(Array.from(stages, (stage) => stage.querySelectorAll("[data-part='stage-images'] figure").length)).toEqual([1, 3]);
   });
 
   it("keeps one picture per stage for a product with four stages and four pictures", () => {
