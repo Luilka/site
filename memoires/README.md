@@ -22,4 +22,5 @@ Toute note contient, dans cet ordre : la date et le sujet, une seule question v�
 ## Notes présentes
 
 - [2026-11-26-structure-shared.md](./2026-11-26-structure-shared.md), raisonnement derrière D-004 à D-008.
+- [2026-11-29-methode-de-reprise.md](./2026-11-29-methode-de-reprise.md), méthode de travail et état du chantier pour reprendre avec un autre agent.
 - [modele-de-note.md](./modele-de-note.md), modèle à recopier pour une nouvelle note.
