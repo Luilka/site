@@ -12,7 +12,7 @@ import { githubAvatar, githubProfile } from "@/shared/utils/github.util.ts";
 import { initialsOf } from "@/shared/utils/initials.util.ts";
 import { profileLabel } from "@/shared/utils/profile-label.util.ts";
 import { coverName } from "@/shared/utils/cover-name.util.ts";
-import type { BrandLogoProps, BentoCardProps, FactCardProps, CardCoverProps, CardIconProps, ProductCardProps, ProductInfoProps, ProductHeaderProps, ProductTitleProps, ServiceCardProps, StepCardProps, StepTextProps, TeamCardProps, TeamLabelProps, TeamNameProps, TeamPortraitProps, TeamProfileLinkProps, ValueCardProps, ValueIconProps, ValueTextProps, WorkCardProps, WorkInfoProps, WorkWhoProps } from "@/shared/types";
+import type { BrandLogoProps, FigureCardProps, FactItemProps, CardCoverProps, CardIconProps, ProductCardProps, ProductInfoProps, ProductHeaderProps, ProductTitleProps, ServiceCardProps, StepCardProps, StepTextProps, TeamCardProps, TeamLabelProps, TeamNameProps, TeamPortraitProps, TeamProfileLinkProps, ValueCardProps, ValueIconProps, ValueTextProps, WorkCardProps, WorkInfoProps, WorkWhoProps } from "@/shared/types";
 
 const ICONS: Record<string, LucideIcon> = {
   "UX Design": PenTool,
@@ -142,8 +142,6 @@ const PANEL = "bg-paper bg-grid text-text border-2 border-paper outline-1 outlin
 
 const STEP_NUMBER = `${PANEL} h-[180px]`;
 
-const FACT_VALUE = `${PANEL} min-h-[120px] px-4 text-center text-(length:--text-lg)`;
-
 export function StepCard({ number, title, description, index = 0 }: StepCardProps) {
   return (
     <Card className={`flex flex-col rounded-[18px] p-[4px] ${STEP_TONES[index % STEP_TONES.length]}`}>
@@ -269,27 +267,19 @@ export function TeamCard({ name, role, github }: TeamCardProps) {
   );
 }
 
-export function FactCard({ fact, index }: FactCardProps) {
+export function FactItem({ fact }: FactItemProps) {
   return (
-    <Card data-part="fact-card" className={`flex flex-col rounded-[18px] p-[4px] ${STEP_TONES[index % STEP_TONES.length]}`}>
-      <p className="p-6 text-(length:--text-lg) font-semibold">{fact.label}</p>
-      <div data-part="fact-value" className={FACT_VALUE}>{fact.value}</div>
-    </Card>
+    <div data-part="fact-item" className="flex flex-col gap-1 border-l border-l-[var(--border-ui)] pl-4">
+      <dt className="text-(length:--text-sm) text-muted">{fact.label}</dt>
+      <dd className="m-0 text-(length:--text-base) font-medium">{fact.value}</dd>
+    </div>
   );
 }
 
-const BENTO_CELLS: readonly string[] = [
-  "col-span-2 row-span-2 max-[800px]:col-span-1 max-[800px]:row-span-1",
-  "",
-  "",
-  "",
-  "col-span-2 max-[800px]:col-span-1",
-];
-
-export function BentoCard({ image, index }: BentoCardProps) {
+export function FigureCard({ image, eager = false, className = "aspect-[16/10]" }: FigureCardProps) {
   return (
-    <figure className={`relative m-0 overflow-hidden rounded-[18px] bg-gray ${BENTO_CELLS[index] ?? ""}`}>
-      <Picture className="absolute inset-0 size-full" image={image} {...(index === 0 ? { loading: "eager", fetchPriority: "high" } : {})} style={{ viewTransitionName: image.name }} />
+    <figure className={`relative m-0 overflow-hidden rounded-[18px] bg-gray ${className}`}>
+      <Picture className="absolute inset-0 size-full" image={image} {...(eager ? { loading: "eager", fetchPriority: "high" } : {})} style={{ viewTransitionName: image.name }} />
       {image.caption ? <figcaption className={`${GLASS} text-(length:--text-sm) leading-[1.5]`}>{image.caption}</figcaption> : null}
     </figure>
   );
